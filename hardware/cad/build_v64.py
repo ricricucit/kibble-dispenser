@@ -25,7 +25,7 @@ M3x16 screws from below lock it. Interface connector J1 on the lid is reached th
 lowered ~30 mm.
 Frame and pose as 6.3 (Z-up mm, shaft axis x=y=0, Z=0 = bowl base underside). No existing file is modified.
 
-Status: designed and checked in CAD only; not printed, assembled or tested yet. Hardware 6.4.0 + electronics module case 1.0.
+Status: designed and checked in CAD only; not printed, assembled or tested yet. Hardware 6.4.1 + electronics module case 1.0 (1.0.1).
 
 Run from anywhere:  python hardware/cad/build_v64.py
   1. runs the earlier stages first when their outputs are missing or older than their scripts, each into build/:
@@ -143,7 +143,9 @@ SLOTS = dict(A=22.4, B=30.0, w=1.9, depth=1.3, z0=-91.5)   # board back face x; 
 FRONT_X0 = 33.5                                             # the guide walls end here; lobes and full width in front
 O_BACK, O_Y, O_SIDE = 21.6, 35.5, 4.0                       # lid opening: back edge, half width of the board zone, side land
 O_SKIN = 9.3                                                # lid opening stays this far inside the skin (parapet + land)
-LID_SCREWS = [(38.0, 43.5), (38.0, -43.5), (46.0, 36.5), (46.0, -36.5), (54.5, 0.0)]  # PT K30x8 + O-ring 3x1 (inside the gasket loop)
+LID_SCREWS = [(38.0, 43.5), (38.0, -43.5), (44.0, 38.0), (44.0, -38.0), (54.5, 0.0)]  # PT K30x8 + O-ring 3x1 (inside the gasket loop)
+# case 1.0.1: the two screws at (46, +-36.5) moved to (44, +-38): their holes left a 0.54 mm wall to the gasket groove on the bed
+# face of the lid (now 1.3 mm), and the south head (d6) overlapped the J1 turret by 1 mm (now 0.5 mm clear)
 LID_BOSS = dict(d=7.5, h=9.0)
 J1 = dict(xy=(45.0, -24.0), hole=8.2, body_d=11.0, body_len=11.0, tur_d=21.0, tur_id=16.5, tur_h=12.0, tur_top=3.0, seat_d=13.0, skin=0.2)   # M8 5-pin A-coded panel socket in a turret
 USB = dict(xy=(39.0, 0.0), ring_d=13.0)                     # blind position for a sealed USB-C service port

@@ -1,4 +1,4 @@
-"""Printed parts of Kibble Dispenser Outdoor hardware 6.4.0: sources, colours, quantities and slicer settings.
+"""Printed parts of Kibble Dispenser Outdoor hardware 6.4.1: sources, colours, quantities and slicer settings.
 
 Two products: 'chassis' (mechanics + electronics-case holder, 6.x) and 'module' (detachable electronics module, case 1.0).
 drop_fins=True removes zero-volume bodies (4-face fins left by the CAD export) from a part; the other parts are written as built.

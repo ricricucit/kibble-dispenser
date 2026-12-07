@@ -378,7 +378,7 @@ REVIEW = {
                               'drilling template 6.4': 'template_v64/ (panel arrow up, FRONT arrow 60 deg away, turn-the-sheet instruction)'},
     'assembly advice': 'hold the module when it leaves the posts (last 18 mm of travel are guided); fold the harness loop above the lid before pushing up (1.0 mm lid to P3 pad)'}
 v64doc = {
-    'version': VER, 'release': '6.4.0', 'module_version': CASE_VER, 'base': '6.3.0 (v63.json): everything not listed here is unchanged',
+    'version': VER, 'release': '6.4.1', 'module_version': CASE_VER, 'module_release': '1.0.1', 'base': '6.3.0 (v63.json): everything not listed here is unchanged',
     'split': 'product = (1) mechanics + electronics-case holder [6.x], (2) detachable electronics module [case 1.x]: the mechanics can be printed now',
     'frame': 'as 6.3: Z-up mm, shaft axis x=y=0, Z=0 = bowl base underside, LOCKED bayonet pose',
     'decisions': {

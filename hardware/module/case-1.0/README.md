@@ -1,6 +1,6 @@
 # Electronics module, case 1.0
 
-**Version 1.0.0 (tag `case-v1.0.0`), fits hardware 6.4. Status: designed and checked in CAD only, not printed, assembled or tested.** Page: <https://ricricucit.github.io/kibble-dispenser/module/>
+**Version 1.0.1 (tag `case-v1.0.1`), fits hardware 6.4. Status: designed and checked in CAD only, not printed, assembled or tested.** Page: <https://ricricucit.github.io/kibble-dispenser/module/>
 
 One sealed case that slides into the chassis from below. Its outer wall is the missing piece of the pod skin and carries the control panel; the lid on top carries the interface connector J1. Four printed pieces:
 

@@ -36,7 +36,7 @@ for k in UNCHANGED:
     fp = OUT + k + '_print.stl'
     SAFE[k] = {'file': k + '.stl', 'sha256_16': sha(f), 'print_file': (k + '_print.stl') if os.path.exists(fp) else None,
                'print_sha256_16': sha(fp) if os.path.exists(fp) else None,
-               'byte_identical_to_6_3_0': True, 'how': 'v6.4 uses the 6.3.0 file itself (not rebuilt, not re-exported)'}
+               'byte_identical_to_6_3_0': True, 'how': 'v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)'}
 # the 6.3.0 release list as recorded in v63.json: every unchanged part must be one of its files or a part it reused
 _rel63 = set(V63['files'].keys()) | set(V63['reused_unchanged'])
 SAFE_OK = all((k in _rel63) for k in UNCHANGED)
@@ -192,6 +192,8 @@ CLR = {'module_to_bay_and_cap': min_dist(I(TUBLID, box(XM0 - 1, XM0 + 6, -60, 60
        'module_to_cap_opening_edges': min_dist(I(P['modulo_vasca_v64'], below(Z_S - 1.0)), I(P['fondello_v64'], box(XM0 + 3, 200, -80, 80, -110, -70))),
        'lid_top_to_P3_pad': min_dist(P['modulo_coperchio_v64'], at(cyl(2 * P3_PAD['r'], P3_PAD['z0'], Z_R, 48), x3, y3)),
        'lid_screw_heads_to_chassis': min_dist(MS['pt_k30x10_lid'], U([P['scatola_v64'], R['colonna_v63'], R['chiocciola_v63'], P['guscio_v64']])),
+       'lid_screw_heads_to_J1_turret_and_ribs': min_dist(U([at(cyl(PT['head_d'], ZMT + 0.05, ZMT + PT['head_h'], 32), x_, y_) for x_, y_ in LID_SCREWS]),
+                                                         I(P['modulo_coperchio_v64'], above(ZMT + 0.02))),
        'J1_plug_to_bowl_tower_shell': min_dist(CB['plug_m8_5p_angled'], U([R['chiocciola_v63'], R['colonna_v63'], P['guscio_v64'], P['scatola_v64'], TABSCR])),
        'posts_to_module_sockets': min_dist(I(P['scatola_v64'], box(XM0, 40, -60, 60, -95, -47)), P['modulo_vasca_v64']),
        'switch_body_to_board_A': min_dist(MB['switch_12mm_ip67'], MB['board_70x50_A']),

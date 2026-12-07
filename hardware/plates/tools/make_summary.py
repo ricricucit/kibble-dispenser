@@ -2,6 +2,9 @@
 
 Usage: python make_summary.py <work_dir>      (work_dir/<project id>/ holds the OrcaSlicer output of each project)
 Copies a trimmed copy of each plate_N.statistics.json into slice_check/.
+Without a slicer: python make_summary.py --reuse-slice-check "<note>" keeps the slicer statistics already in slice_check/
+and the slicer results of the current summary.json, and records the note (which parts changed since that slicer run) in
+validation.statistics_note; PRINT_GUIDE.md repeats it.
 Per plate: product (chassis/module), parts, slicer estimates; plus products, totals, review_checks, parts_checklist,
 bought_parts and the cross-check against v64.json.
 """
@@ -28,6 +31,18 @@ def load_stats(d, n):
         f = os.path.join(d, f'plate_{i}.statistics.json')
         res.append(json.load(open(f)) if os.path.exists(f) else None)
     rj = json.load(open(os.path.join(d, 'result.json')))
+    return res, rj
+
+
+def load_saved(pr, old_validation):
+    """the statistics of the last slicer run (slice_check/) and its results as stored in the current summary.json"""
+    res = []
+    for plate in pr['plates']:
+        f = os.path.join(OUT, 'slice_check', f"{plate['key']}.statistics.json")
+        res.append(json.load(open(f)) if os.path.exists(f) else None)
+    r = old_validation['results'][pr['file']]
+    rj = dict(return_code=r.get('return_code'), error_string=r.get('error_string'), warnings=r.get('warnings', []),
+              sliced_plates=[dict(id=q['id'], warning_message=q.get('warning', '')) for q in r.get('plates', [])])
     return res, rj
 
 
@@ -114,14 +129,15 @@ def bought_parts():
     return [dict(product=p, qty=q, item=i, use=u, source=S) for p, q, i, u in rows]
 
 
-def main(work):
+def main(work, stats_note=None):
+    old = json.load(open(os.path.join(OUT, 'summary.json'))) if stats_note else None
     layout = json.load(open(os.path.join(OUT, 'layout.json')))
     files = json.load(open(os.path.join(OUT, 'tools', 'build_files.json')))
     os.makedirs(os.path.join(OUT, 'slice_check'), exist_ok=True)
     plates_out, validation, slicer = [], {}, None
     colours_hex = {f['colour']: f['hex'] for f in pv.PETG_FILAMENTS}
     for pr in pl.PROJECTS:
-        stats, rj = load_stats(os.path.join(work, pr['id']), len(pr['plates']))
+        stats, rj = load_saved(pr, old['validation']) if stats_note else load_stats(os.path.join(work, pr['id']), len(pr['plates']))
         validation[pr['file']] = dict(return_code=rj.get('return_code'), error_string=rj.get('error_string'),
                                       plates=[dict(id=p['id'], warning=p.get('warning_message', '')) for p in rj.get('sliced_plates', [])],
                                       warnings=rj.get('warnings', []))
@@ -227,7 +243,7 @@ def main(work):
     if os.path.exists(extra_path):
         review['extra_checks'] = json.load(open(extra_path))
     summary = dict(
-        project='Kibble Dispenser Outdoor hardware 6.4.0 (chassis 6.4 + electronics module case 1.0)',
+        project='Kibble Dispenser Outdoor hardware 6.4.1 (chassis 6.4 + electronics module case 1.0, 1.0.1)',
         generated=datetime.date.today().isoformat(),
         printer=dict(model='Bambu Lab A1', bed_mm=[256, 256, 256], plate='Textured PEI', nozzle_mm=0.4, ams='AMS lite (4 slots)',
                      machine_profile=b.MACHINE, process_profile=b.PROCESS),
@@ -258,7 +274,7 @@ def main(work):
         validation=dict(slicer=slicer, method='OrcaSlicer 2.5.0 Linux CLI (AppImage) opened each Bambu project 3MF and sliced all plates '
                                                'with the settings embedded in the project (--slice 0 --export-statistics); no Bambu Studio '
                                                'binary was available here, so the files were not opened in Bambu Studio itself',
-                        results=validation, bambu_profiles=b.PROFILE_SOURCE, application_tag=f'BambuStudio-{b.APP_VERSION}',
+                        results=validation, statistics_note=stats_note, bambu_profiles=b.PROFILE_SOURCE, application_tag=f'BambuStudio-{b.APP_VERSION}',
                         ip66_filament_overrides=dict(projects=[pr['file'] for pr in pl.PROJECTS if pr['filaments'] == 'black_ip66'],
                                                      values=b.IP66_FILAMENT_OVERRIDES,
                                                      note='Generic PETG @BBL A1 with the part fan limited to 40 % (nozzle stays at the profile 255 C)')),
@@ -278,4 +294,7 @@ def main(work):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    if sys.argv[1] == '--reuse-slice-check':
+        main(None, sys.argv[2])
+    else:
+        main(sys.argv[1])

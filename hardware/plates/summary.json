@@ -1,6 +1,6 @@
 {
- "project": "Kibble Dispenser Outdoor hardware 6.4.0 (chassis 6.4 + electronics module case 1.0)",
- "generated": "2026-11-15",
+ "project": "Kibble Dispenser Outdoor hardware 6.4.1 (chassis 6.4 + electronics module case 1.0, 1.0.1)",
+ "generated": "2026-12-07",
  "printer": {
   "model": "Bambu Lab A1",
   "bed_mm": [
@@ -215,6 +215,7 @@
     "warnings": []
    }
   },
+  "statistics_note": "Slicer statistics: from the OrcaSlicer 2.5.0 run of 2026-11-15. Four parts changed after that run, by less than 0.5 g each: the lower flange plate (PETG-3: the drain slot next to the funnel opening starts further out), the funnel collar (PETG-5: two weep slots moved off the pins), the module tub (MOD-1) and the module lid (MOD-2: two lid screws moved). Those four plates were not sliced again: slice them once and look at the preview before printing.",
   "bambu_profiles": "BambuStudio master, resources/profiles/BBL, profile version 02.09.00.74, fetched 2026-11-09",
   "application_tag": "BambuStudio-02.05.00.00",
   "ip66_filament_overrides": {
@@ -841,7 +842,7 @@
     203.5,
     77.0
    ],
-   "min_part_gap_mm": 5.96,
+   "min_part_gap_mm": 5.94,
    "slicer_warning": ""
   },
   {
@@ -2699,7 +2700,7 @@
     "TPU_pieces": 10
    },
    "module": {
-    "PETG_g": 106.3,
+    "PETG_g": 106.7,
     "TPU_g": 1.2,
     "pieces": 4,
     "PETG_pieces": 3,

@@ -170,6 +170,12 @@ BOWL_PILOT = dict(d=2.5, depth=v6.INS_DEPTH, csk=0.4)      # chute ears + shell 
 DOWEL = dict(d=4.0, depth=2.7, len=6.0)                     # ISO 2338 4 m6 x 6 A2, pressed into the lower plate
 PIVOT_WALL_R = 4.6                                          # 6.3.0: funnel opening apex pulled back to r 4.6 -> 2.6 mm wall all round the seat
 OPENING63 = v5.OPENING.difference(Point(0, 0).buffer(PIVOT_WALL_R, resolution=64))
+# 6.4.1 (first print, PETG-3): the landing drain slot (1.6 wide, 12 deg past the far edge of the opening) started at r 6, where
+# the wedge between the opening edge and the slot was 0.47 mm, thinner than one extrusion line: spaghetti on the bed face, which
+# is the running face of the gate blade. It now starts where that wedge is 2.0 mm plus margin: 2.13 mm at the inner end of the slot.
+DRAIN_R0 = 14.0
+_DRAIN_A = math.radians(-OPEN_HALF - DRAIN_ANG)              # 12 deg between the opening edge and the slot axis
+assert DRAIN_R0 * math.sin(_DRAIN_A) - 0.8 * math.cos(_DRAIN_A) >= 2.0      # slot corner -> opening edge
 FPIN = dict(d=3.0, h=2.8, hole_d=3.0, hole_depth=3.0, ch=0.4)   # press-fit pins (upper plate -> lower plate) at the JOIN sites
 TUN63 = dict(TUN, zh=76.0)                                  # cable centre at the rim exit: top 78.5 = 0.4 proud of the shelf face
 TIE_POCKET = dict(r0=80.8, r1=86.8, half_w=8.5)             # cable-tie window through the upper plate (floor = lower plate)
@@ -613,7 +619,7 @@ def build_flange_low63():
             D(cyl(2 * RING_GRV['r1'], FL_Z0 - 1, RING_GRV['z1'], 2 * SEG), cyl(2 * RING_GRV['r0'], FL_Z0 - 2, RING_GRV['z1'] + 1, 2 * SEG)),
             D(cyl(2 * RING_GRV['uc'][0], RING_GRV['uc'][1], RING_GRV['z1'], 2 * SEG), cyl(2 * RING_GRV['r1'] - 0.02, RING_GRV['uc'][1] - 1, RING_GRV['z1'] + 1, 2 * SEG)),
             prism(sector_ring(a_lo, a_hi, RING_SLOT['r0'], RING_SLOT['r1']), RING_SLOT['z0'], FL_Z1 + 0.02),
-            prism(affinity.rotate(sbox(6.0, -0.8, 50.0, 0.8), DRAIN_ANG, origin=(0, 0)), FL_Z0 - 1.0, FL_Z1 + 0.02),
+            prism(affinity.rotate(sbox(DRAIN_R0, -0.8, 50.0, 0.8), DRAIN_ANG, origin=(0, 0)), FL_Z0 - 1.0, FL_Z1 + 0.02),
             tunnel_solid63(TUN['bore'] / 2, z_hi=FL_Z1 + 0.01, r_out_max=FL_R62 + 2),
             cyl(DOWEL['d'], FL_Z1 - DOWEL['depth'], FL_Z1 + 1.0, 48)]                      # dowel hole (pivot)
     for a in WOOD_ANG62:

@@ -1,4 +1,4 @@
-"""Plate plan for Kibble Dispenser Outdoor hardware 6.4.0 on a Bambu Lab A1 (+ AMS lite).
+"""Plate plan for Kibble Dispenser Outdoor hardware 6.4.1 on a Bambu Lab A1 (+ AMS lite).
 
 Two products, each with its own Bambu projects, so the electronics module can be printed again on its own:
   chassis  PETG project (plates PETG-0..PETG-6), IP66 PETG project (PETG-7), TPU project (TPU-0..TPU-2)
@@ -69,13 +69,13 @@ MOD_TPU = [
 PROJECTS = [
     dict(id='chassis_PETG', product='chassis', material='PETG', file='Kibble_Dispenser_v64_chassis_PETG.bambu.3mf', plates=CH_PETG,
          title='Kibble Dispenser Outdoor 6.4 chassis - PETG', filaments='ams3',
-         description='Kibble Dispenser Outdoor 6.4.0 chassis, PETG plates for Bambu Lab A1 + AMS lite (slot 1 black, 2 orange, 3 green)'),
+         description='Kibble Dispenser Outdoor 6.4.1 chassis, PETG plates for Bambu Lab A1 + AMS lite (slot 1 black, 2 orange, 3 green)'),
     dict(id='chassis_IP66', product='chassis', material='PETG', file='Kibble_Dispenser_v64_chassis_IP66_PETG.bambu.3mf', plates=CH_IP66,
          title='Kibble Dispenser Outdoor 6.4 chassis - sealed parts (IP66)', filaments='black_ip66',
-         description='Kibble Dispenser Outdoor 6.4.0 chassis, sealed parts (servo bay, cap): PETG black with the part fan limited to 40 %'),
+         description='Kibble Dispenser Outdoor 6.4.1 chassis, sealed parts (servo bay, cap): PETG black with the part fan limited to 40 %'),
     dict(id='chassis_TPU', product='chassis', material='TPU', file='Kibble_Dispenser_v64_chassis_TPU.bambu.3mf', plates=CH_TPU,
          title='Kibble Dispenser Outdoor 6.4 chassis - TPU', filaments='tpu',
-         description='Kibble Dispenser Outdoor 6.4.0, TPU 95A plates (external spool); plate 3 holds the cap lip seal and the module gasket'),
+         description='Kibble Dispenser Outdoor 6.4.1, TPU 95A plates (external spool); plate 3 holds the cap lip seal and the module gasket'),
     dict(id='module_PETG', product='module', material='PETG', file='Kibble_Module_case_1.0_PETG.bambu.3mf', plates=MOD_PETG,
          title='Kibble electronics module case 1.0 - PETG', filaments='black_ip66',
          description='Electronics module case 1.0 for Kibble Dispenser Outdoor 6.4+: tub, speaker ring, lid; PETG black, part fan limited to 40 %'),

@@ -679,8 +679,9 @@ def build_collar(cav):
     pins = [at(U([cyl(3.0, FL_Z1 - 2.5, FL_Z1 + 0.01, 32), hull_of((circle_pts(2.2, 32), FL_Z1 - 3.0), (circle_pts(3.0, 32), FL_Z1 - 2.6))]), x, y)
             for x, y in COLLAR_PINS]
     cuts = [cav]
-    for k in range(v5.WEEP_N):
-        a = 360.0 * k / v5.WEEP_N + 30.0
+    # 6.4.1: the slots at 150 and 210 deg cut the root of both pins down to a 0.8 mm sliver (the full pin then started in mid-air):
+    # they move 15 deg towards the pie apex (4.8 mm clear of the pins). Not at 180: there the slot stops 0.4 mm short of the funnel.
+    for a in (30.0, 90.0, 165.0, 195.0, 270.0, 330.0):
         s = box(COLLAR_R_IN - 6.0, v5.NECK_OD / 2 + 1.0, -v5.WEEP_W / 2, v5.WEEP_W / 2, FL_Z1 - 1.0, FL_Z1 + v5.WEEP_H)
         cuts.append(at(rotz(s, a), *HOLE_C))
     return D(U([ring] + pins), cuts)

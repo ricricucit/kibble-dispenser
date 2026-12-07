@@ -127,7 +127,7 @@
    203.5,
    77.0
   ],
-  "min_gap_mm": 5.96,
+  "min_gap_mm": 5.94,
   "bed_margins": "normal",
   "positions": "tools/reference_layout.json PETG-5",
   "items": [

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Publish design v6.4 (hardware 6.4.0) and the electronics module case 1.0 from build/ into the repository folders.
+Publish design v6.4 (hardware 6.4.1) and the electronics module case 1.0 from build/ into the repository folders.
 
 build_v64.py calls this at the end of a full run; it can also run on its own after a build:
     python hardware/cad/publish_v64.py

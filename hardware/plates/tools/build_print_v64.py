@@ -1,4 +1,4 @@
-"""Build the print package for Kibble Dispenser Outdoor hardware 6.4.0 (Bambu Lab A1 + AMS lite).
+"""Build the print package for Kibble Dispenser Outdoor hardware 6.4.1 (Bambu Lab A1 + AMS lite).
 
 Two products, five Bambu Studio projects (see plates_v64.PROJECTS), all under hardware/plates/:
   Kibble_Dispenser_v64_chassis_PETG.bambu.3mf        chassis, plates PETG-0..PETG-6
@@ -147,7 +147,7 @@ def write_projects(layouts, cache, thumbs):
         th = {i: thumbs[p['key']] for i, p in enumerate(plates) if p['key'] in thumbs}
         path = os.path.join(OUT, pr['file'])
         w3.write_bambu_project(path, bplates, cfg, APP_VERSION, title=pr['title'], designer='', description=pr['description'], thumbnails=th)
-        paths[pr['id']] = path
+        paths[pr['id']] = pr['file']                         # relative to hardware/plates, like the other entries
         print('wrote', path)
     return paths
 

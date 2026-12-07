@@ -156,7 +156,7 @@ def build(out, pg):
       <h2 id="dl-title">{L(P['dl']['title'])}</h2>
       <p class="lead">{L(P['dl']['lead'])}</p>
       <div class="dl-prods">{''.join(blocks)}</div>
-      <p class="aside"><a href="{pg.REPO}/releases/tag/hw-v6.4.0">{L(P['dl']['release'])}</a></p>
+      <p class="aside"><a href="{pg.REPO}/releases/tag/hw-v6.4.1">{L(P['dl']['release'])}</a></p>
       <p class="check-note">{L(P['dl']['check'])}</p>
     </section>'''
 

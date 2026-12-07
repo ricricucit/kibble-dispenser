@@ -2,7 +2,7 @@
 
 From hardware 6.4 the electronics of the Kibble Dispenser Outdoor live in a detachable, sealed module with its own version line (see [VERSIONS.md](../../VERSIONS.md)). The source of truth for its version is [`VERSION`](VERSION); releases are tagged `case-v<version>`.
 
-- [`case-1.0/`](case-1.0/README.md): case 1.0 (version 1.0.0), fits hardware 6.4. **Status: designed, not printed or tested.**
+- [`case-1.0/`](case-1.0/README.md): case 1.0 (version 1.0.1), fits hardware 6.4. **Status: designed, not printed or tested.**
 
 The holder side of the interface (the opening in the shell and the cap, the two posts, the lock screws, the connector J1 and the harness) is fixed from hardware 6.4 on. A new case may change everything inside, as long as its outside fits that interface:
 
