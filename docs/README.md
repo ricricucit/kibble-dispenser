@@ -1,7 +1,7 @@
 # Documentation
 
 - [Bought parts, hardware 6.4](BOM.md): chassis and electronics module separately, screws, inserts, pins, O-rings, connectors, harness, control panel parts, electronics and tools, in English, Italian and German (generated from `hardware/bom.json` by `site/bom.py`; 6.4 is designed, not yet printed or tested).
-- [Manuals, hardware 6.4](manual/): the user manual (draft for hardware 6.4.0 and module case 1.0, installation, use and maintenance) as an A6 booklet and an A4 print version in English, Italian and German; also on the site at <https://ricricucit.github.io/kibble-dispenser/manual/>
+- [Manuals, hardware 6.4](manual/): the user manual (draft for hardware 6.4.2 and module case 1.0, installation, use and maintenance) as an A6 booklet and an A4 print version in English, Italian and German; also on the site at <https://ricricucit.github.io/kibble-dispenser/manual/>
 - [Build guide](BUILD_GUIDE.md): step-by-step assembly, exported from the living build guide (placeholder for now)
 - [Research: power, electronics and sealing](research/elettronica-e-tenuta.it.md): power architecture, servo torque and current, cable entry, condensation, shaft seal and the full wiring list (Italian)
 - [Getting started](getting-started.md): for people who buy a kit or a finished dispenser (coming later)

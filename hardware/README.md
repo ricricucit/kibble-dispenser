@@ -1,6 +1,6 @@
 # Hardware 6.4: chassis with a detachable electronics module
 
-**Status: designed and checked in CAD only (hardware 6.4.1, status designed; electronics module case 1.0 (1.0.1), status designed). Of 6.4 only plate PETG-3 (lower flange plate, tower, shaft, hub) has been printed so far; nothing has been assembled or tested yet, and the firmware for its one-button control panel does not exist yet ([issue #2](https://github.com/ricricucit/kibble-dispenser/issues/2)).** The working prototype is still prototype 1 on the bench, with its two buttons (see [the as-built baseline](../docs/AS_BUILT_BASELINE.it.md) and [the bench notes](../docs/PROTOTYPE_BENCH.md)).
+**Status: designed and checked in CAD only (hardware 6.4.2, status designed; electronics module case 1.0 (1.0.2), status designed), including a check of every assembly step along its insertion path with the print allowances of a Bambu Lab A1 (`cad/check_assembly_paths.py`). Hardware 6.4.2 has not been printed, assembled or tested yet, and the firmware for its one-button control panel does not exist yet ([issue #2](https://github.com/ricricucit/kibble-dispenser/issues/2)).** The working prototype is still prototype 1 on the bench, with its two buttons (see [the as-built baseline](../docs/AS_BUILT_BASELINE.it.md) and [the bench notes](../docs/PROTOTYPE_BENCH.md)).
 
 The product is two parts: the **chassis** (mechanics and a holder for the electronics, this folder, version line 6.x) and a detachable **electronics module** with its own version line (case 1.x, in [`module/`](module/README.md)). The electronics inside the module can evolve without touching the chassis.
 
@@ -28,7 +28,7 @@ All dimensions are in mm. Frame: Z up, shaft axis at x = y = 0, Z = 0 at the und
   - `los.py`, `toolaccess.py`: check helpers; `ref/`: reference measurements and part data the stage checks compare against.
   - `v64.json`: design data (split, decisions, interface with the harness, module, parts with the hashes of the print files, build order, checks, load case, grams, hardware, print notes, open risks, review answers); `check_v64.png`: section and check image.
 - `assembly/`: meshes at the assembled position for the 3D viewer, chassis and module, with simple placeholders of the bought parts, and `v64_viewer.json` in English, Italian and German. Not for printing.
-- `plates/`: the print package for a Bambu Lab A1 with AMS lite, for both products: five Bambu Studio projects (chassis PETG, chassis IP66 PETG, chassis TPU, module PETG, module TPU), a plain 3MF per plate, every part as an STL in print orientation, previews, slicer statistics, `summary.json` (products, plates, parts, times, grams, bought parts) and the step-by-step procedure [`PRINT_GUIDE.md`](plates/PRINT_GUIDE.md); generator scripts in `plates/tools/`. Validated by slicing every plate with OrcaSlicer 2.5 (not opened in Bambu Studio yet); four parts changed slightly after that run, so plates PETG-3, PETG-5, MOD-1 and MOD-2 need slicing again (see the end of the print guide). Two parts need supports, both set up in the projects: tree supports under the three bowl tabs of the shell, and two tiny columns under the upper corners of the button recess of the module tub.
+- `plates/`: the print package for a Bambu Lab A1 with AMS lite, for both products: five Bambu Studio projects (chassis PETG, chassis IP66 PETG, chassis TPU, module PETG, module TPU), a plain 3MF per plate, every part as an STL in print orientation, previews, slicer statistics, `summary.json` (products, plates, parts, times, grams, bought parts) and the step-by-step procedure [`PRINT_GUIDE.md`](plates/PRINT_GUIDE.md); generator scripts in `plates/tools/`. The projects were regenerated from the current parts with the same profile settings, but they have not been sliced again or opened in Bambu Studio: the slicer statistics come from an OrcaSlicer 2.5 run on an earlier state of the parts, so slice every plate once before printing (see the end of the print guide). Two parts need supports, both set up in the projects: tree supports under the three bowl tabs of the shell, and two tiny columns under the upper corners of the button recess of the module tub.
 - `template/`: the 1:1 drilling template for the shelf (A4, SVG and PDF), with the panel direction.
 - `bom.json`: the bought parts in three languages, grouped by product, checked against `plates/summary.json` by `site/bom.py`.
 - `module/`: the electronics module line; the module parts as exported by the CAD and the interface drawing are in [`module/case-1.0/`](module/case-1.0/README.md).
@@ -41,16 +41,21 @@ An independent print review of every part was made before the first print: [docs
 
 From `v64.json`, `build_order`:
 
-1. Latch, tower module, chute, shell.
-2. Servo bay onto the tower: 3 × M3 × 40 from below.
-3. Harness: servo branch through the gland, JR female crimped on and plugged to the servo; 12 V branch to the M8 connector in the pod top; tail tied to the bay lug with a 2.5 × 100 cable tie.
-4. Cap: push on, 4 × PT K30 × 12 with an O-ring 3 × 1 from below (T10); the M8 plug hangs out of the opening on its tail.
-5. Rim seal, comb lips, plates and disc from the top.
-6. Module: plug J1 with the module below the pod, lay the tail loop on the lid, slide it up, 2 × M3 × 16 from below (0.5 N·m).
+1. Latch, tower module, chute (unit upside down).
+2. Servo bay onto the tower, before the shell: 3 × M3 × 40 from below. With the shell already on, the hook on the south post of the bay meets the return rib of the shell opening while the hub is already on the shaft hex, so the bay cannot go in.
+3. Shell with the release button, from below over bowl, tower, chute and bay: 3 × PT K30 × 12 through its tabs.
+4. Harness: servo branch through the gland, JR female crimped on and plugged to the servo; 12 V branch to the M8 connector in the pod top; tail tied to the bay lug with a 2.5 × 100 cable tie.
+5. Cap: push on, 4 × PT K30 × 12 with an O-ring 3 × 1 from below (T10); the M8 plug hangs out of the opening on its tail.
+6. Rim seal, comb lips, plates and disc from the top. The plates and the disc lift out again for cleaning.
+7. Module: plug J1 with the module below the pod, lay the tail loop on the lid, slide it up, 2 × M3 × 16 from below (0.5 N·m).
+
+The flange set is built on its own: skirt lip, then the ring (peg under the entry notch just past OPEN, push up until it clicks, back to OPEN), dowel, blade (arm hole on the peg), upper plate with the gate at half-way (3 pins, light press), collar.
 
 ## Checks in CAD
 
 `build_v64_checks.py` verifies, among others: every part watertight after export; no interference in 1457 pairs of parts; the module removal sweep (free all the way out); the servo bay and the module each one closed dry volume, separate from each other, the pod and the outside (voxel flood fill); seal continuity; a straight key reaching every screw; the panel probes (a paw pad or a snout does not reach the button, a fingertip does); knock-out skins and LED flushness; the pod seams; the load case. The print files of the parts made by the stages are checked against their hashes. CI checks the committed meshes on every push and regenerates the whole chain when the CAD scripts change (`.github/workflows/cad.yml`).
+
+`check_assembly_paths.py` checks the assembly itself, on the committed meshes, on every push (`.github/workflows/ci.yml`): for every step of the build order it sweeps the incoming part along its real insertion path against the parts already in place, it runs the motions (the disc a full turn, the gate ring and blade between their stops, the bayonet rise and twist, the release button, the latch drop onto the button), and it measures the fits meant to slide, turn or press. Every number is taken twice: nominal, and as printed on a Bambu Lab A1 (outer faces +0.15 mm per side, holes and slots −0.10 mm per side, first layer +0.20 mm), following the print orientation of each part. Running fits need at least +0.05 mm per side as printed, press fits (the dowel, the 3 pins of the upper plate) are a light press of at most 0.10 mm per side; the designed contacts (ring snap barb, latch spring nub, gate end stops, the push-on fits of the cap) are listed with their limits.
 
 ## Firmware
 
