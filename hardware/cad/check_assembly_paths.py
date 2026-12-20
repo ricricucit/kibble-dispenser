@@ -25,7 +25,7 @@ Usage (from anywhere):
     python hardware/cad/check_assembly_paths.py --asm DIR --stl DIR  # another set of meshes (e.g. an older release)
     python hardware/cad/check_assembly_paths.py --only disc ring_on  # some steps (prefix match)
     python hardware/cad/check_assembly_paths.py --json report.json
-Exit status 1 when a step or a fit fails. Dependencies: numpy, trimesh, shapely (>= 2.0), scipy, networkx.
+Exit status 1 when a step or a fit fails. Dependencies: numpy, trimesh, shapely (>= 2.1), scipy, networkx, rtree.
 """
 import argparse
 import json
@@ -382,6 +382,9 @@ class Part:
                     for h, g in d.items():
                         out.setdefault(h, []).append(g)
                 self._sec[key] = {h: (v[0] if len(v) == 1 else unary_union(v).buffer(0)) for h, v in out.items()}
+                expected = int(np.sum((hs > lo) & (hs < hi)))
+                if len(self._sec[key]) < 0.8 * expected:     # a silent sectioning failure would make every check meaningless
+                    raise RuntimeError(f'{self.name}: only {len(self._sec[key])} of {expected} sections (is rtree installed?)')
         return self._sec[key]
 
 

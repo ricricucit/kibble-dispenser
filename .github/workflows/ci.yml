@@ -39,8 +39,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install trimesh and shapely
-        run: pip install trimesh numpy scipy networkx lxml "shapely>=2.0"
+      - name: Install trimesh, shapely and rtree
+        run: pip install trimesh numpy scipy networkx lxml rtree "shapely>=2.1"
 
       # Insertion paths, motions and fits, nominal and with the Bambu Lab A1 print allowances (see the script's docstring).
       - name: Assembly paths, motions and fits
