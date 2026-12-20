@@ -53,6 +53,9 @@ jobs:
           --skip 'cad/build/*_v61_print_orange.stl'
           && python hardware/cad/check_meshes.py "$HW_TMP/module/case-1.0"
 
+      - name: Assembly paths, motions and fits of the regenerated meshes
+        run: python hardware/cad/check_assembly_paths.py --asm "$HW_TMP/assembly" --stl "$HW_TMP/plates/stl"
+
       - name: The checks of v64.json passed
         run: |
           python - "$HW_TMP/cad/v64.json" <<'EOF'

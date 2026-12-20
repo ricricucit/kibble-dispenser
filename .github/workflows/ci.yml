@@ -28,6 +28,30 @@ jobs:
           python hardware/cad/check_meshes.py hardware/plates
           python hardware/cad/check_meshes.py hardware/module/case-1.0
 
+  assembly:
+    name: Check every assembly step, motion and fit of the committed meshes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install trimesh and shapely
+        run: pip install trimesh numpy scipy networkx lxml "shapely>=2.0"
+
+      # Insertion paths, motions and fits, nominal and with the Bambu Lab A1 print allowances (see the script's docstring).
+      - name: Assembly paths, motions and fits
+        run: python hardware/cad/check_assembly_paths.py --json assembly-check.json
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: assembly-check
+          path: assembly-check.json
+
   site:
     name: Build the website
     runs-on: ubuntu-latest
