@@ -1,4 +1,4 @@
-"""Printed parts of Kibble Dispenser Outdoor hardware 6.4.1: sources, colours, quantities and slicer settings.
+"""Printed parts of Kibble Dispenser Outdoor hardware 6.4.2: sources, colours, quantities and slicer settings.
 
 Two products: 'chassis' (mechanics + electronics-case holder, 6.x) and 'module' (detachable electronics module, case 1.0).
 drop_fins=True removes zero-volume bodies (4-face fins left by the CAD export) from a part; the other parts are written as built.
@@ -69,7 +69,7 @@ PARTS = [
       {**S_STRUCT, **SUP_BED}, 'flat base on the bed; supports on build plate only (3 bayonet lugs)'),
     P('flangia_piano_v63', 'Lower flange plate (dowel hole)', 'PETG', 1, [('black', 'flangia_piano_v63_print.stl')],
       {'wall_loops': '3', 'sparse_infill_density': '25%'},
-      'shelf-side face on the bed (d4.0 x 2.7 dowel hole); press the 4 x 6 dowel in after printing; no supports'),
+      'shelf-side face on the bed (d4.1 x 2.7 dowel hole with a 0.4 lead-in); press the 4 x 6 dowel in after printing (light press, in a vice); no supports'),
     P('flangia_alta_v63', 'Upper flange plate (3 press-fit pins, tie window)', 'PETG', 1, [('black', 'flangia_alta_v63_print.stl')],
       {'wall_loops': '3', 'sparse_infill_density': '25%'}, 'shelf face on the bed, the 3 press-fit pins grow up; no supports'),
     P('colonna_v63', 'Tower (3 pillars)', 'PETG', 1, [('black', 'colonna_v63_print.stl')],

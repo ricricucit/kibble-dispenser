@@ -243,7 +243,7 @@ def main(work, stats_note=None):
     if os.path.exists(extra_path):
         review['extra_checks'] = json.load(open(extra_path))
     summary = dict(
-        project='Kibble Dispenser Outdoor hardware 6.4.1 (chassis 6.4 + electronics module case 1.0, 1.0.1)',
+        project='Kibble Dispenser Outdoor hardware 6.4.2 (chassis 6.4 + electronics module case 1.0, 1.0.2)',
         generated=datetime.date.today().isoformat(),
         printer=dict(model='Bambu Lab A1', bed_mm=[256, 256, 256], plate='Textured PEI', nozzle_mm=0.4, ams='AMS lite (4 slots)',
                      machine_profile=b.MACHINE, process_profile=b.PROCESS),

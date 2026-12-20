@@ -1,6 +1,6 @@
 {
- "project": "Kibble Dispenser Outdoor hardware 6.4.1 (chassis 6.4 + electronics module case 1.0, 1.0.1)",
- "generated": "2026-12-07",
+ "project": "Kibble Dispenser Outdoor hardware 6.4.2 (chassis 6.4 + electronics module case 1.0, 1.0.2)",
+ "generated": "2026-12-20",
  "printer": {
   "model": "Bambu Lab A1",
   "bed_mm": [
@@ -215,7 +215,7 @@
     "warnings": []
    }
   },
-  "statistics_note": "Slicer statistics: from the OrcaSlicer 2.5.0 run of 2026-11-15. Four parts changed after that run, by less than 0.5 g each: the lower flange plate (PETG-3: the drain slot next to the funnel opening starts further out), the funnel collar (PETG-5: two weep slots moved off the pins), the module tub (MOD-1) and the module lid (MOD-2: two lid screws moved). Those four plates were not sliced again: slice them once and look at the preview before printing.",
+  "statistics_note": "Slicer statistics: from the OrcaSlicer 2.5.0 run of 2026-11-15, made on an earlier state of the parts. The projects, plain plates, STLs and previews were regenerated on 2026-12-20 for hardware 6.4.2 and module case 1.0.2 with the same project settings, but they were not sliced again and not opened or validated in Bambu Studio: slice every plate once and look at the preview before printing. Times and grams are the estimates of that earlier run.",
   "bambu_profiles": "BambuStudio master, resources/profiles/BBL, profile version 02.09.00.74, fetched 2026-11-09",
   "application_tag": "BambuStudio-02.05.00.00",
   "ip66_filament_overrides": {
@@ -402,7 +402,7 @@
    "est_time_hm": "0 h 31 min",
    "layers": 60,
    "prime_tower_xy_mm": null,
-   "min_part_gap_mm": 6.99,
+   "min_part_gap_mm": 7.01,
    "slicer_warning": ""
   },
   {
@@ -557,7 +557,7 @@
       "wall_loops": "3",
       "sparse_infill_density": "25%"
      },
-     "print_note": "shelf-side face on the bed (d4.0 x 2.7 dowel hole); press the 4 x 6 dowel in after printing; no supports",
+     "print_note": "shelf-side face on the bed (d4.1 x 2.7 dowel hole with a 0.4 lead-in); press the 4 x 6 dowel in after printing (light press, in a vice); no supports",
      "helper_volumes": []
     },
     {
@@ -640,7 +640,7 @@
    "est_time_hm": "5 h 52 min",
    "layers": 536,
    "prime_tower_xy_mm": null,
-   "min_part_gap_mm": 7.16,
+   "min_part_gap_mm": 7.17,
    "slicer_warning": ""
   },
   {
@@ -973,7 +973,7 @@
     193.0,
     195.0
    ],
-   "min_part_gap_mm": 6.42,
+   "min_part_gap_mm": 6.44,
    "slicer_warning": ""
   },
   {
@@ -1061,7 +1061,7 @@
    "est_time_hm": "7 h 59 min",
    "layers": 332,
    "prime_tower_xy_mm": null,
-   "min_part_gap_mm": 6.66,
+   "min_part_gap_mm": 6.52,
    "slicer_warning": ""
   },
   {
@@ -2693,14 +2693,14 @@
   "qty_mismatch": {},
   "count_v64_json": {
    "chassis": {
-    "PETG_g": 1015.4,
+    "PETG_g": 1012.8,
     "TPU_g": 7.7,
     "pieces": 28,
     "PETG_pieces": 18,
     "TPU_pieces": 10
    },
    "module": {
-    "PETG_g": 106.7,
+    "PETG_g": 106.4,
     "TPU_g": 1.2,
     "pieces": 4,
     "PETG_pieces": 3,

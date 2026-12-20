@@ -2,7 +2,7 @@
  "PETG-0": {
   "name": "00 TEST - spline + rim, cap and skirt grooves",
   "tower_xy": null,
-  "min_gap_mm": 6.99,
+  "min_gap_mm": 7.01,
   "bed_margins": "normal",
   "positions": "tools/reference_layout.json PETG-0",
   "items": [
@@ -71,7 +71,7 @@
  "PETG-3": {
   "name": "03 BLACK - lower flange + tower + shaft + hub",
   "tower_xy": null,
-  "min_gap_mm": 7.16,
+  "min_gap_mm": 7.17,
   "bed_margins": "normal",
   "positions": "tools/reference_layout.json PETG-3",
   "items": [
@@ -174,7 +174,7 @@
    193.0,
    195.0
   ],
-  "min_gap_mm": 6.42,
+  "min_gap_mm": 6.44,
   "bed_margins": "normal",
   "positions": "tools/reference_layout.json PETG-6",
   "items": [
@@ -211,7 +211,7 @@
  "PETG-7": {
   "name": "07 BLACK IP66 - servo bay + pod cap",
   "tower_xy": null,
-  "min_gap_mm": 6.66,
+  "min_gap_mm": 6.52,
   "bed_margins": "normal",
   "positions": "packed",
   "items": [

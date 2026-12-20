@@ -137,12 +137,13 @@ Colour language: black is structure, orange is a touch point, green is the food 
   - Shaft (albero_v6): layer height 0.15 mm, 100 % infill, 5 mm brim. This is why the plate has no prime tower.
 - Supports: None.
 - Look at the finished parts:
-  - Lower flange plate: flat (lay it on a table), the skirt groove is clean, the 4.0 mm dowel hole is round.
+  - Lower flange plate: flat (lay it on a table), the skirt groove and the ring groove underneath are clean, the 4.1 mm dowel hole is round.
+  - Lower flange plate: the arc slot for the ring peg is open over its whole length, including the small round entry notch at its end (it goes through into the ring groove underneath). Its edges on the top face have a small chamfer: no flared first layer.
   - Lower flange plate, top face (the face that was on the bed): the gate blade slides on it, so it must be flat and clean. Scrape off any blob, especially round the funnel opening and the narrow drain slot next to it.
   - Shaft: both O-ring grooves are clean, the hex and the spline are sharp.
   - Hub: it fits the servo spline like the coupon you chose in step 1.
 - Work after printing:
-  - Press the 4 x 6 mm steel dowel into the 4.0 x 2.7 mm hole of the lower flange plate. Use a vice or light hammer taps, keep it square. It must stand 3.3 mm proud.
+  - Press the 4 x 6 mm steel dowel into the 4.1 x 2.7 mm hole of the lower flange plate (a light press). Use a vice or light hammer taps, keep it square. It must stand 3.3 mm proud.
   - Peel the brim off the shaft and deburr its foot.
 
 ### Step 5 - PETG-4: upper flange [chassis]
@@ -159,7 +160,7 @@ Colour language: black is structure, orange is a touch point, green is the food 
   - The plate is flat. The three press-fit pins are round and not stringy.
   - The cable-tie window is open.
 - Work after printing:
-  - Test the three pins in the holes of the lower plate: they must go in with firm hand pressure. Do not press them home yet.
+  - Test the three pins in the holes of the lower plate: they must go in with firm hand pressure (a light press). Do not press them home yet.
   - If a corner of this 180 mm plate lifted, print it again with an outer brim of 5 mm on the object (it prints alone, so the brim fits).
 
 ### Step 6 - PETG-5: chute + collar + gate blade + gate + window plates [chassis]
@@ -180,7 +181,8 @@ Colour language: black is structure, orange is a touch point, green is the food 
 - Supports: None.
 - Look at the finished parts:
   - The green bands on the gate plate (OUT, top side) and the window plate (FOOD IN, bed side) are readable.
-  - The gate blade is flat and slides freely on the gate plate.
+  - The gate blade is flat and slides freely on the gate plate. Its two holes (pivot 4.4 mm, arm 3.6 mm) are round, with a small chamfer on the bed side.
+  - The two plates drop into the bowl under their own weight in any position of their 2 notches, and lift out again.
   - Collar: the two small 3 x 3 mm pads are attached (in the model they sit 0.1 mm above the body). If one comes off, fix it with a drop of cyanoacrylate glue.
 - Work after printing:
   - Throw the prime tower away. No drilling.
@@ -201,9 +203,10 @@ Colour language: black is structure, orange is a touch point, green is the food 
   - Latch (linguetta_sicura_v63): support "normal (auto)", "On build plate only".
 - Supports: A small bed-only support under the spring tab of the latch. Nothing else.
 - Look at the finished parts:
-  - The disc label (black, bed side) is readable. The disc pockets are clean.
+  - The disc label (black, bed side) is readable. The disc pockets are clean. The sleeve under the disc is a plain tube.
   - The teardrop window of the ring is open and its top is closed without sagging strings.
-  - The spring tab of the latch flexes and springs back.
+  - The spring tab of the latch flexes and springs back. The small ledge under its nub is complete.
+  - The latch slides into the T-slot of the bowl with light friction; the release button slides in the bore of the shell.
 - Work after printing:
   - Peel the brim off the ring. Remove the small support under the latch tab.
 
@@ -356,6 +359,7 @@ Skip this step if you printed TPU-2: the module gasket is on that plate too.
 4. Slide the empty module up into the chassis: it moves freely, the two sockets find the posts over the last 18 mm, and the seams to the cap and the shell are even (0.35 mm). Hold the module when it leaves the posts on the way out.
 5. Drive each PT screw by hand (about 0.6 N m) and open each PT joint at most 5 times. Tighten the M3x40 stack screws to 0.4 N m and the two M3x16 module screws to 0.5 N m.
 6. Hose-test the closed servo bay with the cap, and the closed module, before electronics go inside.
+7. Assemble in the order of the assembly guide ("Build it yourself"): the servo bay goes onto the tower before the shell. With the shell already on, the hook on the post of the bay runs into the rib of the shell opening while the hub is already on the shaft.
 
 ## Totals
 
@@ -477,8 +481,8 @@ Harness (lengths from v64.json interface.electrical_J1.harness):
 - **Mouse ears and brims**: shell 6 mm brim, interlock ring 5 mm brim, shaft 5 mm brim, tub 2 mouse ears. Nothing else has one.
 - **Test coupons**: the groove coupons and the lip strips are cut from the real parts (bowl, cap, lower flange plate and their seals).
 - **Plain 3MF files** carry no settings, supports or enforcers (the tub mouse ears are in them as geometry).
-- The Bambu projects are generated by a script in the Bambu Studio project format (metadata `BambuStudio-02.05.00.00`). The settings come from the Bambu system profiles (BambuStudio master, resources/profiles/BBL, profile version 02.09.00.74, fetched 2026-11-09). Every plate was opened and sliced with the OrcaSlicer 2.5.0 command line, but not in Bambu Studio itself. After opening a project in Bambu Studio, check the plate list and the filament mapping and slice once.
+- The Bambu projects are generated by a script in the Bambu Studio project format (metadata `BambuStudio-02.05.00.00`). The settings come from the Bambu system profiles (BambuStudio master, resources/profiles/BBL, profile version 02.09.00.74, fetched 2026-11-09). **The projects were regenerated from the current parts but not sliced again and not opened or validated in Bambu Studio.** The last slicer run (OrcaSlicer 2.5.0 command line, every plate) was made on an earlier state of the parts. After opening a project in Bambu Studio, check the plate list and the filament mapping, slice every plate and look at the preview before printing.
 - Times and grams come from the OrcaSlicer estimator with the A1 profiles. Bambu Studio may differ by 5 to 10 %.
-- Slicer statistics: from the OrcaSlicer 2.5.0 run of 2026-11-15. Four parts changed after that run, by less than 0.5 g each: the lower flange plate (PETG-3: the drain slot next to the funnel opening starts further out), the funnel collar (PETG-5: two weep slots moved off the pins), the module tub (MOD-1) and the module lid (MOD-2: two lid screws moved). Those four plates were not sliced again: slice them once and look at the preview before printing.
+- Slicer statistics: from the OrcaSlicer 2.5.0 run of 2026-11-15, made on an earlier state of the parts. The projects, plain plates, STLs and previews were regenerated on 2026-12-20 for hardware 6.4.2 and module case 1.0.2 with the same project settings, but they were not sliced again and not opened or validated in Bambu Studio: slice every plate once and look at the preview before printing. Times and grams are the estimates of that earlier run.
 - Slicer warnings: none on any plate.
 

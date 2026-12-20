@@ -1,4 +1,4 @@
-"""Build the print package for Kibble Dispenser Outdoor hardware 6.4.1 (Bambu Lab A1 + AMS lite).
+"""Build the print package for Kibble Dispenser Outdoor hardware 6.4.2 (Bambu Lab A1 + AMS lite).
 
 Two products, five Bambu Studio projects (see plates_v64.PROJECTS), all under hardware/plates/:
   Kibble_Dispenser_v64_chassis_PETG.bambu.3mf        chassis, plates PETG-0..PETG-6
@@ -118,7 +118,22 @@ def object_entries(L, cache, single_slot):
     return list(objs.values())
 
 
-def project_config(kind, layouts_for_project):
+def project_config_kept(path, layouts_for_project):
+    """without the fetched profiles (fetch_bbl_profiles.py): keep the settings of the current project file, so the profile
+    version stays the one it was built with, and update only the wipe-tower positions of the new layout"""
+    import zipfile
+    with zipfile.ZipFile(path) as z:
+        cfg = json.loads(z.read('Metadata/project_settings.config'))
+    wt = [L['tower_xy'] if L['tower_xy'] else (15.0, 220.0) for L in layouts_for_project]
+    cfg['wipe_tower_x'] = [w3._f(x) for x, _ in wt]
+    cfg['wipe_tower_y'] = [w3._f(y) for _, y in wt]
+    return cfg
+
+
+def project_config(kind, layouts_for_project, path=None):
+    if not os.path.exists(PROFILES) and path and os.path.exists(path):
+        print('profiles not fetched: keeping the settings of', os.path.basename(path))
+        return project_config_kept(path, layouts_for_project)
     R = json.load(open(PROFILES))
     machine, process = R[MACHINE], R[PROCESS]
     if kind == 'ams3':
@@ -143,9 +158,9 @@ def write_projects(layouts, cache, thumbs):
         Ls = [layouts[p['key']] for p in plates]
         single = pr['filaments'] != 'ams3'
         bplates = [dict(name=p['name'], objects=object_entries(layouts[p['key']], cache, single)) for p in plates]
-        cfg = project_config(pr['filaments'], Ls)
-        th = {i: thumbs[p['key']] for i, p in enumerate(plates) if p['key'] in thumbs}
         path = os.path.join(OUT, pr['file'])
+        cfg = project_config(pr['filaments'], Ls, path)
+        th = {i: thumbs[p['key']] for i, p in enumerate(plates) if p['key'] in thumbs}
         w3.write_bambu_project(path, bplates, cfg, APP_VERSION, title=pr['title'], designer='', description=pr['description'], thumbnails=th)
         paths[pr['id']] = pr['file']                         # relative to hardware/plates, like the other entries
         print('wrote', path)

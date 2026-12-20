@@ -47,13 +47,15 @@ STEPS = {
         check=['Lower flange plate: 3 walls, 25 % infill. Tower: 4 walls, 100 % infill. Hub: 4 walls, 100 % infill.',
                'Shaft (albero_v6): layer height 0.15 mm, 100 % infill, 5 mm brim. This is why the plate has no prime tower.'],
         supports='None.',
-        inspect=['Lower flange plate: flat (lay it on a table), the skirt groove is clean, the 4.0 mm dowel hole is round.',
+        inspect=['Lower flange plate: flat (lay it on a table), the skirt groove and the ring groove underneath are clean, the 4.1 mm dowel hole is round.',
+                 'Lower flange plate: the arc slot for the ring peg is open over its whole length, including the small round entry notch at '
+                 'its end (it goes through into the ring groove underneath). Its edges on the top face have a small chamfer: no flared first layer.',
                  'Lower flange plate, top face (the face that was on the bed): the gate blade slides on it, so it must be flat and clean. '
                  'Scrape off any blob, especially round the funnel opening and the narrow drain slot next to it.',
                  'Shaft: both O-ring grooves are clean, the hex and the spline are sharp.',
                  'Hub: it fits the servo spline like the coupon you chose in step 1.'],
-        post=['Press the 4 x 6 mm steel dowel into the 4.0 x 2.7 mm hole of the lower flange plate. Use a vice or light hammer taps, keep it '
-              'square. It must stand 3.3 mm proud.',
+        post=['Press the 4 x 6 mm steel dowel into the 4.1 x 2.7 mm hole of the lower flange plate (a light press). Use a vice or light hammer '
+              'taps, keep it square. It must stand 3.3 mm proud.',
               'Peel the brim off the shaft and deburr its foot.']),
     'PETG-4': dict(
         load='PETG black in AMS slot 1.',
@@ -61,7 +63,8 @@ STEPS = {
         supports='None.',
         inspect=['The plate is flat. The three press-fit pins are round and not stringy.',
                  'The cable-tie window is open.'],
-        post=['Test the three pins in the holes of the lower plate: they must go in with firm hand pressure. Do not press them home yet.',
+        post=['Test the three pins in the holes of the lower plate: they must go in with firm hand pressure (a light press). Do not press '
+              'them home yet.',
               'If a corner of this 180 mm plate lifted, print it again with an outer brim of 5 mm on the object (it prints alone, so the '
               'brim fits).']),
     'PETG-5': dict(
@@ -70,7 +73,9 @@ STEPS = {
                'Chute: 5 walls, 15 %. Gate blade: 100 % infill, green only. Collar and the two plates: 3 walls, 15 %.'],
         supports='None.',
         inspect=['The green bands on the gate plate (OUT, top side) and the window plate (FOOD IN, bed side) are readable.',
-                 'The gate blade is flat and slides freely on the gate plate.',
+                 'The gate blade is flat and slides freely on the gate plate. Its two holes (pivot 4.4 mm, arm 3.6 mm) are round, with a small '
+                 'chamfer on the bed side.',
+                 'The two plates drop into the bowl under their own weight in any position of their 2 notches, and lift out again.',
                  'Collar: the two small 3 x 3 mm pads are attached (in the model they sit 0.1 mm above the body). If one comes off, fix it '
                  'with a drop of cyanoacrylate glue.'],
         post=['Throw the prime tower away. No drilling.']),
@@ -79,9 +84,10 @@ STEPS = {
         check=['Prime tower enabled. Interlock ring: 4 walls, 15 %, outer brim 5 mm. Disc: 3 walls, 15 %. Latch and button: 100 % infill.',
                'Latch (linguetta_sicura_v63): support "normal (auto)", "On build plate only".'],
         supports='A small bed-only support under the spring tab of the latch. Nothing else.',
-        inspect=['The disc label (black, bed side) is readable. The disc pockets are clean.',
+        inspect=['The disc label (black, bed side) is readable. The disc pockets are clean. The sleeve under the disc is a plain tube.',
                  'The teardrop window of the ring is open and its top is closed without sagging strings.',
-                 'The spring tab of the latch flexes and springs back.'],
+                 'The spring tab of the latch flexes and springs back. The small ledge under its nub is complete.',
+                 'The latch slides into the T-slot of the bowl with light friction; the release button slides in the bore of the shell.'],
         post=['Peel the brim off the ring. Remove the small support under the latch tab.']),
     'PETG-7': dict(
         load='PETG black in AMS slot 1. This project has its own filament settings (see the first check).',
@@ -320,6 +326,8 @@ A('4. Slide the empty module up into the chassis: it moves freely, the two socke
 A('5. Drive each PT screw by hand (about 0.6 N m) and open each PT joint at most 5 times. Tighten the M3x40 stack screws to 0.4 N m and '
   'the two M3x16 module screws to 0.5 N m.')
 A('6. Hose-test the closed servo bay with the cap, and the closed module, before electronics go inside.')
+A('7. Assemble in the order of the assembly guide ("Build it yourself"): the servo bay goes onto the tower before the shell. With the '
+  'shell already on, the hook on the post of the bay runs into the rib of the shell opening while the hub is already on the shaft.')
 A('')
 A('## Totals')
 A('')
@@ -387,8 +395,10 @@ A('- **Mouse ears and brims**: shell 6 mm brim, interlock ring 5 mm brim, shaft 
 A('- **Test coupons**: the groove coupons and the lip strips are cut from the real parts (bowl, cap, lower flange plate and their seals).')
 A('- **Plain 3MF files** carry no settings, supports or enforcers (the tub mouse ears are in them as geometry).')
 A('- The Bambu projects are generated by a script in the Bambu Studio project format (metadata `BambuStudio-02.05.00.00`). The settings come '
-  f"from the Bambu system profiles ({S['validation']['bambu_profiles']}). Every plate was opened and sliced with the OrcaSlicer 2.5.0 command "
-  'line, but not in Bambu Studio itself. After opening a project in Bambu Studio, check the plate list and the filament mapping and slice once.')
+  f"from the Bambu system profiles ({S['validation']['bambu_profiles']}). **The projects were regenerated from the current parts but not "
+  'sliced again and not opened or validated in Bambu Studio.** The last slicer run (OrcaSlicer 2.5.0 command line, every plate) was made on an '
+  'earlier state of the parts. After opening a project in Bambu Studio, check the plate list and the filament mapping, slice every plate and '
+  'look at the preview before printing.')
 A('- Times and grams come from the OrcaSlicer estimator with the A1 profiles. Bambu Studio may differ by 5 to 10 %.')
 if S['validation'].get('statistics_note'):
     A(f"- {S['validation']['statistics_note']}")
