@@ -100,6 +100,10 @@ CH_LIP = dict(anchor=(24.95, 26.5, -76.8, -74.8), root=(25.2, -76.8), tip=(23.6,
 BTN611 = dict(BTN)
 BTN611['u_boss'] = 74.0                              # boss inner face 1.5 further in (v6.1: 75.5); head 1.5 longer
 BTN_OR = dict(u=(74.6, 76.6), groove_d=16.64, id=14.0, cs=1.5)  # gland 1.32 -> squeeze 12 % (rod seal on the Ø14 head)
+# 6.4.2 (audit M5): the head is d 13.8 in the unchanged d 14.4 shell bore: 0.30 per side nominal, +0.05 as printed (the bore is
+# horizontal in the print and loses 0.1 per side; a d 14.0 head: -0.05). Gland 1.42 nominal -> 5 % squeeze; as printed (head 14.1,
+# groove 16.44) 1.17 -> 22 % (a d 14.0 head: 12 % / 29 %). The shell is not changed.
+BTN611['head_d'] = 13.8
 # ---- condensation drain (labyrinth) + sloped wet-ring floor ----
 DRAIN_XY = (-52.0, 27.0)
 DRAIN = dict(boss_r=5.0, boss_top=-97.0, ch_r=2.6, ch_z=(-102.5, -98.5), slit_w=0.8, slit_z=(-102.2, -101.2),
@@ -379,7 +383,14 @@ def build_chute611(F):
     tip_add = at(D(cyl(2 * RO, Z_CH_END611, Z_CH_END611 + 1.6, NF), cyl(2 * RI, Z_CH_END611 - 1, Z_CH_END611 + 2, NF)), CH_X, 0)
     tip_cut = at(D(cyl(2 * RO + 4, Z_CH_END611 - 1, Z_CH_END611 + CH_TIP_CH, NF),
                    hull_of((circle_pts(2 * (RO - CH_TIP_CH), NF), Z_CH_END611 - 0.01), (circle_pts(2 * RO, NF), Z_CH_END611 + CH_TIP_CH))), CH_X, 0)
-    return D(U([m, tip_add]), [tip_cut])
+    # 6.4.2 (audit m1): the inner edge of the joint flange (x -14.87) overlapped the tower's bottom flange (r 15.5) by 0.63 mm while
+    # the chute went up past it on a straight path. The flange is trimmed to r 16.0 about the shaft axis (0.50 nominal, +0.20 as
+    # printed); only the 2 mm bead round the funnel mouth loses up to 1.1 mm there, the joint face and the ears are unchanged.
+    trim = cyl(2 * CHUTE_TRIM_R, -b61.CH_FL_T - 1.0, 0.5, NF)
+    return D(U([m, tip_add]), [tip_cut, trim])
+
+
+CHUTE_TRIM_R = 16.0
 
 
 def build_chute_lip():

@@ -376,8 +376,10 @@ def build_disc61():
     plate = cyl(bd.DISC_D, DISC_Z0, DISC_Z1, n=2 * SEG)
     pc = bd.pocket_cutter(DISC_Z0, DISC_Z1)
     plate = D(plate, [pc, rotz(pc, 180)])
-    cap = revolve([(4.0, dt.CAP_CEIL), (dt.CAP_RI, dt.CAP_CEIL), (dt.CAP_RI, dt.CAP_Z0), (dt.CAP_RO, dt.CAP_Z0),
-                   (dt.CAP_RO, dt.CAP_ZS), (dt.BOSS_D / 2, dt.CAP_ZF), (4.0, dt.CAP_ZF)])
+    # 6.4.2 (audit B1): no labyrinth cap. Its 45 deg skirt (r 13.6, z 3.5..12) sat below the bowl's central bore (r 9.0, z 12.5..28)
+    # with the disc plate above it, so the disc could never go in or come out. The sleeve is now a plain d 16 tube down to the old
+    # cap ceiling (1.0 mm above the tower collar): it drops in from above, lifts out for cleaning, and its end still overhangs the
+    # bushing mouth (r 8.0 over r 6.6) as a drip shadow; the 2 shaft O-rings stay the seal.
     # sweeper ribs on the lands of the underside, skewed -30 deg (cross the +15 deg lips at ~45 deg, push crumbs round
     # to the outlet in both turning directions); kept 1.5 mm off the pocket edges
     land = Point(0, 0).buffer(RIB_R[1], resolution=128).difference(Point(0, 0).buffer(RIB_R[0], resolution=64)).difference(
@@ -392,7 +394,7 @@ def build_disc61():
             ribs2d.append(Polygon([q - 30 * d - RIB_W / 2 * nn, q + 30 * d - RIB_W / 2 * nn, q + 30 * d + RIB_W / 2 * nn, q - 30 * d + RIB_W / 2 * nn]))
     ribs2d = shapely.unary_union(ribs2d).intersection(land)
     ribs = prism(ribs2d, DISC_Z0 - RIB_H, DISC_Z0 + 0.3)
-    disc = U([plate, cyl(dt.BOSS_D, dt.CAP_ZF - 0.2, DISC_Z0 + 0.5), cap, ribs])
+    disc = U([plate, cyl(dt.BOSS_D, dt.CAP_CEIL, DISC_Z0 + 0.5), ribs])
     key_slot = box(-(dt.HEX_KEY_W + 0.3) / 2, (dt.HEX_KEY_W + 0.3) / 2, 0, dt.POCKET_AF / 2 + dt.HEX_KEY_H + 0.15, dt.BOSS_Z0 - 0.5, bd.POCKET_TOP_Z)
     disc = D(disc, [cyl(dt.SLEEVE_BORE_D, dt.CAP_CEIL - 1, dt.BOSS_Z0),
                     hull_of((circle_pts(dt.SLEEVE_BORE_D + 2 * (dt.SLEEVE_CH + 0.5)), dt.CAP_CEIL - 0.5), (circle_pts(dt.SLEEVE_BORE_D), dt.CAP_CEIL + dt.SLEEVE_CH)),

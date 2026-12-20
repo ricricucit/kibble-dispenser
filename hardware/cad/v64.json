@@ -1,8 +1,8 @@
 {
  "version": "v6.4",
- "release": "6.4.1",
+ "release": "6.4.2",
  "module_version": "case 1.0",
- "module_release": "1.0.1",
+ "module_release": "1.0.2",
  "base": "6.3.0 (v63.json): everything not listed here is unchanged",
  "split": "product = (1) mechanics + electronics-case holder [6.x], (2) detachable electronics module [case 1.x]: the mechanics can be printed now",
  "frame": "as 6.3: Z-up mm, shaft axis x=y=0, Z=0 = bowl base underside, LOCKED bayonet pose",
@@ -366,51 +366,51 @@
      ],
      "parked_clearances_mm": {
       "tail_to_P3_pad": [
-       5.79,
+       5.77,
        [
         29.4,
-        13.3,
+        13.8,
         -34.5
        ]
       ],
       "tail_to_shell_and_opening_edges": [
-       2.93,
+       2.92,
        [
         33.4,
-        -50.3,
-        -35.3
+        -50.2,
+        -35.7
        ]
       ],
       "tail_to_posts_and_webs": [
-       0.17,
+       0.14,
        [
-        14.2,
-        -57.8,
-        -35.6
+        14.1,
+        -58.0,
+        -35.9
        ]
       ],
       "tail_to_bowl_tabs_and_screws": [
-       7.9,
+       7.89,
        [
-        46.8,
-        -0.4,
-        -13.2
+        46.6,
+        -0.1,
+        -13.0
        ]
       ],
       "tail_to_lid_screw_heads": [
-       0.81,
+       0.84,
        [
         34.3,
-        -44.4,
-        -34.6
+        -44.3,
+        -34.8
        ]
       ],
       "splice_to_shell": [
-       1.09,
+       1.1,
        [
-        8.0,
+        7.7,
         -67.9,
-        -59.6
+        -59.7
        ]
       ]
      }
@@ -455,11 +455,11 @@
   "version": "case 1.0",
   "printed_parts": {
    "modulo_vasca_v64": {
-    "grams_print_est": 90.0,
+    "grams_print_est": 89.8,
     "material": "PETG"
    },
    "modulo_coperchio_v64": {
-    "grams_print_est": 16.1,
+    "grams_print_est": 16.0,
     "material": "PETG"
    },
    "modulo_guarnizione_v64": {
@@ -691,137 +691,137 @@
   "safe_to_print_now (byte-identical to 6.3.0)": {
    "chiocciola_v63": {
     "file": "chiocciola_v63.stl",
-    "sha256_16": "763357111f5ee1fc",
+    "sha256_16": "96427132bfcd106c",
     "print_file": "chiocciola_v63_print.stl",
-    "print_sha256_16": "b0d08ec2852470cd",
+    "print_sha256_16": "ef0d962f71b57cb6",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "colonna_v63": {
     "file": "colonna_v63.stl",
-    "sha256_16": "e7e48c224d41bdd1",
+    "sha256_16": "1d7f0d297c1922ae",
     "print_file": "colonna_v63_print.stl",
-    "print_sha256_16": "87262cc6b6d1fd98",
+    "print_sha256_16": "3551cd5c33c459d1",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "flangia_piano_v63": {
     "file": "flangia_piano_v63.stl",
-    "sha256_16": "b8d9216a1517fc7d",
+    "sha256_16": "76ad9cf390a88ea5",
     "print_file": "flangia_piano_v63_print.stl",
-    "print_sha256_16": "80aa530bb9c3cd67",
+    "print_sha256_16": "da84621e34ce0e06",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "flangia_alta_v63": {
     "file": "flangia_alta_v63.stl",
-    "sha256_16": "82bc1d18a5a965b9",
+    "sha256_16": "d451f58f1b7cfdbf",
     "print_file": "flangia_alta_v63_print.stl",
-    "print_sha256_16": "921c7dad6945f152",
+    "print_sha256_16": "832db2d27f654a6f",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "saracinesca_v63": {
     "file": "saracinesca_v63.stl",
-    "sha256_16": "60ba1d527c5c0f2f",
+    "sha256_16": "4391a1d51f149f7b",
     "print_file": "saracinesca_v63_print.stl",
-    "print_sha256_16": "941e139f3383034f",
+    "print_sha256_16": "c8a46e6ebed50f8d",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "anello_saracinesca_v63": {
     "file": "anello_saracinesca_v63.stl",
-    "sha256_16": "6013fef17e60a1f4",
+    "sha256_16": "a7db9e94eaa72478",
     "print_file": "anello_saracinesca_v63_print.stl",
-    "print_sha256_16": "01d33e281aa5337a",
+    "print_sha256_16": "6edd3f0dccf86313",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "passacavo_v63": {
     "file": "passacavo_v63.stl",
-    "sha256_16": "664bac89bd90e636",
+    "sha256_16": "243d372f8dd52d75",
     "print_file": "passacavo_v63_print.stl",
-    "print_sha256_16": "f606179e435d90b0",
+    "print_sha256_16": "5ae4be7422c17980",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "linguetta_sicura_v63": {
     "file": "linguetta_sicura_v63.stl",
-    "sha256_16": "7b1b4f2872f41d9b",
+    "sha256_16": "b0c0fe86eb8561ab",
     "print_file": "linguetta_sicura_v63_print.stl",
-    "print_sha256_16": "da244707183e8291",
+    "print_sha256_16": "59f6aad621a8c9c6",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "disco_v61": {
     "file": "disco_v61.stl",
-    "sha256_16": "9b215cadf3e94bd7",
+    "sha256_16": "232010765a08bfd2",
     "print_file": "disco_v61_print.stl",
-    "print_sha256_16": "d5417b44bdb59ee6",
+    "print_sha256_16": "ca5a4f09722c3901",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "piastra_gate_v62": {
     "file": "piastra_gate_v62.stl",
-    "sha256_16": "341fe6c875502a98",
+    "sha256_16": "7a65117f99dced3e",
     "print_file": "piastra_gate_v62_print.stl",
-    "print_sha256_16": "266a04650a07527b",
+    "print_sha256_16": "617a6d5a4198039b",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "piastra_finestra_v62": {
     "file": "piastra_finestra_v62.stl",
-    "sha256_16": "c758e5c1823dce7f",
+    "sha256_16": "61089dc23fa3d213",
     "print_file": "piastra_finestra_v62_print.stl",
-    "print_sha256_16": "f00df0272acbd813",
+    "print_sha256_16": "d4b0f706bcf7fe79",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "scivolo_v611": {
     "file": "scivolo_v611.stl",
-    "sha256_16": "c8b97d0932064e49",
+    "sha256_16": "d5566056956cefa3",
     "print_file": "scivolo_v611_print.stl",
-    "print_sha256_16": "44f424dcb7295e56",
+    "print_sha256_16": "612101c20d590d5e",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "colletto_v6": {
     "file": "colletto_v6.stl",
-    "sha256_16": "ef2b038ed78edd18",
+    "sha256_16": "b75d331177c6acc9",
     "print_file": "colletto_v6_print.stl",
-    "print_sha256_16": "33407cbb83557cae",
+    "print_sha256_16": "72c972c75be4b13a",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "pulsante_v611": {
     "file": "pulsante_v611.stl",
-    "sha256_16": "1845b093e139392f",
+    "sha256_16": "9a81d8a42d847d5d",
     "print_file": "pulsante_v611_print.stl",
-    "print_sha256_16": "5d8dd1ff883fe9b6",
+    "print_sha256_16": "4c1ca1bf5c56f3dc",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "albero_v6": {
     "file": "albero_v6.stl",
-    "sha256_16": "a6755f2d81065b0a",
+    "sha256_16": "0da7ffb977213296",
     "print_file": "albero_v6_print.stl",
-    "print_sha256_16": "f9479d531b59bea4",
+    "print_sha256_16": "49957ddd3d46355b",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "mozzo_v6": {
     "file": "mozzo_v6.stl",
-    "sha256_16": "5af59f612c2887cf",
+    "sha256_16": "c56c27ecb4ae02f3",
     "print_file": "mozzo_v6_print.stl",
-    "print_sha256_16": "4b16a190565775c9",
+    "print_sha256_16": "d65a371af1c806a0",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "labbro_pettine_v62": {
     "file": "labbro_pettine_v62.stl",
-    "sha256_16": "2f0cb85b46207b22",
+    "sha256_16": "b90e646219234dbd",
     "print_file": "labbro_pettine_v62_print.stl",
-    "print_sha256_16": "8d495035b8056946",
+    "print_sha256_16": "507c843ada1fa704",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
@@ -835,9 +835,9 @@
    },
    "guarnizione_piano_v5": {
     "file": "guarnizione_piano_v5.stl",
-    "sha256_16": "6c921bdb861fdefd",
+    "sha256_16": "398a746c9ee86ad7",
     "print_file": "guarnizione_piano_v5_print.stl",
-    "print_sha256_16": "e9ee6c405c7cc438",
+    "print_sha256_16": "04c062a05c90107d",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
@@ -869,7 +869,7 @@
    "scatola_v64": {
     "replaces": "scatola_v63",
     "v63": {
-     "faces": 10494,
+     "faces": 9120,
      "volume_cm3": 70.256,
      "bounds": [
       [
@@ -885,7 +885,7 @@
      ]
     },
     "v64": {
-     "faces": 17816,
+     "faces": 15410,
      "volume_cm3": 71.446,
      "bounds": [
       [
@@ -905,7 +905,7 @@
    "fondello_v64": {
     "replaces": "fondello_v63",
     "v63": {
-     "faces": 191938,
+     "faces": 124228,
      "volume_cm3": 114.7,
      "bounds": [
       [
@@ -921,7 +921,7 @@
      ]
     },
     "v64": {
-     "faces": 117886,
+     "faces": 72602,
      "volume_cm3": 91.4,
      "bounds": [
       [
@@ -941,7 +941,7 @@
    "guscio_v64": {
     "replaces": "guscio_v611",
     "v63": {
-     "faces": 159326,
+     "faces": 140506,
      "volume_cm3": 143.966,
      "bounds": [
       [
@@ -957,7 +957,7 @@
      ]
     },
     "v64": {
-     "faces": 152064,
+     "faces": 132050,
      "volume_cm3": 140.543,
      "bounds": [
       [
@@ -993,7 +993,7 @@
      ]
     },
     "v64": {
-     "faces": 1496,
+     "faces": 1500,
      "volume_cm3": 0.838,
      "bounds": [
       [
@@ -1020,13 +1020,15 @@
   "also_safe": "the chassis parts above are final too unless the interface changes: print them now, the module later"
  },
  "build_order": [
-  "1-4 as 6.3 (latch, tower module, chute, shell)",
-  "5 servo bay onto the tower: 3 x M3x40 from below (P3 now outside the bay)",
+  "1-3 latch, tower module, chute (unit upside down)",
+  "4 servo bay onto the tower BEFORE the shell: 3 x M3x40 from below (P3 outside the bay). With the shell on first, the C-hook on the south post meets the return rib of the shell opening (1.65 mm) while the hub is already on the shaft hex",
+  "5 shell with the release button from below over bowl, tower, chute and bay; 3 x PT K30x12 through the tabs",
   "5b harness: servo branch through the gland, JR female crimped on and plugged to the servo; 12 V branch to the pod-top M8; tail tied to the bay lug (cable tie 2.5 x 100)",
   "6 cap: push on, 4 x PT K30x12 + O-ring 3x1 from below (T10); the M8 plug hangs out of the opening on its 180 mm tail",
   "7 rim seal, comb lips, plates, disc from the top",
   "8 module: plug J1 with the module below the pod, lay the tail loop on the lid (between the back fence and the turret, U-turn to the north), slide up, 2 x M3x16 from below"
  ],
+ "assembly_paths_check": "hardware/cad/check_assembly_paths.py sweeps every step of this order along its insertion path, the motions (disc, gate, bayonet, button, latch drop) and the sliding, turning and press fits, nominal and with the A1 print allowances (outer +0.15 per side, holes -0.10 per side, first layer +0.20); CI runs it on every push",
  "checks": {
   "watertight_built": {
    "scatola_v64": true,
@@ -1117,11 +1119,11 @@
     "role": "shell tab screws"
    },
    "guscio_v64|labbro_ombra_v611": {
-    "overlap_mm3": 258.8089,
+    "overlap_mm3": 258.809,
     "role": "shadow-gap skirt lip on the shell"
    },
    "albero_v6|oring_shaft_9x2": {
-    "overlap_mm3": 1.3049,
+    "overlap_mm3": 1.2693,
     "role": "shaft O-rings in their grooves"
    },
    "mozzo_v6|servo": {
@@ -1137,7 +1139,7 @@
     "role": "O-ring 3x1 on the shank"
    },
    "colonna_v63|oring_shaft_9x2": {
-    "overlap_mm3": 22.9451,
+    "overlap_mm3": 8.0476,
     "role": "shaft O-rings in the bushing"
    },
    "colonna_v63|oring_face_24x2": {
@@ -1253,7 +1255,7 @@
     "role": "thread-forming engagement in the tub bosses"
    },
    "modulo_coperchio_v64|modulo_guarnizione_v64": {
-    "overlap_mm3": 14.1894,
+    "overlap_mm3": 14.1896,
     "role": "lid lip in its groove"
    },
    "modulo_coperchio_v64|socket_m8_5p": {
@@ -1273,7 +1275,7 @@
     "role": "speaker in its ring"
    },
    "lightpipes_5mm|oring_5x1_lightpipe": {
-    "overlap_mm3": 1.4936,
+    "overlap_mm3": 1.4937,
     "role": "light-pipe O-ring under the flange"
    },
    "lightpipes_5mm|leds_3mm": {
@@ -1551,40 +1553,40 @@
    "module_to_bay_and_cap": [
     0.0,
     [
-     22.8,
-     -49.2,
+     20.1,
+     -43.4,
      -89.0
     ]
    ],
    "module_to_shell_opening_edges": [
     0.35,
     [
-     30.9,
+     32.1,
      -52.0,
-     -59.9
+     -60.6
     ]
    ],
    "module_to_cap_opening_edges": [
     0.35,
     [
-     23.8,
+     21.8,
      -52.0,
-     -88.3
+     -89.2
     ]
    ],
    "lid_top_to_P3_pad": [
     1.0,
     [
-     20.6,
-     18.7,
+     19.9,
+     13.4,
      -37.0
     ]
    ],
    "lid_screw_heads_to_chassis": [
     2.6,
     [
-     36.4,
-     -45.2,
+     36.3,
+     -45.7,
      -34.6
     ]
    ],
@@ -1593,75 +1595,75 @@
     [
      44.2,
      -35.0,
-     -36.1
+     -35.0
     ]
    ],
    "J1_plug_to_bowl_tower_shell": [
     3.28,
     [
-     49.4,
-     -5.1,
-     -10.0
+     49.5,
+     -5.7,
+     -10.1
     ]
    ],
    "posts_to_module_sockets": [
     0.0,
     [
-     21.0,
-     -45.6,
+     21.6,
+     -43.1,
      -89.0
     ]
    ],
    "switch_body_to_board_A": [
-    2.64,
+    2.63,
     [
      26.6,
-     17.7,
-     -86.9
+     17.8,
+     -86.1
     ]
    ],
    "esp_stack_to_tub": [
-    0.36,
+    0.38,
     [
      42.4,
-     15.6,
+     16.0,
      -74.5
     ]
    ],
    "esp_stack_to_switch_leds": [
     2.53,
     [
-     39.9,
-     14.9,
+     40.0,
+     14.8,
      -74.5
     ]
    ],
    "speaker_to_switch": [
-    7.06,
+    7.09,
     [
-     31.1,
-     1.3,
+     31.7,
+     1.4,
      -94.0
     ]
    ],
    "J1_socket_body_to_esp_stack": [
     7.5,
     [
-     46.7,
-     -23.6,
+     40.8,
+     -21.9,
      -39.0
     ]
    ],
    "servo_to_bay_walls": [
     2.0,
     [
-     3.8,
+     -5.9,
      37.0,
-     -61.9
+     -61.6
     ]
    ],
    "cap_boss_C_D_to_gland": [
-    1.44,
+    1.45,
     [
      4.6,
      -43.3,
@@ -1671,17 +1673,17 @@
    "P3_head_to_module_lid": [
     1.6,
     [
-     18.1,
-     14.3,
+     19.7,
+     15.2,
      -35.4
     ]
    ],
    "chute_to_cap_boss_A": [
     10.86,
     [
-     -27.7,
-     19.3,
-     -34.4
+     -27.6,
+     19.2,
+     -30.0
     ]
    ]
   },
@@ -1763,8 +1765,8 @@
    "fondello_v64": 402.4,
    "guscio_v64": 821.7,
    "guarnizione_fondello_v64": 0.0,
-   "modulo_vasca_v64": 1391.0,
-   "modulo_coperchio_v64": 653.9,
+   "modulo_vasca_v64": 1391.1,
+   "modulo_coperchio_v64": 759.7,
    "modulo_guarnizione_v64": 211.1,
    "modulo_anello_speaker_v64": 0.0
   },
@@ -1928,7 +1930,7 @@
    "post_tension_MPa": 2.47,
    "SF_post_across_layers_20MPa": 8.1,
    "side_100N": "taken by the two closed sockets round the posts (\u00d89.0 in \u00d89.7) and the top lip behind the shell; post bending at the web root 12.9 MPa",
-   "module_weight_N": 2.24
+   "module_weight_N": 2.23
   },
   "module_pulled_outward_at_the_top_100N": {
    "lip_shear_area_mm2": 208.0,
@@ -2067,7 +2069,7 @@
  "grams": {
   "method": "CAD estimate as v6.2: 1.2 mm shell over the whole surface + 15 % infill of the rest, PETG 1.27 / TPU 1.21 (same formula both versions); slicer figures for v6.2 in print_v62/summary.json; 6.4: bay, cap, tub and lid are printed solid (IP66 settings), so they are counted at 96 % of the solid mass. Reviewer slicer figures for the first 6.4 issue: tub 87 g, bay 84 g, cap 110 g, shell 153 g",
   "v63": {
-   "PETG_g": 1024.1,
+   "PETG_g": 1021.5,
    "TPU_g": 7.9,
    "pieces": 28,
    "PETG_pieces": 18,
@@ -2075,14 +2077,14 @@
    "parts": 25
   },
   "chassis_v64": {
-   "PETG_g": 1015.4,
+   "PETG_g": 1012.8,
    "TPU_g": 7.7,
    "pieces": 28,
    "PETG_pieces": 18,
    "TPU_pieces": 10
   },
   "module_case_1_0": {
-   "PETG_g": 106.7,
+   "PETG_g": 106.4,
    "TPU_g": 1.2,
    "pieces": 4,
    "PETG_pieces": 3,
@@ -2109,7 +2111,7 @@
    "flangia_piano_v63": {
     "qty": 1,
     "material": "PETG",
-    "grams_print_est_each": 110.4
+    "grams_print_est_each": 110.2
    },
    "flangia_alta_v63": {
     "qty": 1,
@@ -2119,17 +2121,17 @@
    "disco_v61": {
     "qty": 1,
     "material": "PETG",
-    "grams_print_est_each": 52.6
+    "grams_print_est_each": 50.9
    },
    "piastra_gate_v62": {
     "qty": 1,
     "material": "PETG",
-    "grams_print_est_each": 24.0
+    "grams_print_est_each": 23.8
    },
    "piastra_finestra_v62": {
     "qty": 1,
     "material": "PETG",
-    "grams_print_est_each": 26.8
+    "grams_print_est_each": 26.6
    },
    "saracinesca_v63": {
     "qty": 1,
@@ -2154,7 +2156,7 @@
    "linguetta_sicura_v63": {
     "qty": 1,
     "material": "PETG",
-    "grams_print_est_each": 1.7
+    "grams_print_est_each": 1.6
    },
    "pulsante_v611": {
     "qty": 1,
@@ -2169,7 +2171,7 @@
    "albero_v6": {
     "qty": 1,
     "material": "PETG",
-    "grams_print_est_each": 4.5
+    "grams_print_est_each": 4.3
    },
    "mozzo_v6": {
     "qty": 1,
@@ -2223,12 +2225,12 @@
    "modulo_vasca_v64": {
     "qty": 1,
     "material": "PETG",
-    "grams_print_est_each": 90.0
+    "grams_print_est_each": 89.8
    },
    "modulo_coperchio_v64": {
     "qty": 1,
     "material": "PETG",
-    "grams_print_est_each": 16.1
+    "grams_print_est_each": 16.0
    },
    "modulo_guarnizione_v64": {
     "qty": 1,
@@ -2242,7 +2244,7 @@
    }
   },
   "total_v64": {
-   "PETG_g": 1122.1,
+   "PETG_g": 1119.2,
    "TPU_g": 8.9,
    "pieces": 32
   }

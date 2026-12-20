@@ -572,8 +572,26 @@ def _groove_cuts(kind, z0, z1):
     return cuts
 
 
+# 6.4.2 (audit M6): the plate rims had 0.25 radial in the bowl steps, 0.00 as printed and less at the flared first layer, so the
+# plates would not drop in or lift out. Rims 0.10 smaller in radius (0.35 radial, +0.10 as printed) with a 0.4 x 45 deg chamfer on
+# the rim edge that lies on the bed (gate plate: bottom; window plate, printed flipped: top). The bowl is not changed.
+PLATE_CLR62, PLATE_CH62 = 0.35, 0.4
+GATE_R62 = bd.BOWL_R_IN - PLATE_CLR62
+WIN_R62 = bd.BOWL_R_STEP - PLATE_CLR62
+
+
+def rim_chamfer(r, z_bed, up):
+    """cutter for a 45 deg chamfer of PLATE_CH62 on the outer rim edge at the bed face z_bed (up: the plate lies above z_bed)"""
+    c = PLATE_CH62
+    if up:
+        cone = hull_of((circle_pts(2 * (r - c - 0.5), 2 * SEG), z_bed - 0.5), (circle_pts(2 * (r + 0.01), 2 * SEG), z_bed + c + 0.01))
+        return D(cyl(2 * r + 4, z_bed - 0.5, z_bed + c, n=2 * SEG), [cone])
+    cone = hull_of((circle_pts(2 * (r + 0.01), 2 * SEG), z_bed - c - 0.01), (circle_pts(2 * (r - c - 0.5), 2 * SEG), z_bed + 0.5))
+    return D(cyl(2 * r + 4, z_bed - c, z_bed + 0.5, n=2 * SEG), [cone])
+
+
 def build_gate62():
-    g = cyl(2 * bd.GATE_R, G0, G1, n=2 * SEG)
+    g = D(cyl(2 * GATE_R62, G0, G1, n=2 * SEG), [rim_chamfer(GATE_R62, G0, True)])
     outlet = rotz(bd.loft_wedges(OUT_T, G1 + 0.5, OUT_B.buffer(bd.PL_DRAFT / PLATE_T * 0.5), G0 - 0.5), 180)
     cuts = [outlet, cyl(bd.GATE_HOLE_D, G0 - 1, G1 + 1, 96)] + _groove_cuts('out', G1 - LIPD, G1 + 1)
     cuts += bd.notch_cuts(bd.BOWL_R_IN - bd.KEY_PROT_GATE - bd.KEY_CLR, G0 - 1, G1 + 1)
@@ -581,7 +599,7 @@ def build_gate62():
 
 
 def build_window62():
-    w = cyl(2 * bd.WIN_R, W0, W1, n=2 * SEG)
+    w = D(cyl(2 * WIN_R62, W0, W1, n=2 * SEG), [rim_chamfer(WIN_R62, W1, False)])
     win = bd.loft_wedges(WIN_T, W1 + 0.5, WIN_B.buffer(bd.PL_DRAFT / PLATE_T * 0.5), W0 - 0.5)
     cuts = [win, cyl(bd.WIN_HOLE_D, W0 - 1, W1 + 1, 96)] + _groove_cuts('win', W0 - 1, W0 + LIPD)
     cuts += bd.notch_cuts(bd.BOWL_R_STEP - bd.KEY_PROT_WIN - bd.KEY_CLR, W0 - 1, W0 + 1 + PLATE_T)

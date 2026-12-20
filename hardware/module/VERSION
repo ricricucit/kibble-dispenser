@@ -4,7 +4,7 @@
 # SemVer: MAJOR = it no longer fits the holder interface; MINOR = compatible change of the case (new board slot, new
 # panel layout); PATCH = a fix that does not change the fit. "case 1.0" names the versions 1.0.x.
 # status: designed, printed, tested or field-proven, as for the hardware line.
-version = "1.0.1"
+version = "1.0.2"
 name = "case 1.0"
 status = "designed"
 folder = "hardware/module/case-1.0"

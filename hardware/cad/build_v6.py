@@ -440,23 +440,31 @@ def build_column():
 # =====================================================================================
 # ALBERO_v6 (shaft: keyed hex at both ends, 2 O-ring grooves, solid) + MOZZO_v6 (hub on the servo spline)
 # =====================================================================================
+# 6.4.2 (audit B3): the shaft is printed to the fit, not to the line. With the A1 print allowances (outer faces +0.15 per side,
+# holes -0.10 per side) a d 12.0 shaft with 8.0 AF hexes (key rib 1.2 wide up to r 4.8) jams in the d 12.4 bushing and disc
+# sleeve (+0.20 radial nominal, -0.05 as printed) and in the 8.2 AF hex pockets (+0.10 per flat, -0.15 as printed).
+# The mating holes stay as they are; only the shaft shrinks: 0.30 per side nominal, about +0.05 as printed. Lengths unchanged.
+SHAFT_FIT = dict(d=11.8, hex_af=7.6, key_w=0.9, key_top_r=4.5, or_groove_d=8.7)
+
+
 def keyed_hex(z0, z1, chamfer_bottom=False):
-    hx = hexagon(dt.HEX_AF)
-    sm = hexagon(dt.HEX_AF - 2 * dt.HEX_CHAMFER)
+    af, kw, kt = SHAFT_FIT['hex_af'], SHAFT_FIT['key_w'], SHAFT_FIT['key_top_r']
+    hx = hexagon(af)
+    sm = hexagon(af - 2 * dt.HEX_CHAMFER)
     if chamfer_bottom:
         h = hull_of((sm, z0), (hx, z0 + dt.HEX_CHAMFER), (hx, z1))
-        rib = box(-dt.HEX_KEY_W / 2, dt.HEX_KEY_W / 2, dt.HEX_AF / 2 - 0.3, dt.HEX_AF / 2 + dt.HEX_KEY_H, z0 + dt.HEX_CHAMFER, z1)
+        rib = box(-kw / 2, kw / 2, af / 2 - 0.3, kt, z0 + dt.HEX_CHAMFER, z1)
     else:
         h = hull_of((hx, z0), (hx, z1 - dt.HEX_CHAMFER), (sm, z1))
-        rib = box(-dt.HEX_KEY_W / 2, dt.HEX_KEY_W / 2, dt.HEX_AF / 2 - 0.3, dt.HEX_AF / 2 + dt.HEX_KEY_H, z0, z1 - dt.HEX_CHAMFER)
+        rib = box(-kw / 2, kw / 2, af / 2 - 0.3, kt, z0, z1 - dt.HEX_CHAMFER)
     return U([h, rib])
 
 
 def build_shaft():
     top = keyed_hex(dt.SHAFT_Z1 - 0.2, dt.HEX_Z1)
     bot = keyed_hex(SHAFT_BOT, HUB_TOP + 0.2, chamfer_bottom=True)
-    shaft = U([cyl(dt.SHAFT_D, HUB_TOP, dt.SHAFT_Z1), top, bot])
-    rg, ro = dt.OR_GROOVE_D / 2, dt.SHAFT_D / 2 + 0.5
+    shaft = U([cyl(SHAFT_FIT['d'], HUB_TOP, dt.SHAFT_Z1), top, bot])
+    rg, ro = SHAFT_FIT['or_groove_d'] / 2, SHAFT_FIT['d'] / 2 + 0.5
     grooves = []
     for zc in OR_SHAFT_Z:
         z_lo, z_hi = zc - dt.OR_GROOVE_W / 2, zc + dt.OR_GROOVE_W / 2
@@ -652,6 +660,7 @@ def fl_funnel_cavity():
 
 
 COLLAR_PINS = None
+COLLAR_PIN_D = 2.8
 
 
 def collar_pin_sites(cav):
@@ -676,7 +685,9 @@ def collar_pin_sites(cav):
 def build_collar(cav):
     """colletto_v6 (green): funnel neck lining the shelf hole, sits on the plate, 2 pins locate it, 6 weep slots"""
     ring = at(cyl(v5.NECK_OD, FL_Z1, NECK_Z1, SEG), *HOLE_C)
-    pins = [at(U([cyl(3.0, FL_Z1 - 2.5, FL_Z1 + 0.01, 32), hull_of((circle_pts(2.2, 32), FL_Z1 - 3.0), (circle_pts(3.0, 32), FL_Z1 - 2.6))]), x, y)
+    # 6.4.2: pins d 2.8 in the d 3.4 holes of the upper plate: 0.30 per side nominal, +0.05 as printed (a d 3.0 pin: -0.05)
+    pd = COLLAR_PIN_D
+    pins = [at(U([cyl(pd, FL_Z1 - 2.5, FL_Z1 + 0.01, 32), hull_of((circle_pts(pd - 0.8, 32), FL_Z1 - 3.0), (circle_pts(pd, 32), FL_Z1 - 2.6))]), x, y)
             for x, y in COLLAR_PINS]
     cuts = [cav]
     # 6.4.1: the slots at 150 and 210 deg cut the root of both pins down to a 0.8 mm sliver (the full pin then started in mid-air):

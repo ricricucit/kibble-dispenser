@@ -378,7 +378,7 @@ REVIEW = {
                               'drilling template 6.4': 'template_v64/ (panel arrow up, FRONT arrow 60 deg away, turn-the-sheet instruction)'},
     'assembly advice': 'hold the module when it leaves the posts (last 18 mm of travel are guided); fold the harness loop above the lid before pushing up (1.0 mm lid to P3 pad)'}
 v64doc = {
-    'version': VER, 'release': '6.4.1', 'module_version': CASE_VER, 'module_release': '1.0.1', 'base': '6.3.0 (v63.json): everything not listed here is unchanged',
+    'version': VER, 'release': '6.4.2', 'module_version': CASE_VER, 'module_release': '1.0.2', 'base': '6.3.0 (v63.json): everything not listed here is unchanged',
     'split': 'product = (1) mechanics + electronics-case holder [6.x], (2) detachable electronics module [case 1.x]: the mechanics can be printed now',
     'frame': 'as 6.3: Z-up mm, shaft axis x=y=0, Z=0 = bowl base underside, LOCKED bayonet pose',
     'decisions': {
@@ -398,11 +398,17 @@ v64doc = {
                                   'guscio_v64': 'shell with the module opening (z -72..-36.65) and return ribs; otherwise the 6.1.1 shell', 'guarnizione_fondello_v64': 'TPU lip for the smaller bay outline'},
         'changed_vs_6_3_meshes': CHANGED, 'new_module_parts': MODULE_NEW,
         'also_safe': 'the chassis parts above are final too unless the interface changes: print them now, the module later'},
-    'build_order': ['1-4 as 6.3 (latch, tower module, chute, shell)', '5 servo bay onto the tower: 3 x M3x40 from below (P3 now outside the bay)',
+    'build_order': ['1-3 latch, tower module, chute (unit upside down)',
+                    '4 servo bay onto the tower BEFORE the shell: 3 x M3x40 from below (P3 outside the bay). With the shell on first, the '
+                    'C-hook on the south post meets the return rib of the shell opening (1.65 mm) while the hub is already on the shaft hex',
+                    '5 shell with the release button from below over bowl, tower, chute and bay; 3 x PT K30x12 through the tabs',
                     '5b harness: servo branch through the gland, JR female crimped on and plugged to the servo; 12 V branch to the pod-top M8; tail tied to the bay lug (cable tie 2.5 x 100)',
                     '6 cap: push on, 4 x PT K30x12 + O-ring 3x1 from below (T10); the M8 plug hangs out of the opening on its 180 mm tail',
                     '7 rim seal, comb lips, plates, disc from the top',
                     '8 module: plug J1 with the module below the pod, lay the tail loop on the lid (between the back fence and the turret, U-turn to the north), slide up, 2 x M3x16 from below'],
+    'assembly_paths_check': 'hardware/cad/check_assembly_paths.py sweeps every step of this order along its insertion path, the motions '
+                            '(disc, gate, bayonet, button, latch drop) and the sliding, turning and press fits, nominal and with the A1 '
+                            'print allowances (outer +0.15 per side, holes -0.10 per side, first layer +0.20); CI runs it on every push',
     'checks': {'watertight_built': {k: bool(m.is_watertight) for k, m in P.items()}, 'watertight_exported_stl_reload': EXPORT_WT,
                'hard_interference_mm3_max': HARD_MAX, 'hard_pairs_checked': len(inter), 'hard_interference_nonzero': {k: v for k, v in inter.items() if v > 1e-3},
                'designed_contacts_mm3': {k: {'overlap_mm3': v, 'role': SOFT[frozenset(k.split('|'))]} for k, v in soft.items()},
