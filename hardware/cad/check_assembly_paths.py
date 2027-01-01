@@ -5,7 +5,7 @@ Assembly-path, motion and fit check for Kibble Dispenser Outdoor (chassis 6.4 + 
 For every assembly step of the build order (BUILD_STEPS, the same order as the "Build it yourself" flow of the assembly guide
 and cad/v64.json build_order) it sweeps the incoming part along its real insertion path against the parts already placed, runs
 the full motion sweeps (dosing disc, gate ring + blade, bayonet rise and twist, release button, latch drop) and measures the
-mating clearances that are meant to slide, turn or press, both nominal and as printed on a Bambu Lab A1:
+mating clearances that are meant to slide, turn or locate, both nominal and as printed on a Bambu Lab A1:
 
     outer faces +0.15 mm per side, holes and slots -0.20 mm on the diameter (-0.10 per side), first-layer flare (elephant foot)
     +0.20 mm per side within 0.25 mm of the bed. Faces along the print Z (layer faces) do not grow.
@@ -16,9 +16,15 @@ across its own axis); a printed section grows by an ellipse that is exact for fa
 ring by 0.15, a hole by 0.10, plus 0.20 in the first-layer band. Bought parts do not grow; TPU lips and O-rings are designed
 contacts and are left out of the collision sweeps.
 
+Fit policy (hardware/README, design rules), enforced here:
+    running    sliding and turning fits between rigid printed parts: >= +0.30 mm per side AS PRINTED, and still >= 0 with allowances
+               twice as large (a printer twice as bad as assumed)
+    located    screws or a snap already hold the part: +0.05 .. +0.15 per side as printed (no press fits between printed parts)
+    snap       elastic contacts deflect <= 0.40 mm as printed, and still touch (>= 0.05 mm) on a printer that prints true to size
+At the seat every pair of printed parts is scanned (step "seat_scan"): a gap below 0.30 as printed must be listed in SEAT_FITS with its
+reason and its own limit. The coupling servo hub > shaft > disc is turned to measure its play (step "backlash").
 A step passes when, as printed, nothing overlaps along the path or at the seat (tolerance 0.01 mm) except the designed contacts
-listed with the step (snap barb, latch spring nub, press fits), each within its stated limit; a fit passes when its clearance as
-printed is inside its band (running fits >= +0.05 per side, light press fits 0 .. 0.10 per side of interference).
+listed with the step, each within its limit, and every fit is inside its band.
 
 Usage (from anywhere):
     python hardware/cad/check_assembly_paths.py                      # committed meshes: hardware/assembly + hardware/plates/stl
@@ -52,9 +58,13 @@ GROW_HOLE = 0.10         # holes and slots, per side (0.20 on the diameter)
 EFOOT = 0.20             # first-layer flare, per side
 EFOOT_BAND = 0.25        # height of the first-layer band above the bed
 TOL = 0.01               # overlaps thinner than this are numerical contact
-RUN_MIN = 0.05           # running / sliding fits: clearance as printed per side
-PRESS_MAX = 0.10         # light press fits: interference as printed per side, at most
-MEAS_TOL = 0.005         # measuring tolerance of the sections (polygon facets, 0.002 mm simplification)
+RUN_MIN = 0.30           # running / sliding fits: clearance as printed per side
+LOC_MIN, LOC_MAX = 0.05, 0.15   # located fits: clearance as printed per side
+SNAP_MAX = 0.40          # snaps and springs: deflection as printed, at most
+SNAP_MIN = 0.05          # ... and contact at nominal size, at least
+BACKLASH_MAX = 8.0       # disc against servo, deg either way as printed. The plate openings are 7.2 deg wider than the disc pocket on each
+#                          side: up to there play costs nothing, beyond it the pocket mouth narrows by the excess; the seal margin is 47.8 deg
+MEAS_TOL = 0.015         # measuring tolerance of the sections (polygon facets, 0.002 mm simplification)
 
 DZ = 0.25                # section pitch (and the Z step of every path)
 Z0 = 0.0137              # section grid offset (keeps the sections off the design planes)
@@ -108,7 +118,7 @@ PARTS = {
 # ---------------- steps ----------------
 # path: keys {off: [x, y, z] mm, rz: deg about the shaft axis}, relative to the seat, the last key is the seat.
 # allow: designed contacts (moving, static, roi(x, y, z) -> bool or None, limit as printed in mm).
-# fits: (label, moving, static, kind, roi) measured at the seat; kind running | press | snap.
+# fits: (label, moving, static, kind, roi) measured at the seat; kind running | located | shallow.
 
 
 def lift(dz):
@@ -148,7 +158,17 @@ def at_angle(r, a):
 PEG_XY = at_angle(PEG_R, PEG_ANG)
 ARM_XY = PEG_XY
 FPIN_XY = [at_angle(57.0, a) for a in (215.0, 255.0, 290.0)]
-BARB = ann(86.4, 87.7, 65.9, 69.4)               # ring snap barb passing the groove lip on its way up (designed snap)
+BARB = ann(86.4, 87.5, 65.9, 69.4)               # ring snap barb passing the finger lips (and the peg-slot lip) on its way up
+_w = np.array([-U_BTN[1], U_BTN[0]])
+
+
+def latch_box(r0, r1, w0, w1):
+    """plan rectangle in the latch frame: r along the latch radius, w across it"""
+    return Polygon([tuple(r * U_BTN[:2] + w * _w) for r, w in ((r0, w0), (r1, w0), (r1, w1), (r0, w1))])
+
+
+SPRING = Roi(unary_union([latch_box(58.9, 62.3, 3.4, 4.9), latch_box(58.9, 62.3, -4.9, -3.4)]), desc='latch side springs on the walls of the slot')
+FOOT = Roi(latch_box(58.2, 60.1, -6.4, 6.4).difference(SPRING.region), -1, 41.5, 'latch foot between the radial walls of its slot (1.3 deep: the slot limits it)')
 NUB = ann(61.5, 66.0, 51.9, 56.6, LATCH_A - LOCK_TWIST - 15, LATCH_A + 15)   # latch spring nub during the twist (designed spring)
 # gate end stops: the blade edges against the ends of its pocket in the upper plate, at OPEN (trailing edge) and CLOSED (leading)
 STOPS = Roi(unary_union([ann(2.0, 72.0, a0=166.0, a1=173.0).region, ann(2.0, 72.0, a0=-66.0, a1=-59.5).region]), 70.2, 73.5,
@@ -165,15 +185,19 @@ BUILD_STEPS = [
          fits=[('shaft in the tower bushing', 'albero_v6', 'colonna_v63', 'running', ann(0, 7.5, -12, 5))]),
     dict(id='latch_in_bowl', title='safety latch up into the bowl T-slot (from below)', moving=['linguetta_sicura_v63'],
          static=['chiocciola_v63'], path=lift(-60),
-         fits=[('latch rail in the T-slot', 'linguetta_sicura_v63', 'chiocciola_v63', 'running', ann(57, 64, 0.5, 39.5))]),
+         allow=[('linguetta_sicura_v63', 'chiocciola_v63', SPRING, SNAP_MAX, SNAP_MIN)],
+         fits=[('latch rail in the neck of the T-slot', 'linguetta_sicura_v63', 'chiocciola_v63', 'running', Roi(latch_box(60.2, 64, -6, 6), 24, 39.5)),
+               ('latch foot in the T-slot, sideways', 'linguetta_sicura_v63', 'chiocciola_v63', 'running', Roi(unary_union([latch_box(58.7, 59.6, 5, 6.5), latch_box(58.7, 59.6, -6.5, -5)]), 24, 39.5)),
+               ('latch foot in the T-slot, radially (limited by the slot)', 'linguetta_sicura_v63', 'chiocciola_v63', 'shallow', Roi(latch_box(58.2, 60.1, -5.4, 5.4), 24, 39.5))]),
+    dict(id='chute_on_bowl', title='chute onto the funnel outlet, BEFORE the tower (from below)', moving=['scivolo_v611'],
+         static=['chiocciola_v63', 'linguetta_sicura_v63'], path=lift(-90)),
     dict(id='tower_on_bowl', title='tower with the shaft onto the bowl (from below)', moving=['colonna_v63', 'albero_v6'],
-         static=['chiocciola_v63', 'linguetta_sicura_v63', 'inserti_ciotola'], path=lift(-45)),
-    dict(id='chute_on_bowl', title='chute onto the funnel outlet on a straight path (from below)', moving=['scivolo_v611'],
-         static=['chiocciola_v63', 'colonna_v63', 'albero_v6', 'linguetta_sicura_v63'], path=lift(-90)),
+         static=['chiocciola_v63', 'linguetta_sicura_v63', 'inserti_ciotola', 'scivolo_v611', 'viti_scivolo'], path=lift(-45)),
     dict(id='bay_on_tower', title='servo bay with servo and hub onto the tower, BEFORE the shell (from below)',
          moving=['scatola_v64', 'servo', 'mozzo_v6', 'vite_mozzo', 'pressacavo'],
          static=['chiocciola_v63', 'colonna_v63', 'albero_v6', 'scivolo_v611', 'linguetta_sicura_v63', 'viti_scivolo'], path=lift(-60),
-         fits=[('shaft hex in the hub pocket', 'mozzo_v6', 'albero_v6', 'running', ann(0, 6.5, -33.4, -26.1))]),
+         fits=[('shaft tang in the hub pocket', 'mozzo_v6', 'albero_v6', 'running', ann(0, 6.5, -33.4, -26.1)),
+               ('hub neck in the tower bore', 'mozzo_v6', 'colonna_v63', 'running', ann(6.8, 9.0, -31, -26))]),
     dict(id='bay_after_shell', title='(why the bay goes first) servo bay from below with the shell already on: must be blocked',
          kind='blocked', moving=['scatola_v64', 'servo', 'mozzo_v6', 'vite_mozzo', 'pressacavo'], static=['guscio_v64'], path=lift(-60)),
     dict(id='button_in_shell', title='release button into the shell bore (from inside)', moving=['pulsante_v611'], static=['guscio_v64'],
@@ -186,54 +210,57 @@ BUILD_STEPS = [
          allow=[('pulsante_v611', 'linguetta_sicura_v63', NUB, 0.6)]),
     dict(id='cap_on', title='cap onto the servo bay and the chute (from below)', moving=['fondello_v64'],
          static=['scatola_v64', 'scivolo_v611', 'guscio_v64', 'servo', 'mozzo_v6', 'pressacavo', 'viti_m3x40'], path=lift(-60),
-         # push-on location fits (0.25 nominal between two outer contours), not sliding fits: a light press at most
-         allow=[('fondello_v64', 'scatola_v64', Roi(Point(0, 0).buffer(200), -97.0, -60.0, 'cap bosses round the bay bosses (location)'), PRESS_MAX),
-                ('fondello_v64', 'guscio_v64', Roi(Point(0, 0).buffer(200), -72.5, -66.0, 'cap spigot ring in the shell (location)'), PRESS_MAX)]),
+         fits=[('cap upstand | bay bosses', 'fondello_v64', 'scatola_v64', 'running', Roi(Point(0, 0).buffer(200), -96.0, -73.5)),
+               ('cap spigot in the shell mouth', 'fondello_v64', 'guscio_v64', 'running', Roi(Point(0, 0).buffer(200), -71.7, -67.5)),
+               ('chute end in the cap socket', 'fondello_v64', 'scivolo_v611', 'running', None)]),
     dict(id='module_in', title='electronics module up into the opening (from below)', moving=['modulo_vasca_v64', 'modulo_coperchio_v64'],
-         static=['scatola_v64', 'fondello_v64', 'guscio_v64', 'scivolo_v611', 'pressacavo', 'viti_m3x40'], path=lift(-130)),
-    dict(id='latch_retention', title='latch cannot slide out: free drop onto the release-button shaft (shell on)',
+         static=['scatola_v64', 'fondello_v64', 'guscio_v64', 'scivolo_v611', 'pressacavo', 'viti_m3x40'], path=lift(-130),
+         fits=[('module in the shell opening', 'modulo_vasca_v64', 'guscio_v64', 'running', Roi(Point(0, 0).buffer(200), -71.5, -37.5)),
+               ('module in the cap opening', 'modulo_vasca_v64', 'fondello_v64', 'running', Roi(Point(0, 0).buffer(200), -102.0, -73.5)),
+               ('holder posts in the module sockets', 'modulo_vasca_v64', 'scatola_v64', 'running', Roi(Point(0, 0).buffer(200), -88.5, -72.0))]),
+    dict(id='latch_retention', title='latch stop with the shell on: free drop onto the release-button shaft',
          kind='drop', moving=['linguetta_sicura_v63'], static=['chiocciola_v63', 'pulsante_v611', 'guscio_v64'], max_drop=1.0),
     # --- dosing: unit upright, from above ---
     dict(id='gate_plate_in', title='gate plate drops into the bowl (and lifts out for cleaning)', moving=['piastra_gate_v62'],
          static=['chiocciola_v63', 'albero_v6', 'colonna_v63', 'linguetta_sicura_v63', 'guscio_v64'], path=lift(45),
          fits=[('gate plate rim in the bowl', 'piastra_gate_v62', 'chiocciola_v63', 'running', ann(50, 56, 27.7, 31))]),
-    dict(id='disc_in', title='dosing disc drops onto the shaft hex (and lifts out for cleaning)', moving=['disco_v61'],
+    dict(id='disc_in', title='dosing disc drops onto the shaft tang (and lifts out for cleaning)', moving=['disco_v61'],
          static=['chiocciola_v63', 'piastra_gate_v62', 'albero_v6', 'colonna_v63'], path=lift(70),
          fits=[('shaft in the disc sleeve', 'disco_v61', 'albero_v6', 'running', ann(0, 7.5, 6, 23.9)),
-               ('shaft hex in the disc pocket', 'disco_v61', 'albero_v6', 'running', ann(0, 6.0, 24.1, 29.4))]),
+               ('shaft tang in the disc pocket', 'disco_v61', 'albero_v6', 'running', ann(0, 6.0, 24.1, 29.4))]),
     dict(id='window_plate_in', title='window plate drops in above the disc (and lifts out)', moving=['piastra_finestra_v62'],
          static=['chiocciola_v63', 'disco_v61', 'albero_v6'], path=lift(25),
          fits=[('window plate rim in the bowl', 'piastra_finestra_v62', 'chiocciola_v63', 'running', ann(53, 58, 36, 66))]),
     dict(id='disc_turns', title='disc and shaft turn a full turn between the plates', kind='motion', moving=['disco_v61', 'albero_v6'],
          static=['chiocciola_v63', 'piastra_gate_v62', 'piastra_finestra_v62', 'colonna_v63'], keys=[dict(rz=0), dict(rz=360)]),
     # --- flange set (on the bench, frame = hung pose) ---
-    dict(id='dowel_in', title='steel dowel pressed into the lower plate', moving=['dowel'], static=['flangia_piano_v63'], path=lift(15),
-         allow=[('dowel', 'flangia_piano_v63', near(0, 0, 2.6), PRESS_MAX)],
-         fits=[('dowel in the lower plate', 'dowel', 'flangia_piano_v63', 'press', near(0, 0, 3.0, 67.4, 70.1))]),
+    dict(id='dowel_in', title='steel dowel into the lower plate (held by the upper plate later)', moving=['dowel'], static=['flangia_piano_v63'],
+         path=lift(15), fits=[('dowel in the lower plate', 'dowel', 'flangia_piano_v63', 'located', near(0, 0, 3.0, 67.4, 69.6))]),
     dict(id='ring_on', title='interlock ring snaps on under the lower plate: peg up through the entry notch, then to OPEN',
          moving=['anello_saracinesca_v63'], static=['flangia_piano_v63'],
          path=[dict(off=[0, 0, -40], rz=RING_NOTCH_OFF), dict(off=[0, 0, 0], rz=RING_NOTCH_OFF), dict(off=[0, 0, 0], rz=0)],
-         allow=[('anello_saracinesca_v63', 'flangia_piano_v63', BARB, 0.50)],
+         allow=[('anello_saracinesca_v63', 'flangia_piano_v63', BARB, SNAP_MAX, SNAP_MIN)],
          fits=[('ring tongue in its groove, inner wall', 'anello_saracinesca_v63', 'flangia_piano_v63', 'running', ann(84.0, 85.75, 66.2, 68.7)),
-               ('ring tongue in its groove, outer wall', 'anello_saracinesca_v63', 'flangia_piano_v63', 'running', ann(85.75, 86.9, 66.2, 67.9)),
-               ('ring peg in the arc slot', 'anello_saracinesca_v63', 'flangia_piano_v63', 'running', near(*PEG_XY, 2.5, 68.8, 70.1))]),
+               ('ring tongue in its groove, outer wall', 'anello_saracinesca_v63', 'flangia_piano_v63', 'running', ann(85.75, 88.0, 68.0, 68.7)),
+               ('ring tongue | groove lip over the peg slot', 'anello_saracinesca_v63', 'flangia_piano_v63', 'running', ann(85.75, 87.5, 66.2, 67.7, -50, 70)),
+               ('ring peg in the arc slot', 'anello_saracinesca_v63', 'flangia_piano_v63', 'running', near(*PEG_XY, 2.6, 68.9, 70.1))]),
     dict(id='blade_on', title='gate blade onto the dowel and the ring peg', moving=['saracinesca_v63'],
          static=['flangia_piano_v63', 'anello_saracinesca_v63', 'dowel'], path=lift(20),
-         fits=[('blade pivot hole on the dowel', 'saracinesca_v63', 'dowel', 'running', near(0, 0, 3.0)),
-               ('ring peg in the blade arm hole', 'saracinesca_v63', 'anello_saracinesca_v63', 'running', near(*ARM_XY, 3.0, 70.2, 73.4))]),
-    dict(id='upper_plate_on', title='upper flange plate pressed on (3 pins), gate at mid-stroke', moving=['flangia_alta_v63'],
+         fits=[('blade pivot notch on the dowel', 'saracinesca_v63', 'dowel', 'running', near(0, 0, 3.0)),
+               ('ring peg in the slot of the blade arm', 'saracinesca_v63', 'anello_saracinesca_v63', 'running', near(*ARM_XY, 3.0, 70.2, 73.4))]),
+    dict(id='upper_plate_on', title='upper flange plate on (3 locating pins), gate at mid-stroke', moving=['flangia_alta_v63'],
          static=['flangia_piano_v63', 'anello_saracinesca_v63', 'saracinesca_v63', 'dowel'], path=lift(25),
          pose={'anello_saracinesca_v63': CLOSED / 2, 'saracinesca_v63': CLOSED / 2},
-         allow=[('flangia_alta_v63', 'flangia_piano_v63', near(x, y, 2.2), PRESS_MAX) for x, y in FPIN_XY],
-         fits=[(f'upper-plate pin {i + 1} in the lower plate', 'flangia_alta_v63', 'flangia_piano_v63', 'press', near(x, y, 2.6, 67.3, 70.1))
-               for i, (x, y) in enumerate(FPIN_XY)]),
+         fits=[(f'upper-plate pin {i + 1} in the lower plate', 'flangia_alta_v63', 'flangia_piano_v63', 'located', near(x, y, 2.6, 67.6, 69.6))
+               for i, (x, y) in enumerate(FPIN_XY)]
+         + [('blade in the pocket of the upper plate (mid-stroke)', 'flangia_alta_v63', 'saracinesca_v63', 'running', None)]),
     dict(id='collar_on', title='funnel collar into the upper plate (2 pins)', moving=['colletto_v6'],
          static=['flangia_alta_v63', 'flangia_piano_v63', 'saracinesca_v63'], path=lift(30),
-         fits=[('collar pins in the upper plate', 'colletto_v6', 'flangia_alta_v63', 'running', ann(0, 200, 75.0, 78.1))]),
+         fits=[('collar pins in the upper plate', 'colletto_v6', 'flangia_alta_v63', 'located', ann(0, 200, 75.4, 77.6))]),
     dict(id='gate_stroke', title='gate ring and blade: OPEN -> CLOSED -> OPEN between the plates', kind='motion',
          moving=['anello_saracinesca_v63', 'saracinesca_v63'], static=['flangia_piano_v63', 'flangia_alta_v63', 'dowel'],
          keys=[dict(rz=0), dict(rz=CLOSED), dict(rz=0)], stops=True,
-         allow=[('anello_saracinesca_v63', 'flangia_piano_v63', BARB, 0.50), ('saracinesca_v63', 'flangia_alta_v63', STOPS, 0.50)]),
+         allow=[('saracinesca_v63', 'flangia_alta_v63', STOPS, 0.0)]),
     dict(id='ring_captive', title='ring cannot drop off in service (any gate angle, blade and upper plate on)', kind='captive',
          moving=['anello_saracinesca_v63'], static=['flangia_piano_v63'], peg=near(0, 0, 0)),
     # --- bayonet (whole unit into the flange set, gate CLOSED) ---
@@ -241,13 +268,34 @@ BUILD_STEPS = [
          static=list(FLANGE) + ['colletto_v6'], pose={'anello_saracinesca_v63': CLOSED, 'saracinesca_v63': CLOSED},
          path=[dict(off=[0, 0, -80], rz=-LOCK_TWIST), dict(off=[0, 0, 0], rz=-LOCK_TWIST), dict(off=[0, 0, 0], rz=0)],
          allow=[('linguetta_sicura_v63', 'flangia_piano_v63', NUB, 2.0)],
-         fits=[('bowl rim tongue in the flange groove', 'chiocciola_v63', 'flangia_piano_v63', 'running', ann(58, 63, 66, 69))]),
+         fits=[('bowl rim tongue in the flange groove', 'chiocciola_v63', 'flangia_piano_v63', 'running', ann(58, 62.3, 66.2, 69)),
+               ('bayonet lugs inside the flange skirt', 'chiocciola_v63', 'flangia_piano_v63', 'running', ann(64.5, 68, 55.8, 60.4)),
+               ('bowl wall inside the flange hooks', 'chiocciola_v63', 'flangia_piano_v63', 'running', ann(61, 64, 52.2, 55.3))]),
     dict(id='gate_with_unit', title='gate OPEN <-> CLOSED with the unit hung', kind='motion', moving=['anello_saracinesca_v63', 'saracinesca_v63'],
          static=['flangia_piano_v63', 'flangia_alta_v63', 'dowel', 'chiocciola_v63', 'guscio_v64', 'pulsante_v611', 'linguetta_sicura_v63'],
          keys=[dict(rz=CLOSED), dict(rz=0)],
-         allow=[('anello_saracinesca_v63', 'flangia_piano_v63', BARB, 0.50), ('saracinesca_v63', 'flangia_alta_v63', STOPS, 0.50)]),
+         allow=[('saracinesca_v63', 'flangia_alta_v63', STOPS, 0.0)]),
     dict(id='button_press', title='release button pressed in its bore (gate CLOSED)', moving=['pulsante_v611'],
          static=['guscio_v64'], path=[dict(off=[0, 0, 0]), dict(off=list(-BTN_STROKE * U_BTN))], axis='button'),
+    dict(id='backlash', title='play of the coupling servo hub > shaft > disc', kind='backlash', moving=['albero_v6'], static=['mozzo_v6', 'disco_v61'],
+         joints=[('hub', 'mozzo_v6', ann(0, 6.5, -33.4, -26.8)), ('disc', 'disco_v61', ann(0, 6.5, 24.2, 29.4))]),
+    dict(id='seat_scan', title='every pair of printed parts at the seat: gap >= 0.30 as printed, or a listed fit', kind='scan', moving=UNIT + FLANGE + ['colletto_v6'], static=[]),
+]
+
+# gaps below RUN_MIN at the seat that are right: (part, part, region, lowest gap as printed, why)
+ALL_OVER = Roi(Point(0, 0).buffer(400), desc='everywhere')
+SEAT_FITS = [
+    ('chiocciola_v63', 'guscio_v64', ALL_OVER, 0.15, 'shell wall against the bowl base: does not move, 3 screws'),
+    ('chiocciola_v63', 'linguetta_sicura_v63', SPRING, -SNAP_MAX, 'latch side springs'),
+    ('chiocciola_v63', 'linguetta_sicura_v63', FOOT, 0.15, 'latch foot, radially: depth of the slot'),
+    ('guscio_v64', 'pulsante_v611', ann(0, 74.7), 0.0, 'collar of the release button on its stop (the latch spring pushes it there)'),
+    ('modulo_vasca_v64', 'modulo_coperchio_v64', ALL_OVER, LOC_MIN, 'module lid: located, 5 screws'),
+    ('flangia_piano_v63', 'flangia_alta_v63', ALL_OVER, LOC_MIN, 'locating pins, 4 wood screws'),
+    ('flangia_piano_v63', 'dowel', ALL_OVER, LOC_MIN, 'dowel: located, captive between the plates'),
+    ('flangia_alta_v63', 'dowel', ALL_OVER, LOC_MIN, 'dowel: located'),
+    ('flangia_alta_v63', 'colletto_v6', ALL_OVER, LOC_MIN, 'collar pins: located, held by the shelf'),
+    ('flangia_piano_v63', 'anello_saracinesca_v63', ann(86.0, 87.7, 65.9, 68.0), LOC_MIN, 'lips of the spring fingers under the ring barb (they give way)'),
+    ('flangia_alta_v63', 'saracinesca_v63', STOPS, 0.0, 'blade edges at the end stops of the gate'),
 ]
 
 
@@ -323,8 +371,8 @@ def _ellipse_grow(g, d_out, d_in, ang, s):
     return out
 
 
-def grow_section(g, up, n, e1, e2, h, bed):
-    """as-printed section: exterior +GROW_OUT, holes -GROW_HOLE, + EFOOT within EFOOT_BAND of the bed plane (up . X = bed)"""
+def grow_section(g, up, n, e1, e2, h, bed, f=1):
+    """as-printed section: exterior +GROW_OUT, holes -GROW_HOLE, + EFOOT within EFOOT_BAND of the bed plane (up . X = bed); all x f"""
     if up is None:
         return g
     up = np.asarray(up, float)
@@ -335,13 +383,13 @@ def grow_section(g, up, n, e1, e2, h, bed):
     else:
         ang = math.degrees(math.atan2(pin @ e2, pin @ e1))
         s = math.sqrt(max(0.0, 1.0 - k * k))
-    base = _ellipse_grow(g, GROW_OUT, GROW_HOLE, ang, s)
+    base = _ellipse_grow(g, f * GROW_OUT, f * GROW_HOLE, ang, s)
     # first-layer band: points X of the plane with bed <= up . X <= bed + EFOOT_BAND
     c0 = (up @ n) * h                             # up . X = c0 + (pin . e1) x + (pin . e2) y
     a, b = float(pin @ e1), float(pin @ e2)
     if k < 1e-3:
         if bed <= c0 <= bed + EFOOT_BAND:
-            return _ellipse_grow(g, GROW_OUT + EFOOT, GROW_HOLE + EFOOT, ang, s)
+            return _ellipse_grow(g, f * (GROW_OUT + EFOOT), f * (GROW_HOLE + EFOOT), ang, s)
         return base
     # strip a x + b y in [bed - c0, bed - c0 + band]: build it as a long thin rectangle
     L = 1000.0
@@ -351,7 +399,7 @@ def grow_section(g, up, n, e1, e2, h, bed):
     band = g.intersection(strip)
     if band.is_empty or band.area < 1e-6:
         return base
-    return unary_union([base, _ellipse_grow(band, GROW_OUT + EFOOT, GROW_HOLE + EFOOT, ang, s)])
+    return unary_union([base, _ellipse_grow(band, f * (GROW_OUT + EFOOT), f * (GROW_HOLE + EFOOT), ang, s)])
 
 
 class Part:
@@ -363,6 +411,8 @@ class Part:
         self._sec = {}
 
     def sections(self, n=(0, 0, 1), printed=False):
+        """printed: False = as designed, True (1) = with the print allowances, 2 = with twice the allowances"""
+        printed = int(printed)
         key = (tuple(np.round(n, 6)), printed)
         if key not in self._sec:
             nn, e1, e2 = plane_basis(n)
@@ -374,7 +424,7 @@ class Part:
                 if self.kind != 'printed':
                     self._sec[key] = base
                 else:
-                    self._sec[key] = {h: grow_section(g, self.up, nn, e1, e2, h, self.bed) for h, g in base.items()}
+                    self._sec[key] = {h: grow_section(g, self.up, nn, e1, e2, h, self.bed, int(printed)) for h, g in base.items()}
             else:
                 per = [mesh_sections(b, nn, hs) for b in self.bodies]
                 out = {}
@@ -598,16 +648,19 @@ def run_sweep(step, parts, pose):
             rzs = pose.get(st, 0.0)
             al = [a_ for a_ in allow if a_[0] == mv and a_[1] == st]
             roi, lim = (al[0][2], al[0][3]) if al else (None, None)
+            need = al[0][4] if al and len(al[0]) > 4 else None
             if len(al) > 1:
                 roi = Roi(unary_union([a_[2].region for a_ in al]), min(a_[2].z0 for a_ in al), max(a_[2].z1 for a_ in al),
                           '; '.join(a_[2].desc for a_ in al))
             path_w, seat = (0.0, 0.0, None), (0.0, 0.0, None)
-            dc_max, dc_at = 0.0, None
+            dc_max, dc_at, dc_nom = 0.0, None, 0.0
             for i_, s_ in enumerate(samples):
                 s2 = (s_[0], s_[1], s_[2], s_[3] + rz0)
                 tp, wp, tin, win = overlap_split(Gm, Gs, s2, nn, e1, e2, rzs, roi)
                 if tin > dc_max:
                     dc_max, dc_at = tin, win
+                if need is not None and tin > 0:
+                    dc_nom = max(dc_nom, overlap_split(Sm, Ss, s2, nn, e1, e2, rzs, roi)[2])
                 tn = overlap_split(Sm, Ss, s2, nn, e1, e2, rzs, roi)[0] if tp > TOL else 0.0
                 if i_ == len(samples) - 1:
                     seat = (tn, tp, wp)
@@ -617,8 +670,8 @@ def run_sweep(step, parts, pose):
             r = dict(moving=mv, static=st, path_nominal=round(path_w[0], 3), path_printed=round(path_w[1], 3), path_at=path_w[2],
                      seat_nominal=round(seat[0], 3), seat_printed=round(seat[1], 3), seat_at=seat[2])
             if al:
-                r['designed_contact'] = dict(where=roi.desc, limit=lim, max_printed=round(dc_max, 3), at=dc_at)
-                bad |= dc_max > lim + 1e-9
+                r['designed_contact'] = dict(where=roi.desc, limit=lim, max_printed=round(dc_max, 3), at=dc_at, max_nominal=None if need is None else round(dc_nom, 3))
+                bad |= dc_max > lim + MEAS_TOL or (need is not None and dc_nom < need - MEAS_TOL)
             r['ok'] = not bad
             ok &= not bad
             rows.append(r)
@@ -635,16 +688,20 @@ def run_fits(step, parts, pose):
         rzb = pose.get(b, 0.0)
         gn, wn = signed_gap(Pa.sections(n, False), Pb.sections(n, False), samp, nn, e1, e2, roi, rzb)
         gp, wp = signed_gap(Pa.sections(n, True), Pb.sections(n, True), samp, nn, e1, e2, roi, rzb)
-        if kind == 'running':
-            good = gp is not None and gp >= RUN_MIN - MEAS_TOL
-        elif kind == 'press':
-            good = gp is not None and -PRESS_MAX - MEAS_TOL <= gp <= MEAS_TOL
+        g2 = None
+        if kind == 'running':                       # and a printer twice as bad must still run
+            g2 = signed_gap(Pa.sections(n, 2), Pb.sections(n, 2), samp, nn, e1, e2, roi, rzb)[0]
+            good = gp is not None and gp >= RUN_MIN - MEAS_TOL and g2 >= -MEAS_TOL
+        elif kind == 'located':
+            good = gp is not None and LOC_MIN - MEAS_TOL <= gp <= LOC_MAX + MEAS_TOL
+        elif kind == 'shallow':
+            good = gp is not None and gp >= RUN_MIN / 2 - MEAS_TOL
         else:
-            good = gp is not None
+            raise ValueError(kind)
         ok &= good
         out.append(dict(fit=label, moving=a, static=b, kind=kind, nominal=None if gn is None else round(gn, 3), nominal_at=wn,
-                        printed=None if gp is None else round(gp, 3), printed_at=wp, ok=bool(good),
-                        band=f'>= +{RUN_MIN:.2f}' if kind == 'running' else (f'-{PRESS_MAX:.2f} .. 0' if kind == 'press' else 'reported')))
+                        printed=None if gp is None else round(gp, 3), printed_at=wp, printed_twice_as_bad=None if g2 is None else round(g2, 3), ok=bool(good),
+                        band={'running': f'>= +{RUN_MIN:.2f}', 'located': f'+{LOC_MIN:.2f} .. +{LOC_MAX:.2f}', 'shallow': f'>= +{RUN_MIN / 2:.2f}'}[kind]))
     return ok, out
 
 
@@ -658,12 +715,12 @@ def run_drop(step, parts):
     for k in range(1, int(10.0 / DZ) + 1):
         for st in step['static']:
             Gs = parts[st].sections(n, False)
-            t = overlap_split(Gm, Gs, (-k, 0.0, 0.0, 0.0), nn, e1, e2, 0.0, None)[0]
+            t = overlap_split(Gm, Gs, (-k, 0.0, 0.0, 0.0), nn, e1, e2, 0.0, SPRING)[0]      # the side springs do not count
             if t > TOL:
                 drop = max(0.0, (k - 1) * DZ)
                 ok = drop <= step['max_drop']
                 return ok, [dict(free_drop_mm=drop, limit=step['max_drop'], stopped_by=st, at=overlap_split(
-                    Gm, Gs, (-k, 0.0, 0.0, 0.0), nn, e1, e2, 0.0, None)[1], ok=bool(ok))]
+                    Gm, Gs, (-k, 0.0, 0.0, 0.0), nn, e1, e2, 0.0, SPRING)[1], ok=bool(ok))]
     return False, [dict(free_drop_mm='> 10', limit=step['max_drop'], ok=False)]
 
 
@@ -679,7 +736,7 @@ def run_captive(step, parts):
     rows, ok = [], True
     for a in np.arange(0.0, CLOSED - 0.01, -1.0):
         t = overlap_split(peg, Sp, (-4, 0.0, 0.0, float(a)), nn, e1, e2, 0.0, None)[0]
-        held = t > 0.3
+        held = t > 0.15                            # the gap under the peg is 2.8, the peg d 3.0 (0.8 more hold as printed)
         ok &= held
         rows.append((float(a), round(t, 3)))
     worst = min(rows, key=lambda r: r[1])
@@ -705,6 +762,59 @@ def run_stops(parts):
     return ok, [res]
 
 
+def run_backlash(step, parts):
+    """turn the shaft in its pockets until the tang touches: play either way from the centred position, per joint and summed"""
+    n = np.array([0, 0, 1.0])
+    nn, e1, e2 = plane_basis(n)
+    res = {}
+    for mode, lab in ((0, 'nominal'), (1, 'printed')):
+        tot = 0.0
+        for name, part, roi in step['joints']:
+            S = {h: g.intersection(roi.region) for h, g in parts[step['moving'][0]].sections(n, mode).items() if roi.z0 <= h <= roi.z1}
+            P = parts[part].sections(n, mode)
+            play = next((float(a) for a in np.arange(0.1, 45.0, 0.1) if overlap_split(S, P, (0, 0.0, 0.0, float(a)), nn, e1, e2, 0.0, None)[0] > TOL), 45.0)
+            res[f'{name}_{lab}'] = round(play, 1)
+            tot += play
+        res[f'total_{lab}'] = round(tot, 1)
+    ok = res['total_printed'] <= BACKLASH_MAX + 0.1 and res['total_nominal'] < 20.0
+    return ok, [dict(backlash_deg_either_way=res, limit_printed=BACKLASH_MAX, ok=bool(ok))]
+
+
+def run_scan(step, parts):
+    """every pair of printed parts (and the dowel) at the seat, as printed: gaps below RUN_MIN outside the regions of SEAT_FITS fail"""
+    n = np.array([0, 0, 1.0])
+    nn, e1, e2 = plane_basis(n)
+    names = [p for p in step['moving'] if parts[p].kind == 'printed' or p == 'dowel']
+    rows, ok = [], True
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            fits = [f for f in SEAT_FITS if {f[0], f[1]} == {a, b}]
+            A, B = parts[a].sections(n, 1), parts[b].sections(n, 1)
+            worst, at, listed = None, None, {}
+            for h in set(A) & set(B):
+                ga, gb = A[h], B[h]
+                if ga.distance(gb) >= RUN_MIN - MEAS_TOL:
+                    continue
+                act = [f for f in fits if f[2].z0 <= h <= f[2].z1]
+                for f in act:
+                    g, w = signed_gap({h: ga}, {h: gb}, (0, 0, 0, 0), nn, e1, e2, f[2])
+                    if g is not None and g < listed.get(f[4], (9e9,))[0]:
+                        listed[f[4]] = (round(g, 3), f[3], w)
+                if act:
+                    R = unary_union([f[2].region for f in act])
+                    ga, gb = ga.difference(R), gb.difference(R)
+                if ga.is_empty or gb.is_empty:
+                    continue
+                g, w = signed_gap({h: ga}, {h: gb}, (0, 0, 0, 0), nn, e1, e2, None)
+                if g is not None and g < RUN_MIN - MEAS_TOL and (worst is None or g < worst):
+                    worst, at = round(g, 3), w
+            good = worst is None and all(v[0] >= v[1] - MEAS_TOL for v in listed.values())
+            ok &= good
+            if worst is not None or listed:
+                rows.append(dict(pair=f'{a} | {b}', unlisted_gap=worst, at=at, listed={k: v[0] for k, v in listed.items()}, ok=bool(good)))
+    return ok, rows
+
+
 # =====================================================================================
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
@@ -721,7 +831,7 @@ def main():
                    if any(s.get('stops') or s.get('kind') == 'captive' for s in steps) else set()))
     parts = load_parts(a.asm, need)
     report = dict(asm=os.path.abspath(a.asm), allowances=dict(outer_per_side=GROW_OUT, hole_per_side=GROW_HOLE, first_layer=EFOOT,
-                  first_layer_band=EFOOT_BAND, running_min=RUN_MIN, press_max=PRESS_MAX, section_pitch=DZ), steps=[])
+                  first_layer_band=EFOOT_BAND, running_min=RUN_MIN, located=[LOC_MIN, LOC_MAX], snap_max=SNAP_MAX, section_pitch=DZ), steps=[])
     po = {} if a.no_print_check else check_print_orientation(parts, a.stl)
     report['print_orientation'] = po
     all_ok = all(v['ok'] for v in po.values())
@@ -737,6 +847,9 @@ def main():
             fits_ok, fits, nsamp = True, [], 0
         elif kind == 'captive':
             ok, rows = run_captive(s, parts)
+            fits_ok, fits, nsamp = True, [], 0
+        elif kind in ('backlash', 'scan'):
+            ok, rows = (run_backlash if kind == 'backlash' else run_scan)(s, parts)
             fits_ok, fits, nsamp = True, [], 0
         elif kind == 'blocked':                     # the order constraint holds: this path must collide (as printed)
             _, rows, nsamp = run_sweep(s, parts, pose)
@@ -759,15 +872,15 @@ def main():
         for r in rows:
             if 'stops' in r:
                 print(f"      stops: {r['stops']}")
-            elif 'free_drop_mm' in r or 'min_hold_mm' in r or 'blocked' in r:
+            elif 'free_drop_mm' in r or 'min_hold_mm' in r or 'blocked' in r or 'pair' in r or 'backlash_deg_either_way' in r:
                 print(f'      {r}')
             elif not r['ok'] or r.get('designed_contact'):
                 dc = r.get('designed_contact')
                 print(f"      {'ok ' if r['ok'] else 'BAD'} {r['moving']} vs {r['static']}: path {r['path_nominal']:.2f} / {r['path_printed']:.2f} "
                       f"at {r['path_at']}; seat {r['seat_nominal']:.2f} / {r['seat_printed']:.2f} at {r['seat_at']}"
-                      + (f"; designed contact {dc['max_printed']:.2f} (limit {dc['limit']}) at {dc['at']}" if dc else ''))
+                      + (f"; designed contact {dc['max_printed']:.2f} (limit {dc['limit']}, nominal {dc['max_nominal']}) at {dc['at']}" if dc else ''))
         for f in fits:
-            print(f"      {'ok ' if f['ok'] else 'BAD'} fit {f['fit']}: nominal {f['nominal']} / as printed {f['printed']} ({f['band']}) at {f['printed_at']}")
+            print(f"      {'ok ' if f['ok'] else 'BAD'} fit {f['fit']}: nominal {f['nominal']} / as printed {f['printed']} ({f['band']})" + (f", twice as bad {f['printed_twice_as_bad']}" if f['printed_twice_as_bad'] is not None else '') + f" at {f['printed_at']}")
     report['ok'] = bool(all_ok)
     report['seconds'] = round(time.time() - t0, 1)
     if a.json:
