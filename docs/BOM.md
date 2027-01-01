@@ -27,7 +27,7 @@ Stainless steel throughout. In the kit the chassis and the flange set come assem
 - **5 ×** M3 × 8 socket head cap screw, DIN 912 / ISO 4762, stainless A2: 4 × servo to the cradle in the servo bay; 1 × hub to the servo spline
 - **4 ×** M3 washer, DIN 125-A / ISO 7089 (3.2 × 7 × 0.5), stainless A2: Under the 4 servo screws
 - **9 ×** M3 brass heat-set insert, 5.7 mm long, for a 4.0 mm hole (for example Ruthex RX-M3x5.7): 3 in the bowl (stack screws), 4 in the servo cradle of the bay, 2 in the lower ends of the two module posts
-- **1 ×** Dowel pin Ø4 × 6, ISO 2338 m6, stainless: Pivot of the gate blade, pressed into the hole of the lower flange plate
+- **1 ×** Dowel pin Ø4 × 6, ISO 2338 m6, stainless: Pivot of the gate blade, in the hole of the lower flange plate, held by the upper plate
 - **1 ×** Cable tie 3.6 × 140, UV-stable PA66 (black): Strain relief: cinched round the 12 V cable in the window of the upper flange plate
 - **1 ×** Cable tie 2.5 × 100: Anchors the harness tail round the lug bar of the servo bay
 
@@ -119,7 +119,7 @@ Tutto in acciaio inox. Nel kit il telaio e il set flangia arrivano montati: serv
 - **5 ×** Vite M3 × 8 a testa cilindrica con esagono incassato, DIN 912 / ISO 4762, inox A2: 4 × servo sulla culla nel vano servo; 1 × mozzo sullo scanalato del servo
 - **4 ×** Rondella M3, DIN 125-A / ISO 7089 (3,2 × 7 × 0,5), inox A2: Sotto le 4 viti del servo
 - **9 ×** Inserto filettato M3 in ottone da inserire a caldo, lungo 5,7 mm, per foro da 4,0 mm (per esempio Ruthex RX-M3x5.7): 3 nella vasca (viti del pacco), 4 nella culla del servo del vano, 2 nelle estremità basse delle due colonnine del modulo
-- **1 ×** Spina cilindrica Ø4 × 6, ISO 2338 m6, inox: Perno della lama della saracinesca, piantato nel foro della flangia inferiore
+- **1 ×** Spina cilindrica Ø4 × 6, ISO 2338 m6, inox: Perno della lama della saracinesca, nel foro della flangia inferiore, tenuto dalla piastra superiore
 - **1 ×** Fascetta 3,6 × 140, PA66 resistente ai raggi UV (nera): Antistrappo: stretta intorno al cavo 12 V nella finestra della flangia superiore
 - **1 ×** Fascetta 2,5 × 100: Ancora la coda del cablaggio alla barretta del vano servo
 
@@ -211,7 +211,7 @@ Durchgehend Edelstahl. Im Bausatz kommen Gehäuse und Flanschsatz montiert: ihr 
 - **5 ×** Zylinderschraube M3 × 8 mit Innensechskant, DIN 912 / ISO 4762, Edelstahl A2: 4 × Servo an die Wiege im Servofach; 1 × Nabe an die Servoverzahnung
 - **4 ×** Unterlegscheibe M3, DIN 125-A / ISO 7089 (3,2 × 7 × 0,5), Edelstahl A2: Unter den 4 Servoschrauben
 - **9 ×** M3-Gewindeeinsatz aus Messing zum Einschmelzen, 5,7 mm lang, für ein 4,0-mm-Loch (zum Beispiel Ruthex RX-M3x5.7): 3 in der Schale (Stapelschrauben), 4 in der Servowiege des Fachs, 2 in den unteren Enden der beiden Modulsäulen
-- **1 ×** Zylinderstift Ø4 × 6, ISO 2338 m6, Edelstahl: Drehachse des Schieberblatts, in das Loch des unteren Flanschs eingepresst
+- **1 ×** Zylinderstift Ø4 × 6, ISO 2338 m6, Edelstahl: Drehachse des Schieberblatts, im Loch des unteren Flanschs, von der oberen Platte gehalten
 - **1 ×** Kabelbinder 3,6 × 140, UV-beständiges PA66 (schwarz): Zugentlastung: um das 12-V-Kabel im Fenster des oberen Flanschs zugezogen
 - **1 ×** Kabelbinder 2,5 × 100: Hält das Kabelbaumende am Steg des Servofachs
 

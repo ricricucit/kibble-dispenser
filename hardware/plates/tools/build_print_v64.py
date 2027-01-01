@@ -1,9 +1,9 @@
-"""Build the print package for Kibble Dispenser Outdoor hardware 6.4.2 (Bambu Lab A1 + AMS lite).
+"""Build the print package for Kibble Dispenser Outdoor hardware 6.4.3 (Bambu Lab A1 + AMS lite).
 
 Two products, five Bambu Studio projects (see plates_v64.PROJECTS), all under hardware/plates/:
-  Kibble_Dispenser_v64_chassis_PETG.bambu.3mf        chassis, plates PETG-0..PETG-6
+  Kibble_Dispenser_v64_chassis_PETG.bambu.3mf        chassis, plates PETG-1..PETG-6
   Kibble_Dispenser_v64_chassis_IP66_PETG.bambu.3mf   chassis, plate PETG-7 (servo bay + cap), low-fan PETG settings
-  Kibble_Dispenser_v64_chassis_TPU.bambu.3mf         chassis, TPU-0 test, TPU-1 seals, TPU-2 cap lip seal + module gasket
+  Kibble_Dispenser_v64_chassis_TPU.bambu.3mf         chassis, TPU-1 seals, TPU-2 cap lip seal + module gasket
   Kibble_Module_case_1.0_PETG.bambu.3mf              module, MOD-1 tub + speaker ring, MOD-2 lid, low-fan PETG settings
   Kibble_Module_case_1.0_TPU.bambu.3mf               module, MOD-TPU-1 gasket alone
   plates/<KEY>_<name>.3mf               plain 3MF per plate (any slicer; colours as base materials)

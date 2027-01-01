@@ -1,41 +1,4 @@
 {
- "PETG-0": {
-  "name": "00 TEST - spline + rim, cap and skirt grooves",
-  "tower_xy": null,
-  "min_gap_mm": 7.01,
-  "bed_margins": "normal",
-  "positions": "tools/reference_layout.json PETG-0",
-  "items": [
-   {
-    "name": "test_scanalato",
-    "part": "test_scanalato",
-    "x": 128.0,
-    "y": 149.0,
-    "rot_z_deg": 0.0
-   },
-   {
-    "name": "test_groove_rim",
-    "part": "test_groove_rim",
-    "x": 131.0,
-    "y": 119.0,
-    "rot_z_deg": 0.0
-   },
-   {
-    "name": "test_groove_cap",
-    "part": "test_groove_cap",
-    "x": 145.0,
-    "y": 114.0,
-    "rot_z_deg": 0.0
-   },
-   {
-    "name": "test_groove_skirt",
-    "part": "test_groove_skirt",
-    "x": 112.0,
-    "y": 119.0,
-    "rot_z_deg": 0.0
-   }
-  ]
- },
  "PETG-1": {
   "name": "01 BLACK - pod shell",
   "tower_xy": null,
@@ -71,7 +34,7 @@
  "PETG-3": {
   "name": "03 BLACK - lower flange + tower + shaft + hub",
   "tower_xy": null,
-  "min_gap_mm": 7.17,
+  "min_gap_mm": 7.06,
   "bed_margins": "normal",
   "positions": "tools/reference_layout.json PETG-3",
   "items": [
@@ -211,7 +174,7 @@
  "PETG-7": {
   "name": "07 BLACK IP66 - servo bay + pod cap",
   "tower_xy": null,
-  "min_gap_mm": 6.52,
+  "min_gap_mm": 7.35,
   "bed_margins": "normal",
   "positions": "packed",
   "items": [
@@ -219,7 +182,7 @@
     "name": "scatola_v64",
     "part": "scatola_v64",
     "x": 182.0,
-    "y": 130.0,
+    "y": 131.0,
     "rot_z_deg": 0.0
    },
    {
@@ -227,43 +190,6 @@
     "part": "fondello_v64",
     "x": 104.0,
     "y": 130.0,
-    "rot_z_deg": 0.0
-   }
-  ]
- },
- "TPU-0": {
-  "name": "00 TEST - rim, cap, skirt and comb lips",
-  "tower_xy": null,
-  "min_gap_mm": 7.01,
-  "bed_margins": "normal",
-  "positions": "tools/reference_layout.json TPU-0",
-  "items": [
-   {
-    "name": "test_rim_lip",
-    "part": "test_rim_lip",
-    "x": 128.0,
-    "y": 126.0,
-    "rot_z_deg": 90.0
-   },
-   {
-    "name": "test_cap_lip",
-    "part": "test_cap_lip",
-    "x": 123.0,
-    "y": 146.0,
-    "rot_z_deg": 90.0
-   },
-   {
-    "name": "test_skirt_lip",
-    "part": "test_skirt_lip",
-    "x": 128.0,
-    "y": 136.0,
-    "rot_z_deg": 90.0
-   },
-   {
-    "name": "test_comb_lip",
-    "part": "test_comb_lip",
-    "x": 126.0,
-    "y": 114.0,
     "rot_z_deg": 0.0
    }
   ]
@@ -343,7 +269,7 @@
  "TPU-2": {
   "name": "02 TPU 95A - cap lip seal + module gasket",
   "tower_xy": null,
-  "min_gap_mm": 7.45,
+  "min_gap_mm": 6.65,
   "bed_margins": "normal",
   "positions": "packed",
   "items": [
@@ -351,13 +277,13 @@
     "name": "guarnizione_fondello_v64",
     "part": "guarnizione_fondello_v64",
     "x": 153.0,
-    "y": 132.0,
+    "y": 140.0,
     "rot_z_deg": 0.0
    },
    {
     "name": "modulo_guarnizione_v64",
     "part": "modulo_guarnizione_v64",
-    "x": 108.0,
+    "x": 109.0,
     "y": 130.0,
     "rot_z_deg": 0.0
    }
@@ -366,22 +292,22 @@
  "MOD-1": {
   "name": "M1 BLACK IP66 - module tub + speaker ring",
   "tower_xy": null,
-  "min_gap_mm": 7.38,
+  "min_gap_mm": 7.01,
   "bed_margins": "normal",
   "positions": "packed",
   "items": [
    {
     "name": "modulo_vasca_v64",
     "part": "modulo_vasca_v64",
-    "x": 120.0,
-    "y": 130.0,
-    "rot_z_deg": 0.0
+    "x": 128.0,
+    "y": 137.0,
+    "rot_z_deg": 270.0
    },
    {
     "name": "modulo_anello_speaker_v64",
     "part": "modulo_anello_speaker_v64",
-    "x": 154.0,
-    "y": 84.0,
+    "x": 83.0,
+    "y": 103.0,
     "rot_z_deg": 0.0
    }
   ]

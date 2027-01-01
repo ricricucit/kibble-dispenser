@@ -1,6 +1,6 @@
 {
- "project": "Kibble Dispenser Outdoor hardware 6.4.2 (chassis 6.4 + electronics module case 1.0, 1.0.2)",
- "generated": "2026-12-20",
+ "project": "Kibble Dispenser Outdoor hardware 6.4.3 (chassis 6.4 + electronics module case 1.0, 1.0.3)",
+ "generated": "2027-01-01",
  "printer": {
   "model": "Bambu Lab A1",
   "bed_mm": [
@@ -30,7 +30,6 @@
     "Kibble_Dispenser_v64_chassis_TPU.bambu.3mf"
    ],
    "plates": [
-    "PETG-0",
     "PETG-1",
     "PETG-2",
     "PETG-3",
@@ -38,23 +37,22 @@
     "PETG-5",
     "PETG-6",
     "PETG-7",
-    "TPU-0",
     "TPU-1",
     "TPU-2"
    ],
    "totals": {
     "grams_per_filament": {
-     "PETG black": 783.7,
+     "PETG black": 776.8,
      "PETG green": 63.8,
      "PETG orange": 120.3,
-     "TPU yellow": 6.8
+     "TPU yellow": 6.3
     },
-    "grams_PETG": 967.8,
-    "grams_TPU": 6.8,
-    "time_min": 2325.3,
-    "time_hm": "38 h 45 min",
+    "grams_PETG": 960.9,
+    "grams_TPU": 6.3,
+    "time_min": 2281.5,
+    "time_hm": "38 h 01 min",
     "colour_swaps": 18,
-    "plates": 10
+    "plates": 8
    },
    "note": "TPU-2 (cap lip seal + module gasket, shared plate) is counted separately in shared_plate_TPU_2"
   },
@@ -215,7 +213,7 @@
     "warnings": []
    }
   },
-  "statistics_note": "Slicer statistics: from the OrcaSlicer 2.5.0 run of 2026-11-15, made on an earlier state of the parts. The projects, plain plates, STLs and previews were regenerated on 2026-12-20 for hardware 6.4.2 and module case 1.0.2 with the same project settings, but they were not sliced again and not opened or validated in Bambu Studio: slice every plate once and look at the preview before printing. Times and grams are the estimates of that earlier run.",
+  "statistics_note": "Slicer statistics: from the OrcaSlicer 2.5.0 run of 2026-11-15, made on an earlier state of the parts. The projects, plain plates, STLs and previews were regenerated on 2027-01-01 for hardware 6.4.3 and module case 1.0.3 with the same project settings, but they were not sliced again and not opened or validated in Bambu Studio: slice every plate once and look at the preview before printing. Times and grams are the estimates of that earlier run.",
   "bambu_profiles": "BambuStudio master, resources/profiles/BBL, profile version 02.09.00.74, fetched 2026-11-09",
   "application_tag": "BambuStudio-02.05.00.00",
   "ip66_filament_overrides": {
@@ -276,7 +274,6 @@
    "zero_volume_fins": "none in the print files of the 8 parts marked drop_fins (all load as one watertight body)",
    "elefant_foot_compensation_object_override": "verified on a test slice: the per-object value changes the first-layer outline (0.075 -> 0.30 moved the outer radius of the speaker ring by 0.225 mm)",
    "guscio_v64_supports": "G-code check: support only in three clusters at the tab angles, radius 49..75 mm from the shell axis, print z 0.2..63.8",
-   "test_coupons": "test_groove_cap (961.6 mm3) and test_cap_lip (77.7 mm3) are cut from the cap and the cap lip seal",
    "modulo_vasca_v64_button_recess": {
     "finding": "with support off the full tub gets \"floating regions\"; band bisection (support off): cut at z<=12 and z<=20 no warning, z<=24 warning; part above z 23 or 24.5 no warning",
     "cause": "the two upper corners of the d17 button recess where its rim meets the leaning outer skin start as free slivers at print z 21.5 (assembly (57.1, 12.2, -82.5) and (53.1, 26.3, -82.4)) and join the skin about 2.5 mm higher",
@@ -288,124 +285,6 @@
  },
  "plates": [
   {
-   "key": "PETG-0",
-   "name": "00 TEST - spline + rim, cap and skirt grooves",
-   "purpose": "print first: spline clearance for mozzo_v6; groove coupons for the TPU test strips",
-   "material": "PETG",
-   "product": "chassis",
-   "duplicate_of": null,
-   "bambu_project": "Kibble_Dispenser_v64_chassis_PETG.bambu.3mf",
-   "plate_in_project": 1,
-   "plain_3mf": "plates/PETG-0_spline__rim_cap_and_skirt_grooves.3mf",
-   "preview_top": "preview/PETG-0_top.png",
-   "preview_iso": "preview/PETG-0_iso.png",
-   "parts": [
-    {
-     "id": "test_scanalato",
-     "label": "Spline fit test (3 coupons)",
-     "qty": 1,
-     "material": "PETG",
-     "colours": [
-      "black"
-     ],
-     "slots": [
-      "AMS lite slot 1"
-     ],
-     "product": "chassis",
-     "settings": {
-      "wall_loops": "4",
-      "sparse_infill_density": "100%"
-     },
-     "print_note": "socket on the bed; 1/2/3 notches = 0.05/0.10/0.20 mm radial clearance; mozzo_v6 is built with 0.10",
-     "helper_volumes": []
-    },
-    {
-     "id": "test_groove_rim",
-     "label": "Bowl rim groove coupon (30 mm cut of chiocciola_v63)",
-     "qty": 1,
-     "material": "PETG",
-     "colours": [
-      "black"
-     ],
-     "slots": [
-      "AMS lite slot 1"
-     ],
-     "product": "chassis",
-     "settings": {
-      "wall_loops": "3",
-      "sparse_infill_density": "15%"
-     },
-     "print_note": "rim with the 3.0 x 2.2 lip-seal groove; cut face on the bed",
-     "helper_volumes": []
-    },
-    {
-     "id": "test_groove_cap",
-     "label": "Cap upstand groove coupon (20 mm cut of fondello_v64)",
-     "qty": 1,
-     "material": "PETG",
-     "colours": [
-      "black"
-     ],
-     "slots": [
-      "AMS lite slot 1"
-     ],
-     "product": "chassis",
-     "settings": {
-      "wall_loops": "5",
-      "inner_wall_line_width": "0.42",
-      "outer_wall_line_width": "0.42",
-      "sparse_infill_density": "100%",
-      "top_shell_layers": "5",
-      "bottom_shell_layers": "5",
-      "seam_position": "back",
-      "print_flow_ratio": "1.03"
-     },
-     "print_note": "straight side of the cap upstand with the 2.2 x 1.15 retaining groove; cut face on the bed",
-     "helper_volumes": []
-    },
-    {
-     "id": "test_groove_skirt",
-     "label": "Flange skirt groove coupon (30 mm cut of flangia_piano_v63)",
-     "qty": 1,
-     "material": "PETG",
-     "colours": [
-      "black"
-     ],
-     "slots": [
-      "AMS lite slot 1"
-     ],
-     "product": "chassis",
-     "settings": {
-      "wall_loops": "3",
-      "sparse_infill_density": "25%"
-     },
-     "print_note": "plate edge with the skirt-lip groove (groove up); shelf face on the bed",
-     "helper_volumes": []
-    }
-   ],
-   "filament_slots": [
-    "AMS lite slot 1 = PETG black"
-   ],
-   "colour_swaps": 0,
-   "est_grams_per_filament": {
-    "PETG black": {
-     "slot": "AMS lite slot 1",
-     "grams": 6.9,
-     "model": 6.9,
-     "support": 0.0,
-     "prime_tower": 0.0,
-     "flush": 0.0
-    }
-   },
-   "est_grams_total": 6.9,
-   "est_time_min": 31.5,
-   "est_time_hm": "0 h 31 min",
-   "layers": 60,
-   "prime_tower_xy_mm": null,
-   "min_part_gap_mm": 7.01,
-   "slicer_warning": ""
-  },
-  {
    "key": "PETG-1",
    "name": "01 BLACK - pod shell",
    "purpose": "the shell with the module opening; 6 mm brim; tree supports under the 3 bowl tabs only",
@@ -413,7 +292,7 @@
    "product": "chassis",
    "duplicate_of": null,
    "bambu_project": "Kibble_Dispenser_v64_chassis_PETG.bambu.3mf",
-   "plate_in_project": 2,
+   "plate_in_project": 1,
    "plain_3mf": "plates/PETG-1_pod_shell.3mf",
    "preview_top": "preview/PETG-1_top.png",
    "preview_iso": "preview/PETG-1_iso.png",
@@ -478,7 +357,7 @@
    "product": "chassis",
    "duplicate_of": null,
    "bambu_project": "Kibble_Dispenser_v64_chassis_PETG.bambu.3mf",
-   "plate_in_project": 3,
+   "plate_in_project": 2,
    "plain_3mf": "plates/PETG-2_bowl.3mf",
    "preview_top": "preview/PETG-2_top.png",
    "preview_iso": "preview/PETG-2_iso.png",
@@ -536,7 +415,7 @@
    "product": "chassis",
    "duplicate_of": null,
    "bambu_project": "Kibble_Dispenser_v64_chassis_PETG.bambu.3mf",
-   "plate_in_project": 4,
+   "plate_in_project": 3,
    "plain_3mf": "plates/PETG-3_lower_flange__tower__shaft__hub.3mf",
    "preview_top": "preview/PETG-3_top.png",
    "preview_iso": "preview/PETG-3_iso.png",
@@ -557,7 +436,7 @@
       "wall_loops": "3",
       "sparse_infill_density": "25%"
      },
-     "print_note": "shelf-side face on the bed (d4.1 x 2.7 dowel hole with a 0.4 lead-in); press the 4 x 6 dowel in after printing (light press, in a vice); no supports",
+     "print_note": "shelf-side face on the bed (d4.35 x 2.7 dowel hole with a 0.4 lead-in; the 4 x 6 dowel drops in); 5 spring fingers in the rim; no supports",
      "helper_volumes": []
     },
     {
@@ -598,7 +477,7 @@
       "brim_type": "outer_only",
       "brim_width": "5"
      },
-     "print_note": "bottom hex on the bed; 100 % infill; 0.15 mm layers; 5 mm brim",
+     "print_note": "bottom tang on the bed; 100 % infill; 0.15 mm layers; 5 mm brim",
      "helper_volumes": []
     },
     {
@@ -617,7 +496,7 @@
       "wall_loops": "4",
       "sparse_infill_density": "100%"
      },
-     "print_note": "spline socket on the bed (print test_scanalato first); 100 % infill",
+     "print_note": "spline socket on the bed; 100 % infill; try it on the servo spline right after printing",
      "helper_volumes": []
     }
    ],
@@ -640,7 +519,7 @@
    "est_time_hm": "5 h 52 min",
    "layers": 536,
    "prime_tower_xy_mm": null,
-   "min_part_gap_mm": 7.17,
+   "min_part_gap_mm": 7.06,
    "slicer_warning": ""
   },
   {
@@ -651,14 +530,14 @@
    "product": "chassis",
    "duplicate_of": null,
    "bambu_project": "Kibble_Dispenser_v64_chassis_PETG.bambu.3mf",
-   "plate_in_project": 5,
+   "plate_in_project": 4,
    "plain_3mf": "plates/PETG-4_upper_flange.3mf",
    "preview_top": "preview/PETG-4_top.png",
    "preview_iso": "preview/PETG-4_iso.png",
    "parts": [
     {
      "id": "flangia_alta_v63",
-     "label": "Upper flange plate (3 press-fit pins, tie window)",
+     "label": "Upper flange plate (3 locating pins, tie window)",
      "qty": 1,
      "material": "PETG",
      "colours": [
@@ -672,7 +551,7 @@
       "wall_loops": "3",
       "sparse_infill_density": "25%"
      },
-     "print_note": "shelf face on the bed, the 3 press-fit pins grow up; no supports",
+     "print_note": "shelf face on the bed, the 3 locating pins grow up; no supports",
      "helper_volumes": []
     }
    ],
@@ -706,7 +585,7 @@
    "product": "chassis",
    "duplicate_of": null,
    "bambu_project": "Kibble_Dispenser_v64_chassis_PETG.bambu.3mf",
-   "plate_in_project": 6,
+   "plate_in_project": 5,
    "plain_3mf": "plates/PETG-5_chute__collar__gate_blade__gate__window_plates.3mf",
    "preview_top": "preview/PETG-5_top.png",
    "preview_iso": "preview/PETG-5_iso.png",
@@ -853,7 +732,7 @@
    "product": "chassis",
    "duplicate_of": null,
    "bambu_project": "Kibble_Dispenser_v64_chassis_PETG.bambu.3mf",
-   "plate_in_project": 7,
+   "plate_in_project": 6,
    "plain_3mf": "plates/PETG-6_interlock_ring__disc__latch__button.3mf",
    "preview_top": "preview/PETG-6_top.png",
    "preview_iso": "preview/PETG-6_iso.png",
@@ -1061,128 +940,7 @@
    "est_time_hm": "7 h 59 min",
    "layers": 332,
    "prime_tower_xy_mm": null,
-   "min_part_gap_mm": 6.52,
-   "slicer_warning": ""
-  },
-  {
-   "key": "TPU-0",
-   "name": "00 TEST - rim, cap, skirt and comb lips",
-   "purpose": "print first: the thin TPU flaps (0.5 rim, 0.5 skirt, comb slits, cap lip)",
-   "material": "TPU",
-   "product": "chassis",
-   "duplicate_of": null,
-   "bambu_project": "Kibble_Dispenser_v64_chassis_TPU.bambu.3mf",
-   "plate_in_project": 1,
-   "plain_3mf": "plates/TPU-0_rim_cap_skirt_and_comb_lips.3mf",
-   "preview_top": "preview/TPU-0_top.png",
-   "preview_iso": "preview/TPU-0_iso.png",
-   "parts": [
-    {
-     "id": "test_rim_lip",
-     "label": "TPU rim lip seal test arc (30 mm)",
-     "qty": 1,
-     "material": "TPU 95A",
-     "colours": [
-      "yellow"
-     ],
-     "slots": [
-      "external spool"
-     ],
-     "product": "chassis",
-     "settings": {
-      "wall_loops": "2",
-      "sparse_infill_density": "100%",
-      "wall_generator": "arachne",
-      "outer_wall_speed": "15",
-      "inner_wall_speed": "15"
-     },
-     "print_note": "same cut box as test_groove_rim; foot on the bed",
-     "helper_volumes": []
-    },
-    {
-     "id": "test_cap_lip",
-     "label": "TPU cap lip seal test strip (20 mm)",
-     "qty": 1,
-     "material": "TPU 95A",
-     "colours": [
-      "yellow"
-     ],
-     "slots": [
-      "external spool"
-     ],
-     "product": "chassis",
-     "settings": {
-      "wall_loops": "2",
-      "sparse_infill_density": "100%"
-     },
-     "print_note": "same cut box as test_groove_cap; base on the bed",
-     "helper_volumes": []
-    },
-    {
-     "id": "test_skirt_lip",
-     "label": "TPU skirt lip test arc (30 mm)",
-     "qty": 1,
-     "material": "TPU 95A",
-     "colours": [
-      "yellow"
-     ],
-     "slots": [
-      "external spool"
-     ],
-     "product": "chassis",
-     "settings": {
-      "wall_loops": "2",
-      "sparse_infill_density": "100%",
-      "wall_generator": "arachne",
-      "outer_wall_speed": "15",
-      "inner_wall_speed": "15"
-     },
-     "print_note": "same cut box as test_groove_skirt; anchor on the bed",
-     "helper_volumes": []
-    },
-    {
-     "id": "test_comb_lip",
-     "label": "TPU comb lip test (spare labbro_pettine_v62)",
-     "qty": 1,
-     "material": "TPU 95A",
-     "colours": [
-      "yellow"
-     ],
-     "slots": [
-      "external spool"
-     ],
-     "product": "chassis",
-     "settings": {
-      "wall_loops": "2",
-      "sparse_infill_density": "100%",
-      "wall_generator": "arachne",
-      "outer_wall_speed": "15",
-      "inner_wall_speed": "15"
-     },
-     "print_note": "one spare comb lip: check the slits and the flap",
-     "helper_volumes": []
-    }
-   ],
-   "filament_slots": [
-    "external spool = TPU yellow"
-   ],
-   "colour_swaps": 0,
-   "est_grams_per_filament": {
-    "TPU yellow": {
-     "slot": "external spool",
-     "grams": 0.5,
-     "model": 0.5,
-     "support": 0.0,
-     "prime_tower": 0.0,
-     "flush": 0.0
-    }
-   },
-   "est_grams_total": 0.5,
-   "est_time_min": 12.3,
-   "est_time_hm": "0 h 12 min",
-   "layers": 26,
-   "prime_tower_xy_mm": null,
-   "min_part_gap_mm": 7.01,
+   "min_part_gap_mm": 7.35,
    "slicer_warning": ""
   },
   {
@@ -1193,7 +951,7 @@
    "product": "chassis",
    "duplicate_of": null,
    "bambu_project": "Kibble_Dispenser_v64_chassis_TPU.bambu.3mf",
-   "plate_in_project": 2,
+   "plate_in_project": 1,
    "plain_3mf": "plates/TPU-1_seals.3mf",
    "preview_top": "preview/TPU-1_top.png",
    "preview_iso": "preview/TPU-1_iso.png",
@@ -1355,7 +1113,7 @@
    "product": "chassis",
    "duplicate_of": null,
    "bambu_project": "Kibble_Dispenser_v64_chassis_TPU.bambu.3mf",
-   "plate_in_project": 3,
+   "plate_in_project": 2,
    "plain_3mf": "plates/TPU-2_cap_lip_seal__module_gasket.3mf",
    "preview_top": "preview/TPU-2_top.png",
    "preview_iso": "preview/TPU-2_iso.png",
@@ -1423,7 +1181,7 @@
    "est_time_hm": "0 h 26 min",
    "layers": 14,
    "prime_tower_xy_mm": null,
-   "min_part_gap_mm": 7.45,
+   "min_part_gap_mm": 6.65,
    "slicer_warning": ""
   },
   {
@@ -1513,7 +1271,7 @@
    "est_time_hm": "4 h 10 min",
    "layers": 413,
    "prime_tower_xy_mm": null,
-   "min_part_gap_mm": 7.38,
+   "min_part_gap_mm": 7.01,
    "slicer_warning": ""
   },
   {
@@ -1638,18 +1396,18 @@
  ],
  "totals": {
   "grams_per_filament": {
-   "PETG black": 891.9,
+   "PETG black": 885.0,
    "PETG green": 63.8,
    "PETG orange": 120.3,
-   "TPU yellow": 9.0
+   "TPU yellow": 8.5
   },
-  "grams_PETG": 1076.0,
-  "grams_TPU": 9.0,
-  "time_min": 2653.8,
-  "time_hm": "44 h 13 min",
+  "grams_PETG": 1069.1,
+  "grams_TPU": 8.5,
+  "time_min": 2610.0,
+  "time_hm": "43 h 30 min",
   "colour_swaps": 18,
-  "plates": 13,
-  "note": "slicer estimates (OrcaSlicer 2.5.0 with the Bambu A1 system profiles); include supports, prime tower and flush; test plates included; MOD-TPU-1 (duplicate of the gasket on TPU-2) not counted"
+  "plates": 11,
+  "note": "slicer estimates (OrcaSlicer 2.5.0 with the Bambu A1 system profiles); include supports, prime tower and flush; MOD-TPU-1 (duplicate of the gasket on TPU-2) not counted"
  },
  "purge_per_swap_A1": {
   "model": "Bambu Studio colour flush model (FlushVolCalc) + A1 nozzle volume 92 mm3, multiplier 1.0; these values are written into flush_volumes_matrix of the chassis PETG project",
@@ -1797,7 +1555,7 @@
   },
   {
    "id": "flangia_alta_v63",
-   "label": "Upper flange plate (3 press-fit pins, tie window)",
+   "label": "Upper flange plate (3 locating pins, tie window)",
    "kind": "part",
    "product": "chassis",
    "material": "PETG",
@@ -2241,158 +1999,6 @@
    ],
    "source": "v64.json",
    "kit_module": null
-  },
-  {
-   "id": "test_scanalato",
-   "label": "Spline fit test (3 coupons)",
-   "kind": "test",
-   "product": "chassis",
-   "material": "PETG",
-   "qty": 1,
-   "colours": [
-    "black"
-   ],
-   "plates": [
-    "PETG-0"
-   ],
-   "stl": [
-    "stl/test_scanalato_print.stl"
-   ],
-   "source": "drivetrain.json",
-   "kit_module": null
-  },
-  {
-   "id": "test_groove_rim",
-   "label": "Bowl rim groove coupon (30 mm cut of chiocciola_v63)",
-   "kind": "test",
-   "product": "chassis",
-   "material": "PETG",
-   "qty": 1,
-   "colours": [
-    "black"
-   ],
-   "plates": [
-    "PETG-0"
-   ],
-   "stl": [
-    "stl/test_groove_rim_print.stl"
-   ],
-   "source": "cut from chiocciola_v63.stl",
-   "kit_module": null
-  },
-  {
-   "id": "test_groove_cap",
-   "label": "Cap upstand groove coupon (20 mm cut of fondello_v64)",
-   "kind": "test",
-   "product": "chassis",
-   "material": "PETG",
-   "qty": 1,
-   "colours": [
-    "black"
-   ],
-   "plates": [
-    "PETG-0"
-   ],
-   "stl": [
-    "stl/test_groove_cap_print.stl"
-   ],
-   "source": "cut from fondello_v64.stl",
-   "kit_module": null
-  },
-  {
-   "id": "test_groove_skirt",
-   "label": "Flange skirt groove coupon (30 mm cut of flangia_piano_v63)",
-   "kind": "test",
-   "product": "chassis",
-   "material": "PETG",
-   "qty": 1,
-   "colours": [
-    "black"
-   ],
-   "plates": [
-    "PETG-0"
-   ],
-   "stl": [
-    "stl/test_groove_skirt_print.stl"
-   ],
-   "source": "cut from flangia_piano_v63.stl",
-   "kit_module": null
-  },
-  {
-   "id": "test_rim_lip",
-   "label": "TPU rim lip seal test arc (30 mm)",
-   "kind": "test",
-   "product": "chassis",
-   "material": "TPU 95A",
-   "qty": 1,
-   "colours": [
-    "yellow"
-   ],
-   "plates": [
-    "TPU-0"
-   ],
-   "stl": [
-    "stl/test_rim_lip_print.stl"
-   ],
-   "source": "cut from guarnizione_baionetta_v61.stl",
-   "kit_module": null
-  },
-  {
-   "id": "test_cap_lip",
-   "label": "TPU cap lip seal test strip (20 mm)",
-   "kind": "test",
-   "product": "chassis",
-   "material": "TPU 95A",
-   "qty": 1,
-   "colours": [
-    "yellow"
-   ],
-   "plates": [
-    "TPU-0"
-   ],
-   "stl": [
-    "stl/test_cap_lip_print.stl"
-   ],
-   "source": "cut from guarnizione_fondello_v64.stl",
-   "kit_module": null
-  },
-  {
-   "id": "test_skirt_lip",
-   "label": "TPU skirt lip test arc (30 mm)",
-   "kind": "test",
-   "product": "chassis",
-   "material": "TPU 95A",
-   "qty": 1,
-   "colours": [
-    "yellow"
-   ],
-   "plates": [
-    "TPU-0"
-   ],
-   "stl": [
-    "stl/test_skirt_lip_print.stl"
-   ],
-   "source": "cut from labbro_ombra_v611.stl",
-   "kit_module": null
-  },
-  {
-   "id": "test_comb_lip",
-   "label": "TPU comb lip test (spare labbro_pettine_v62)",
-   "kind": "test",
-   "product": "chassis",
-   "material": "TPU 95A",
-   "qty": 1,
-   "colours": [
-    "yellow"
-   ],
-   "plates": [
-    "TPU-0"
-   ],
-   "stl": [
-    "stl/test_comb_lip_print.stl"
-   ],
-   "source": "labbro_pettine_v62_print.stl",
-   "kit_module": null
   }
  ],
  "bought_parts": [
@@ -2400,7 +2006,7 @@
    "product": "chassis",
    "qty": 1,
    "item": "dowel pin ISO 2338 4 m6 x 6, stainless",
-   "use": "gate blade pivot, pressed into the lower flange plate",
+   "use": "gate blade pivot, in the lower flange plate",
    "source": "v64.json hardware / v64_viewer.json"
   },
   {
@@ -2491,7 +2097,7 @@
    "product": "chassis",
    "qty": 1,
    "item": "O-ring NBR70 14x1.5",
-   "use": "latch push-button, in the shell bore groove",
+   "use": "latch push-button, in the shell bore groove (wiper, not a seal)",
    "source": "v64.json hardware / v64_viewer.json"
   },
   {
@@ -2693,14 +2299,14 @@
   "qty_mismatch": {},
   "count_v64_json": {
    "chassis": {
-    "PETG_g": 1012.8,
+    "PETG_g": 1007.5,
     "TPU_g": 7.7,
     "pieces": 28,
     "PETG_pieces": 18,
     "TPU_pieces": 10
    },
    "module": {
-    "PETG_g": 106.4,
+    "PETG_g": 105.0,
     "TPU_g": 1.2,
     "pieces": 4,
     "PETG_pieces": 3,
@@ -2717,8 +2323,7 @@
     "PETG_parts": 3,
     "PETG_pieces": 3,
     "TPU_pieces": 1
-   },
-   "test_pieces": 8
+   }
   },
   "print_files_match_v64_json_hashes": true,
   "hash_mismatch": []

@@ -237,74 +237,9 @@
    ],
    "watertight": true,
    "bodies": 1
-  },
-  {
-   "id": "test_scanalato",
-   "files": [
-    "test_scanalato_print.stl"
-   ],
-   "watertight": true,
-   "bodies": 3
-  },
-  {
-   "id": "test_groove_rim",
-   "files": [
-    "test_groove_rim_print.stl"
-   ],
-   "watertight": true,
-   "bodies": 1
-  },
-  {
-   "id": "test_groove_cap",
-   "files": [
-    "test_groove_cap_print.stl"
-   ],
-   "watertight": true,
-   "bodies": 1
-  },
-  {
-   "id": "test_groove_skirt",
-   "files": [
-    "test_groove_skirt_print.stl"
-   ],
-   "watertight": true,
-   "bodies": 2
-  },
-  {
-   "id": "test_rim_lip",
-   "files": [
-    "test_rim_lip_print.stl"
-   ],
-   "watertight": true,
-   "bodies": 1
-  },
-  {
-   "id": "test_cap_lip",
-   "files": [
-    "test_cap_lip_print.stl"
-   ],
-   "watertight": true,
-   "bodies": 1
-  },
-  {
-   "id": "test_skirt_lip",
-   "files": [
-    "test_skirt_lip_print.stl"
-   ],
-   "watertight": true,
-   "bodies": 1
-  },
-  {
-   "id": "test_comb_lip",
-   "files": [
-    "test_comb_lip_print.stl"
-   ],
-   "watertight": true,
-   "bodies": 1
   }
  ],
  "plain": {
-  "PETG-0": "plates/PETG-0_spline__rim_cap_and_skirt_grooves.3mf",
   "PETG-1": "plates/PETG-1_pod_shell.3mf",
   "PETG-2": "plates/PETG-2_bowl.3mf",
   "PETG-3": "plates/PETG-3_lower_flange__tower__shaft__hub.3mf",
@@ -312,7 +247,6 @@
   "PETG-5": "plates/PETG-5_chute__collar__gate_blade__gate__window_plates.3mf",
   "PETG-6": "plates/PETG-6_interlock_ring__disc__latch__button.3mf",
   "PETG-7": "plates/PETG-7_servo_bay__pod_cap.3mf",
-  "TPU-0": "plates/TPU-0_rim_cap_skirt_and_comb_lips.3mf",
   "TPU-1": "plates/TPU-1_seals.3mf",
   "TPU-2": "plates/TPU-2_cap_lip_seal__module_gasket.3mf",
   "MOD-1": "plates/MOD-1_module_tub__speaker_ring.3mf",

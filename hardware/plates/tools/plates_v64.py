@@ -1,7 +1,7 @@
-"""Plate plan for Kibble Dispenser Outdoor hardware 6.4.2 on a Bambu Lab A1 (+ AMS lite).
+"""Plate plan for Kibble Dispenser Outdoor hardware 6.4.3 on a Bambu Lab A1 (+ AMS lite).
 
 Two products, each with its own Bambu projects, so the electronics module can be printed again on its own:
-  chassis  PETG project (plates PETG-0..PETG-6), IP66 PETG project (PETG-7), TPU project (TPU-0..TPU-2)
+  chassis  PETG project (plates PETG-1..PETG-6), IP66 PETG project (PETG-7), TPU project (TPU-1, TPU-2)
   module   "case 1.0": PETG project (MOD-1, MOD-2), TPU project (MOD-TPU-1)
 
 Plates with layout_from=<key> take fixed part positions from reference_layout.json (a proven layout); the others are
@@ -14,9 +14,6 @@ TOWER_KEEPOUT = (45.0, 45.0)
 REFERENCE_LAYOUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'reference_layout.json')
 
 CH_PETG = [
-    dict(key='PETG-0', name='00 TEST - spline + rim, cap and skirt grooves', layout_from='PETG-0',
-         parts=[('test_scanalato', 1), ('test_groove_rim', 1), ('test_groove_cap', 1), ('test_groove_skirt', 1)],
-         tower=False, purpose='print first: spline clearance for mozzo_v6; groove coupons for the TPU test strips'),
     dict(key='PETG-1', name='01 BLACK - pod shell',
          parts=[('guscio_v64', 1)],
          tower=False, purpose='the shell with the module opening; 6 mm brim; tree supports under the 3 bowl tabs only'),
@@ -41,9 +38,6 @@ CH_IP66 = [
          tower=False, purpose='the two sealed chassis parts; IP66 object settings and the low-fan filament settings of this project; no supports'),
 ]
 CH_TPU = [
-    dict(key='TPU-0', name='00 TEST - rim, cap, skirt and comb lips', layout_from='TPU-0',
-         parts=[('test_rim_lip', 1), ('test_cap_lip', 1), ('test_skirt_lip', 1), ('test_comb_lip', 1)],
-         tower=False, purpose='print first: the thin TPU flaps (0.5 rim, 0.5 skirt, comb slits, cap lip)'),
     dict(key='TPU-1', name='01 TPU 95A - seals', layout_from='TPU-1',
          parts=[('labbro_ombra_v611', 1), ('guarnizione_baionetta_v61', 1), ('guarnizione_piano_v5', 1), ('labbro_scivolo_v611', 1),
                 ('labbro_pettine_v62', 4), ('passacavo_v63', 1)],
@@ -69,13 +63,13 @@ MOD_TPU = [
 PROJECTS = [
     dict(id='chassis_PETG', product='chassis', material='PETG', file='Kibble_Dispenser_v64_chassis_PETG.bambu.3mf', plates=CH_PETG,
          title='Kibble Dispenser Outdoor 6.4 chassis - PETG', filaments='ams3',
-         description='Kibble Dispenser Outdoor 6.4.2 chassis, PETG plates for Bambu Lab A1 + AMS lite (slot 1 black, 2 orange, 3 green)'),
+         description='Kibble Dispenser Outdoor 6.4.3 chassis, PETG plates for Bambu Lab A1 + AMS lite (slot 1 black, 2 orange, 3 green)'),
     dict(id='chassis_IP66', product='chassis', material='PETG', file='Kibble_Dispenser_v64_chassis_IP66_PETG.bambu.3mf', plates=CH_IP66,
          title='Kibble Dispenser Outdoor 6.4 chassis - sealed parts (IP66)', filaments='black_ip66',
-         description='Kibble Dispenser Outdoor 6.4.2 chassis, sealed parts (servo bay, cap): PETG black with the part fan limited to 40 %'),
+         description='Kibble Dispenser Outdoor 6.4.3 chassis, sealed parts (servo bay, cap): PETG black with the part fan limited to 40 %'),
     dict(id='chassis_TPU', product='chassis', material='TPU', file='Kibble_Dispenser_v64_chassis_TPU.bambu.3mf', plates=CH_TPU,
          title='Kibble Dispenser Outdoor 6.4 chassis - TPU', filaments='tpu',
-         description='Kibble Dispenser Outdoor 6.4.2, TPU 95A plates (external spool); plate 3 holds the cap lip seal and the module gasket'),
+         description='Kibble Dispenser Outdoor 6.4.3, TPU 95A plates (external spool); plate 2 holds the cap lip seal and the module gasket'),
     dict(id='module_PETG', product='module', material='PETG', file='Kibble_Module_case_1.0_PETG.bambu.3mf', plates=MOD_PETG,
          title='Kibble electronics module case 1.0 - PETG', filaments='black_ip66',
          description='Electronics module case 1.0 for Kibble Dispenser Outdoor 6.4+: tub, speaker ring, lid; PETG black, part fan limited to 40 %'),
@@ -87,6 +81,6 @@ ALL_PLATES = [p for pr in PROJECTS for p in pr['plates']]
 for pr in PROJECTS:
     for i, p in enumerate(pr['plates']):
         p['project'] = pr['id']
-        p['product'] = pr['product'] if p['key'] not in ('PETG-0', 'TPU-0') else 'chassis'
+        p['product'] = pr['product']
         p['material'] = pr['material']
         p['plate_in_project'] = i + 1

@@ -10,9 +10,9 @@ Hardware 6.4 is two products:
 ## Files
 
 Chassis:
-- `Kibble_Dispenser_v64_chassis_PETG.bambu.3mf`: plates PETG-0 to PETG-6. Three colours from the AMS lite.
+- `Kibble_Dispenser_v64_chassis_PETG.bambu.3mf`: plates PETG-1 to PETG-6. Three colours from the AMS lite.
 - `Kibble_Dispenser_v64_chassis_IP66_PETG.bambu.3mf`: plate PETG-7, the two sealed chassis parts (servo bay, cap), black, with low-fan filament settings stored in the project.
-- `Kibble_Dispenser_v64_chassis_TPU.bambu.3mf`: TPU-0 (test), TPU-1 (seals), TPU-2 (cap lip seal and module gasket).
+- `Kibble_Dispenser_v64_chassis_TPU.bambu.3mf`: TPU-1 (seals), TPU-2 (cap lip seal and module gasket).
 
 Electronics module, case 1.0:
 - `Kibble_Module_case_1.0_PETG.bambu.3mf`: MOD-1 (tub and speaker ring), MOD-2 (lid), black, low-fan filament settings.
@@ -26,11 +26,11 @@ Also in this folder:
 ## Step 0: before the first print
 
 1. Filament. You need about:
-   - PETG black: 892 g
+   - PETG black: 885 g
    - PETG green: 64 g
    - PETG orange: 120 g
-   - TPU yellow: 9.0 g
-   - That is 1076 g of PETG and 9.0 g of TPU for everything, test plates included. Black is 83 % of the PETG, so keep a second black spool ready.
+   - TPU yellow: 8.5 g
+   - That is 1069 g of PETG and 8.5 g of TPU for everything. Black is 83 % of the PETG, so keep a second black spool ready.
 2. Dry the filament. PETG from an open spool: 65 C for 6 to 8 hours. TPU: 65 to 70 C for 6 to 8 hours right before printing, every time. Wet TPU makes strings and bubbles and the thin sealing lips fail.
 3. Load the AMS lite: slot 1 PETG black, slot 2 PETG orange, slot 3 PETG green, slot 4 the spare PETG black. In the AMS settings turn on "Filament backup" so slot 4 takes over when slot 1 runs out.
 4. TPU does not go through the AMS lite. For the TPU plates, feed it from the external spool holder and choose "External spool" in the print dialog.
@@ -41,50 +41,11 @@ Also in this folder:
 
 Colour language: black is structure, orange is a touch point, green is the food path, yellow TPU is a seal.
 
-## Step 1: test coupons (PETG-0, then TPU-0)
+## Steps 1 to 12: the plates
 
-### Step 1a - PETG-0: 00 TEST - spline + rim, cap and skirt grooves
+### Step 1 - PETG-1: pod shell [chassis]
 
-- File: `Kibble_Dispenser_v64_chassis_PETG.bambu.3mf`, plate 1. Other slicers: `plates/PETG-0_spline__rim_cap_and_skirt_grooves.3mf`. Picture: `preview/PETG-0_top.png`.
-- Parts on the plate:
-  - test_scanalato x1: Spline fit test (3 coupons) (PETG black)
-  - test_groove_rim x1: Bowl rim groove coupon (30 mm cut of chiocciola_v63) (PETG black)
-  - test_groove_cap x1: Cap upstand groove coupon (20 mm cut of fondello_v64) (PETG black)
-  - test_groove_skirt x1: Flange skirt groove coupon (30 mm cut of flangia_piano_v63) (PETG black)
-- Time and filament: 0 h 31 min; PETG black 6.9 g; colour swaps: 0.
-- Load: PETG black in AMS slot 1. Supports: none. Nothing to change in the settings.
-- How to judge the spline test (test_scanalato, 3 coupons with 1, 2 or 3 notches = 0.05, 0.10, 0.20 mm clearance):
-  - Push each coupon onto the servo output spline by hand.
-  - The right one goes on with firm thumb pressure, has no play when you twist it, and comes off again by hand.
-  - The hub (mozzo_v6) is built like the coupon with 2 notches. If 2 notches fits, go on.
-  - If only the coupon with 1 or 3 notches fits, stop before PETG-3 and ask for a hub with that clearance (SPL_CLEAR in parts/build_drivetrain.py).
-- How to judge the three groove coupons (bowl rim, cap upstand, flange skirt):
-  - The grooves are open and clean down to the bottom, with no blobs.
-  - Measure the cap coupon wall with calipers: it should be 4.4 mm thick. More than 4.6 mm means too much flow: run the flow calibration for this filament before the sealed parts.
-  - Keep the coupons for step 1b.
-
-### Step 1b - TPU-0: 00 TEST - rim, cap, skirt and comb lips
-
-- File: `Kibble_Dispenser_v64_chassis_TPU.bambu.3mf`, plate 1. Other slicers: `plates/TPU-0_rim_cap_skirt_and_comb_lips.3mf`. Picture: `preview/TPU-0_top.png`.
-- Parts on the plate:
-  - test_rim_lip x1: TPU rim lip seal test arc (30 mm) (TPU 95A yellow)
-  - test_cap_lip x1: TPU cap lip seal test strip (20 mm) (TPU 95A yellow)
-  - test_skirt_lip x1: TPU skirt lip test arc (30 mm) (TPU 95A yellow)
-  - test_comb_lip x1: TPU comb lip test (spare labbro_pettine_v62) (TPU 95A yellow)
-- Time and filament: 0 h 12 min; TPU yellow 0.5 g; colour swaps: 0.
-- Load: dried TPU 95A on the external spool. Supports: none.
-- How to judge:
-  - Each flap is one clean, continuous line: no gaps, no blobs, no hairs. It springs back when you bend it flat.
-  - Press each strip into its groove coupon with your thumb (rim lip into the rim coupon, cap lip into the cap coupon, skirt lip into the skirt coupon). The foot seats fully and stays in when you turn the coupon upside down.
-  - If a foot will not go in or falls out, do not print the big PETG parts yet: report which strip and which coupon.
-  - Comb lip: all slits are open. A sheet of paper passes through each slit.
-  - Strings between the parts or a rough, bubbly surface mean wet TPU. Dry it again and repeat this plate.
-
-## Steps 2 to 13: the plates
-
-### Step 2 - PETG-1: pod shell [chassis]
-
-- File: `Kibble_Dispenser_v64_chassis_PETG.bambu.3mf`, plate 2. Other slicers: `plates/PETG-1_pod_shell.3mf`. Picture: `preview/PETG-1_top.png`.
+- File: `Kibble_Dispenser_v64_chassis_PETG.bambu.3mf`, plate 1. Other slicers: `plates/PETG-1_pod_shell.3mf`. Picture: `preview/PETG-1_top.png`.
 - Parts on the plate:
   - guscio_v64 x1: Pod shell (module opening, return ribs) (PETG black)
 - Time and filament: 5 h 50 min; PETG black 162 g (of which support 5.8 g); colour swaps: 0.
@@ -103,9 +64,9 @@ Colour language: black is structure, orange is a touch point, green is the food 
   - Break the three support trees out with pliers and scrape the tab faces flat.
   - Peel the brim off and deburr that edge with a knife (it is a visible edge).
 
-### Step 3 - PETG-2: bowl [chassis]
+### Step 2 - PETG-2: bowl [chassis]
 
-- File: `Kibble_Dispenser_v64_chassis_PETG.bambu.3mf`, plate 3. Other slicers: `plates/PETG-2_bowl.3mf`. Picture: `preview/PETG-2_top.png`.
+- File: `Kibble_Dispenser_v64_chassis_PETG.bambu.3mf`, plate 2. Other slicers: `plates/PETG-2_bowl.3mf`. Picture: `preview/PETG-2_top.png`.
 - Parts on the plate:
   - chiocciola_v63 x1: Bowl (3 stack inserts, PT pilots) (PETG black)
 - Time and filament: 5 h 48 min; PETG black 158 g (of which support 5.8 g); colour swaps: 0.
@@ -122,9 +83,9 @@ Colour language: black is structure, orange is a touch point, green is the food 
   - Melt 3 M3 heat-set inserts into the three stack holes (P1, P2, P3). Soldering iron at 230 to 240 C, push straight, stop flush or 0.2 mm below the surface, let it cool before you touch it.
   - Do not drill the small 2.5 mm holes for the chute ears and the shell tabs: they are pilots for the PT screws.
 
-### Step 4 - PETG-3: lower flange + tower + shaft + hub [chassis]
+### Step 3 - PETG-3: lower flange + tower + shaft + hub [chassis]
 
-- File: `Kibble_Dispenser_v64_chassis_PETG.bambu.3mf`, plate 4. Other slicers: `plates/PETG-3_lower_flange__tower__shaft__hub.3mf`. Picture: `preview/PETG-3_top.png`.
+- File: `Kibble_Dispenser_v64_chassis_PETG.bambu.3mf`, plate 3. Other slicers: `plates/PETG-3_lower_flange__tower__shaft__hub.3mf`. Picture: `preview/PETG-3_top.png`.
 - Parts on the plate:
   - flangia_piano_v63 x1: Lower flange plate (dowel hole) (PETG black)
   - colonna_v63 x1: Tower (3 pillars) (PETG black)
@@ -137,35 +98,37 @@ Colour language: black is structure, orange is a touch point, green is the food 
   - Shaft (albero_v6): layer height 0.15 mm, 100 % infill, 5 mm brim. This is why the plate has no prime tower.
 - Supports: None.
 - Look at the finished parts:
-  - Lower flange plate: flat (lay it on a table), the skirt groove and the ring groove underneath are clean, the 4.1 mm dowel hole is round.
+  - Lower flange plate: flat (lay it on a table), the skirt groove and the ring groove underneath are clean, the 4.35 mm dowel hole is round.
+  - Lower flange plate: the five spring fingers in the rim are free at one end (a 1 mm slit) and move when you push them outwards. Free a stuck one with a knife.
   - Lower flange plate: the arc slot for the ring peg is open over its whole length, including the small round entry notch at its end (it goes through into the ring groove underneath). Its edges on the top face have a small chamfer: no flared first layer.
   - Lower flange plate, top face (the face that was on the bed): the gate blade slides on it, so it must be flat and clean. Scrape off any blob, especially round the funnel opening and the narrow drain slot next to it.
-  - Shaft: both O-ring grooves are clean, the hex and the spline are sharp.
-  - Hub: it fits the servo spline like the coupon you chose in step 1.
+  - Shaft: both O-ring grooves are clean, the two flats at both ends are clean.
+  - Shaft: without its O-rings it drops through the bore of the tower under its own weight and turns without rubbing. Try this first: if it rubs, look for a seam blob before you print on.
+  - Hub: it goes onto the servo spline with firm thumb pressure and has no play on the spline. The shaft drops into its pocket with a little play.
 - Work after printing:
-  - Press the 4 x 6 mm steel dowel into the 4.1 x 2.7 mm hole of the lower flange plate (a light press). Use a vice or light hammer taps, keep it square. It must stand 3.3 mm proud.
+  - Put the 4 x 6 mm steel dowel into the 4.35 x 2.7 mm hole of the lower flange plate at assembly: it drops in and the upper plate holds it. It stands 3.3 mm proud.
   - Peel the brim off the shaft and deburr its foot.
 
-### Step 5 - PETG-4: upper flange [chassis]
+### Step 4 - PETG-4: upper flange [chassis]
 
-- File: `Kibble_Dispenser_v64_chassis_PETG.bambu.3mf`, plate 5. Other slicers: `plates/PETG-4_upper_flange.3mf`. Picture: `preview/PETG-4_top.png`.
+- File: `Kibble_Dispenser_v64_chassis_PETG.bambu.3mf`, plate 4. Other slicers: `plates/PETG-4_upper_flange.3mf`. Picture: `preview/PETG-4_top.png`.
 - Parts on the plate:
-  - flangia_alta_v63 x1: Upper flange plate (3 press-fit pins, tie window) (PETG black)
+  - flangia_alta_v63 x1: Upper flange plate (3 locating pins, tie window) (PETG black)
 - Time and filament: 3 h 01 min; PETG black 90 g; colour swaps: 0.
 - Load: PETG black in AMS slot 1.
 - Check in the slicer before printing:
   - Upper flange plate: 3 walls, 25 % infill.
 - Supports: None.
 - Look at the finished parts:
-  - The plate is flat. The three press-fit pins are round and not stringy.
+  - The plate is flat. The three locating pins are round and not stringy.
   - The cable-tie window is open.
 - Work after printing:
-  - Test the three pins in the holes of the lower plate: they must go in with firm hand pressure (a light press). Do not press them home yet.
+  - Try the three pins in the holes of the lower plate: they go in by hand with a little play.
   - If a corner of this 180 mm plate lifted, print it again with an outer brim of 5 mm on the object (it prints alone, so the brim fits).
 
-### Step 6 - PETG-5: chute + collar + gate blade + gate + window plates [chassis]
+### Step 5 - PETG-5: chute + collar + gate blade + gate + window plates [chassis]
 
-- File: `Kibble_Dispenser_v64_chassis_PETG.bambu.3mf`, plate 6. Other slicers: `plates/PETG-5_chute__collar__gate_blade__gate__window_plates.3mf`. Picture: `preview/PETG-5_top.png`.
+- File: `Kibble_Dispenser_v64_chassis_PETG.bambu.3mf`, plate 5. Other slicers: `plates/PETG-5_chute__collar__gate_blade__gate__window_plates.3mf`. Picture: `preview/PETG-5_top.png`.
 - Parts on the plate:
   - scivolo_v611 x1: Chute (PETG green)
   - colletto_v6 x1: Funnel collar (PETG green)
@@ -181,15 +144,15 @@ Colour language: black is structure, orange is a touch point, green is the food 
 - Supports: None.
 - Look at the finished parts:
   - The green bands on the gate plate (OUT, top side) and the window plate (FOOD IN, bed side) are readable.
-  - The gate blade is flat and slides freely on the gate plate. Its two holes (pivot 4.4 mm, arm 3.6 mm) are round, with a small chamfer on the bed side.
+  - The gate blade is flat and slides freely on the gate plate. The pivot notch and the open slot in the arm (4.2 mm) are clean, with a small chamfer on the bed side.
   - The two plates drop into the bowl under their own weight in any position of their 2 notches, and lift out again.
   - Collar: the two small 3 x 3 mm pads are attached (in the model they sit 0.1 mm above the body). If one comes off, fix it with a drop of cyanoacrylate glue.
 - Work after printing:
   - Throw the prime tower away. No drilling.
 
-### Step 7 - PETG-6: interlock ring + disc + latch + button [chassis]
+### Step 6 - PETG-6: interlock ring + disc + latch + button [chassis]
 
-- File: `Kibble_Dispenser_v64_chassis_PETG.bambu.3mf`, plate 7. Other slicers: `plates/PETG-6_interlock_ring__disc__latch__button.3mf`. Picture: `preview/PETG-6_top.png`.
+- File: `Kibble_Dispenser_v64_chassis_PETG.bambu.3mf`, plate 6. Other slicers: `plates/PETG-6_interlock_ring__disc__latch__button.3mf`. Picture: `preview/PETG-6_top.png`.
 - Parts on the plate:
   - anello_saracinesca_v63 x1: Interlock ring (teardrop window) (PETG orange)
   - disco_v61 x1: Dosing disc (self-cleaning) (PETG orange + black)
@@ -206,11 +169,11 @@ Colour language: black is structure, orange is a touch point, green is the food 
   - The disc label (black, bed side) is readable. The disc pockets are clean. The sleeve under the disc is a plain tube.
   - The teardrop window of the ring is open and its top is closed without sagging strings.
   - The spring tab of the latch flexes and springs back. The small ledge under its nub is complete.
-  - The latch slides into the T-slot of the bowl with light friction; the release button slides in the bore of the shell.
+  - The latch slides into the T-slot of the bowl; its two side springs hold it there. The release button slides freely in the bore of the shell.
 - Work after printing:
   - Peel the brim off the ring. Remove the small support under the latch tab.
 
-### Step 8 - PETG-7: servo bay + pod cap [chassis]
+### Step 7 - PETG-7: servo bay + pod cap [chassis]
 
 - File: `Kibble_Dispenser_v64_chassis_IP66_PETG.bambu.3mf`, plate 1. Other slicers: `plates/PETG-7_servo_bay__pod_cap.3mf`. Picture: `preview/PETG-7_top.png`.
 - Parts on the plate:
@@ -240,9 +203,9 @@ Colour language: black is structure, orange is a touch point, green is the food 
   - Servo bay: try the M12 gland in its hole and file the top of the hole if it is tight. Check that the harness tail (d4.5) snaps into the C-hook and that a 2.5 mm cable tie passes round the lug bar.
   - Do not drill the screw holes in the bay bosses: they are 2.5 mm pilots for the PT K30x12 cap screws.
 
-### Step 9 - TPU-1: seals [chassis]
+### Step 8 - TPU-1: seals [chassis]
 
-- File: `Kibble_Dispenser_v64_chassis_TPU.bambu.3mf`, plate 2. Other slicers: `plates/TPU-1_seals.3mf`. Picture: `preview/TPU-1_top.png`.
+- File: `Kibble_Dispenser_v64_chassis_TPU.bambu.3mf`, plate 1. Other slicers: `plates/TPU-1_seals.3mf`. Picture: `preview/TPU-1_top.png`.
 - Parts on the plate:
   - labbro_ombra_v611 x1: Skirt lip ring (TPU 95A yellow)
   - guarnizione_baionetta_v61 x1: Rim lip seal (TPU 95A yellow)
@@ -263,9 +226,9 @@ Colour language: black is structure, orange is a touch point, green is the food 
 - Work after printing:
   - Trim strings with scissors. Do not pull on the flaps.
 
-### Step 10 - TPU-2: cap lip seal + module gasket [chassis]
+### Step 9 - TPU-2: cap lip seal + module gasket [chassis]
 
-- File: `Kibble_Dispenser_v64_chassis_TPU.bambu.3mf`, plate 3. Other slicers: `plates/TPU-2_cap_lip_seal__module_gasket.3mf`. Picture: `preview/TPU-2_top.png`.
+- File: `Kibble_Dispenser_v64_chassis_TPU.bambu.3mf`, plate 2. Other slicers: `plates/TPU-2_cap_lip_seal__module_gasket.3mf`. Picture: `preview/TPU-2_top.png`.
 - Parts on the plate:
   - guarnizione_fondello_v64 x1: Cap lip seal (smaller bay outline) (TPU 95A yellow)
   - modulo_guarnizione_v64 x1: Module lid lip gasket (TPU 95A yellow)
@@ -284,7 +247,7 @@ Colour language: black is structure, orange is a touch point, green is the food 
 
 The chassis is now complete. The next steps are the electronics module.
 
-### Step 11 - MOD-1: module tub + speaker ring [module case 1.0]
+### Step 10 - MOD-1: module tub + speaker ring [module case 1.0]
 
 - File: `Kibble_Module_case_1.0_PETG.bambu.3mf`, plate 1. Other slicers: `plates/MOD-1_module_tub__speaker_ring.3mf`. Picture: `preview/MOD-1_top.png`.
 - Parts on the plate:
@@ -300,12 +263,12 @@ The chassis is now complete. The next steps are the electronics module.
   - Speaker ring: 3 walls, 100 % infill. It may be any colour (it sits inside the sealed module).
 - Supports: Two thin columns (about 0.5 g) under the two upper corners of the button recess, where the recess rim meets the leaning skin and starts in free air. The bottom edge, the rim and the 5 lid-screw bosses need none (45 degree faces; the bosses grow on corbels from the wall).
 - Look at the finished parts:
-  - Lay a steel rule on the flat back wall (2 mm thick, 104 x 67 mm). A bow of more than about 0.3 mm will close the 0.35 mm seam to the cap: print again, drier filament and no draught.
+  - Lay a steel rule on the flat back wall (2 mm thick, 104 x 67 mm). A bow of more than about 0.3 mm will show in the 0.6 mm seam to the cap: print again, drier filament and no draught.
   - The top face of the tub rim (the land) is smooth and unbroken all round. The lid gasket seals on it.
   - The 5 bosses and their corbels are solid and the 2.5 mm pilot holes are open.
   - Hold the tub against a bright lamp in a dark room: no light through the walls. The three knock-out marks stay closed.
   - Slide a 50 x 70 mm perfboard into slot A from the top. It must go down to the floor of the slot without force.
-  - The two round sockets at the back corners (10 mm) slide onto the 9 mm posts of the servo bay.
+  - The two round sockets at the back corners (10.2 mm) slide onto the 9 mm posts of the servo bay.
 - Work after printing:
   - Break the two support columns off the button recess and scrape both corners clean (the button gasket seats in the recess).
   - Cut the two mouse ears off flush and restore the small 0.4 mm chamfer on the bottom back edge with a knife.
@@ -314,7 +277,7 @@ The chassis is now complete. The next steps are the electronics module.
   - Check that the 12 mm push-button fits its 17 mm recess. Do not drill the 5 boss holes (PT K30x10 pilots).
   - Before electronics go in: close the module (gasket, lid, 5 screws with O-rings, button, light pipes, J1 socket) and hose it. About 105 mm of the gasket along the back edge has no screw, so this water test is required.
 
-### Step 12 - MOD-2: module lid [module case 1.0]
+### Step 11 - MOD-2: module lid [module case 1.0]
 
 - File: `Kibble_Module_case_1.0_PETG.bambu.3mf`, plate 2. Other slicers: `plates/MOD-2_module_lid.3mf`. Picture: `preview/MOD-2_top.png`.
 - Parts on the plate:
@@ -334,7 +297,7 @@ The chassis is now complete. The next steps are the electronics module.
   - Leave the USB-C mark on the top closed.
   - For a development module that will be opened often: melt 5 M3 inserts into the tub bosses instead of using PT screws.
 
-### Step 13 - MOD-TPU-1: module gasket [module case 1.0] - only when the module is reprinted alone
+### Step 12 - MOD-TPU-1: module gasket [module case 1.0] - only when the module is reprinted alone
 
 Skip this step if you printed TPU-2: the module gasket is on that plate too.
 
@@ -351,28 +314,28 @@ Skip this step if you printed TPU-2: the module gasket is on that plate too.
 - Work after printing:
   - Trim strings with scissors.
 
-## Step 14: final checks before assembly
+## Step 13: final checks before assembly
 
 1. Tick every part in the check list below.
 2. Press the rim lip seal into the bowl groove, the skirt lip into the lower flange plate and the cap lip seal into the cap. Each must seat all round.
 3. Push the cap onto the servo bay without screws: the cap lip touches the bay rim all round.
-4. Slide the empty module up into the chassis: it moves freely, the two sockets find the posts over the last 18 mm, and the seams to the cap and the shell are even (0.35 mm). Hold the module when it leaves the posts on the way out.
+4. Slide the empty module up into the chassis: it moves freely, the two sockets find the posts over the last 18 mm, and the seams to the cap and the shell are even (0.6 mm). Hold the module when it leaves the posts on the way out.
 5. Drive each PT screw by hand (about 0.6 N m) and open each PT joint at most 5 times. Tighten the M3x40 stack screws to 0.4 N m and the two M3x16 module screws to 0.5 N m.
 6. Hose-test the closed servo bay with the cap, and the closed module, before electronics go inside.
-7. Assemble in the order of the assembly guide ("Build it yourself"): the servo bay goes onto the tower before the shell. With the shell already on, the hook on the post of the bay runs into the rib of the shell opening while the hub is already on the shaft.
+7. Assemble in the order of the assembly guide ("Build it yourself"): the chute goes on before the tower, and the servo bay goes onto the tower before the shell. With the shell already on, the hook on the post of the bay runs into the rib of the shell opening while the hub is already on the shaft.
 
 ## Totals
 
-- Chassis (PETG-0 to PETG-7, TPU-0, TPU-1): 38 h 45 min, PETG 968 g, TPU 6.8 g, 10 plates, 18 colour swaps.
+- Chassis (PETG-1 to PETG-7, TPU-1): 38 h 01 min, PETG 961 g, TPU 6.3 g, 8 plates, 18 colour swaps.
 - Module case 1.0 (MOD-1, MOD-2): 5 h 01 min, PETG 108 g, TPU 0.0 g, 2 plates, 0 colour swaps.
 - Shared plate TPU-2 (cap lip seal + module gasket): 0 h 26 min, TPU 2.2 g.
-- Everything: 44 h 13 min over 13 plates, PETG 1076 g, TPU 9.0 g, 18 colour swaps.
+- Everything: 43 h 30 min over 11 plates, PETG 1069 g, TPU 8.5 g, 18 colour swaps.
 - Module reprinted alone later (MOD-1, MOD-2, MOD-TPU-1): 5 h 20 min, 109 g.
 - Times and grams are slicer estimates. They include supports, the prime tower and flushing.
 
 ## Check list: all printed parts
 
-Chassis: 18 PETG parts (18 pieces) and 10 TPU pieces. Module: 3 PETG pieces and 1 TPU piece. Plus 8 test pieces.
+Chassis: 18 PETG parts (18 pieces) and 10 TPU pieces. Module: 3 PETG pieces and 1 TPU piece.
 
 ### Chassis
 
@@ -382,7 +345,7 @@ Chassis: 18 PETG parts (18 pieces) and 10 TPU pieces. Module: 3 PETG pieces and 
 - [ ] guarnizione_fondello_v64 x1: Cap lip seal (smaller bay outline); TPU 95A yellow; plate TPU-2
 - [ ] chiocciola_v63 x1: Bowl (3 stack inserts, PT pilots); PETG black; plate PETG-2
 - [ ] flangia_piano_v63 x1: Lower flange plate (dowel hole); PETG black; plate PETG-3
-- [ ] flangia_alta_v63 x1: Upper flange plate (3 press-fit pins, tie window); PETG black; plate PETG-4
+- [ ] flangia_alta_v63 x1: Upper flange plate (3 locating pins, tie window); PETG black; plate PETG-4
 - [ ] colonna_v63 x1: Tower (3 pillars); PETG black; plate PETG-3; sub-assembly: drive tower
 - [ ] albero_v6 x1: Shaft; PETG black; plate PETG-3; sub-assembly: drive tower
 - [ ] mozzo_v6 x1: Servo hub; PETG black; plate PETG-3; sub-assembly: servo bay (hub on the servo)
@@ -409,22 +372,11 @@ Chassis: 18 PETG parts (18 pieces) and 10 TPU pieces. Module: 3 PETG pieces and 
 - [ ] modulo_anello_speaker_v64 x1: Speaker ring (for a d23 speaker); PETG black; plate MOD-1
 - [ ] modulo_guarnizione_v64 x1: Module lid lip gasket; TPU 95A yellow; plate TPU-2, MOD-TPU-1
 
-### Test pieces
-
-- [ ] test_scanalato x1: Spline fit test (3 coupons); PETG black; plate PETG-0
-- [ ] test_groove_rim x1: Bowl rim groove coupon (30 mm cut of chiocciola_v63); PETG black; plate PETG-0
-- [ ] test_groove_cap x1: Cap upstand groove coupon (20 mm cut of fondello_v64); PETG black; plate PETG-0
-- [ ] test_groove_skirt x1: Flange skirt groove coupon (30 mm cut of flangia_piano_v63); PETG black; plate PETG-0
-- [ ] test_rim_lip x1: TPU rim lip seal test arc (30 mm); TPU 95A yellow; plate TPU-0
-- [ ] test_cap_lip x1: TPU cap lip seal test strip (20 mm); TPU 95A yellow; plate TPU-0
-- [ ] test_skirt_lip x1: TPU skirt lip test arc (30 mm); TPU 95A yellow; plate TPU-0
-- [ ] test_comb_lip x1: TPU comb lip test (spare labbro_pettine_v62); TPU 95A yellow; plate TPU-0
-
 ## Bought parts (not printed)
 
 ### Chassis
 
-- [ ] 1 x dowel pin ISO 2338 4 m6 x 6, stainless: gate blade pivot, pressed into the lower flange plate
+- [ ] 1 x dowel pin ISO 2338 4 m6 x 6, stainless: gate blade pivot, in the lower flange plate
 - [ ] 4 x wood screw 5x35 pan head (5x30 for an 18 mm shelf): flange set -> shelf (they also clamp the cable jacket)
 - [ ] 9 x M3 heat-set insert RX-M3x5.7: 3 in the bowl (stack screws P1..P3), 4 in the servo cradle of the bay, 2 in the lower ends of the holder posts (module lock)
 - [ ] 3 x M3x40 DIN912 A2: servo bay + tower + bowl stack, from below
@@ -437,7 +389,7 @@ Chassis: 18 PETG parts (18 pieces) and 10 TPU pieces. Module: 3 PETG pieces and 
 - [ ] 1 x M3x8 DIN912 A2: hub -> servo spline
 - [ ] 2 x O-ring NBR70 9x2: shaft (tower module)
 - [ ] 1 x O-ring NBR70 24x2: tower <-> bay face seal
-- [ ] 1 x O-ring NBR70 14x1.5: latch push-button, in the shell bore groove
+- [ ] 1 x O-ring NBR70 14x1.5: latch push-button, in the shell bore groove (wiper, not a seal)
 - [ ] 1 x M12x1.5 cable gland IP68, cable range 3 to 6.5 mm, + locknut: bay south wall; seals on the round servo branch of the harness (dome nut 2.5 N m)
 - [ ] 1 x adhesive ePTFE vent patch d12: servo bay vent (d2 hole)
 - [ ] 1 x M8 A-coded 4-pin IP67 inline connector pair: unit pigtail <-> supply cable, in the pod top
@@ -479,10 +431,10 @@ Harness (lengths from v64.json interface.electrical_J1.harness):
 - **Speaker ring colour**: the viewer shows it orange. It is inside the sealed module, so this package prints it black with the tub.
 - **Flange plates (PETG-3 and PETG-4)**: the reviewer could not rule out warping of the two 180 mm plates on an open printer. They print without a brim. If a corner lifts, add an outer brim of 5 mm to that object.
 - **Mouse ears and brims**: shell 6 mm brim, interlock ring 5 mm brim, shaft 5 mm brim, tub 2 mouse ears. Nothing else has one.
-- **Test coupons**: the groove coupons and the lip strips are cut from the real parts (bowl, cap, lower flange plate and their seals).
+- **No test prints**: every part is a real part. The fits are made so that they still run on a printer twice as bad as assumed (design rules in `hardware/README.md`).
 - **Plain 3MF files** carry no settings, supports or enforcers (the tub mouse ears are in them as geometry).
 - The Bambu projects are generated by a script in the Bambu Studio project format (metadata `BambuStudio-02.05.00.00`). The settings come from the Bambu system profiles (BambuStudio master, resources/profiles/BBL, profile version 02.09.00.74, fetched 2026-11-09). **The projects were regenerated from the current parts but not sliced again and not opened or validated in Bambu Studio.** The last slicer run (OrcaSlicer 2.5.0 command line, every plate) was made on an earlier state of the parts. After opening a project in Bambu Studio, check the plate list and the filament mapping, slice every plate and look at the preview before printing.
 - Times and grams come from the OrcaSlicer estimator with the A1 profiles. Bambu Studio may differ by 5 to 10 %.
-- Slicer statistics: from the OrcaSlicer 2.5.0 run of 2026-11-15, made on an earlier state of the parts. The projects, plain plates, STLs and previews were regenerated on 2026-12-20 for hardware 6.4.2 and module case 1.0.2 with the same project settings, but they were not sliced again and not opened or validated in Bambu Studio: slice every plate once and look at the preview before printing. Times and grams are the estimates of that earlier run.
+- Slicer statistics: from the OrcaSlicer 2.5.0 run of 2026-11-15, made on an earlier state of the parts. The projects, plain plates, STLs and previews were regenerated on 2027-01-01 for hardware 6.4.3 and module case 1.0.3 with the same project settings, but they were not sliced again and not opened or validated in Bambu Studio: slice every plate once and look at the preview before printing. Times and grams are the estimates of that earlier run.
 - Slicer warnings: none on any plate.
 

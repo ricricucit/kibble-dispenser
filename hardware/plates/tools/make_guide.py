@@ -47,24 +47,28 @@ STEPS = {
         check=['Lower flange plate: 3 walls, 25 % infill. Tower: 4 walls, 100 % infill. Hub: 4 walls, 100 % infill.',
                'Shaft (albero_v6): layer height 0.15 mm, 100 % infill, 5 mm brim. This is why the plate has no prime tower.'],
         supports='None.',
-        inspect=['Lower flange plate: flat (lay it on a table), the skirt groove and the ring groove underneath are clean, the 4.1 mm dowel hole is round.',
+        inspect=['Lower flange plate: flat (lay it on a table), the skirt groove and the ring groove underneath are clean, the 4.35 mm dowel hole is round.',
+                 'Lower flange plate: the five spring fingers in the rim are free at one end (a 1 mm slit) and move when you push them outwards. Free a '
+                 'stuck one with a knife.',
                  'Lower flange plate: the arc slot for the ring peg is open over its whole length, including the small round entry notch at '
                  'its end (it goes through into the ring groove underneath). Its edges on the top face have a small chamfer: no flared first layer.',
                  'Lower flange plate, top face (the face that was on the bed): the gate blade slides on it, so it must be flat and clean. '
                  'Scrape off any blob, especially round the funnel opening and the narrow drain slot next to it.',
-                 'Shaft: both O-ring grooves are clean, the hex and the spline are sharp.',
-                 'Hub: it fits the servo spline like the coupon you chose in step 1.'],
-        post=['Press the 4 x 6 mm steel dowel into the 4.1 x 2.7 mm hole of the lower flange plate (a light press). Use a vice or light hammer '
-              'taps, keep it square. It must stand 3.3 mm proud.',
+                 'Shaft: both O-ring grooves are clean, the two flats at both ends are clean.',
+                 'Shaft: without its O-rings it drops through the bore of the tower under its own weight and turns without rubbing. Try this first: if it rubs, look for a '
+                 'seam blob before you print on.',
+                 'Hub: it goes onto the servo spline with firm thumb pressure and has no play on the spline. The shaft drops into its pocket with a '
+                 'little play.'],
+        post=['Put the 4 x 6 mm steel dowel into the 4.35 x 2.7 mm hole of the lower flange plate at assembly: it drops in and the upper plate '
+              'holds it. It stands 3.3 mm proud.',
               'Peel the brim off the shaft and deburr its foot.']),
     'PETG-4': dict(
         load='PETG black in AMS slot 1.',
         check=['Upper flange plate: 3 walls, 25 % infill.'],
         supports='None.',
-        inspect=['The plate is flat. The three press-fit pins are round and not stringy.',
+        inspect=['The plate is flat. The three locating pins are round and not stringy.',
                  'The cable-tie window is open.'],
-        post=['Test the three pins in the holes of the lower plate: they must go in with firm hand pressure (a light press). Do not press '
-              'them home yet.',
+        post=['Try the three pins in the holes of the lower plate: they go in by hand with a little play.',
               'If a corner of this 180 mm plate lifted, print it again with an outer brim of 5 mm on the object (it prints alone, so the '
               'brim fits).']),
     'PETG-5': dict(
@@ -73,7 +77,7 @@ STEPS = {
                'Chute: 5 walls, 15 %. Gate blade: 100 % infill, green only. Collar and the two plates: 3 walls, 15 %.'],
         supports='None.',
         inspect=['The green bands on the gate plate (OUT, top side) and the window plate (FOOD IN, bed side) are readable.',
-                 'The gate blade is flat and slides freely on the gate plate. Its two holes (pivot 4.4 mm, arm 3.6 mm) are round, with a small '
+                 'The gate blade is flat and slides freely on the gate plate. The pivot notch and the open slot in the arm (4.2 mm) are clean, with a small '
                  'chamfer on the bed side.',
                  'The two plates drop into the bowl under their own weight in any position of their 2 notches, and lift out again.',
                  'Collar: the two small 3 x 3 mm pads are attached (in the model they sit 0.1 mm above the body). If one comes off, fix it '
@@ -87,7 +91,7 @@ STEPS = {
         inspect=['The disc label (black, bed side) is readable. The disc pockets are clean. The sleeve under the disc is a plain tube.',
                  'The teardrop window of the ring is open and its top is closed without sagging strings.',
                  'The spring tab of the latch flexes and springs back. The small ledge under its nub is complete.',
-                 'The latch slides into the T-slot of the bowl with light friction; the release button slides in the bore of the shell.'],
+                 'The latch slides into the T-slot of the bowl; its two side springs hold it there. The release button slides freely in the bore of the shell.'],
         post=['Peel the brim off the ring. Remove the small support under the latch tab.']),
     'PETG-7': dict(
         load='PETG black in AMS slot 1. This project has its own filament settings (see the first check).',
@@ -145,13 +149,13 @@ STEPS = {
         supports='Two thin columns (about 0.5 g) under the two upper corners of the button recess, where the recess rim meets the leaning '
                  'skin and starts in free air. The bottom edge, the rim and the 5 lid-screw bosses need none (45 degree faces; the bosses '
                  'grow on corbels from the wall).',
-        inspect=['Lay a steel rule on the flat back wall (2 mm thick, 104 x 67 mm). A bow of more than about 0.3 mm will close the 0.35 mm '
+        inspect=['Lay a steel rule on the flat back wall (2 mm thick, 104 x 67 mm). A bow of more than about 0.3 mm will show in the 0.6 mm '
                  'seam to the cap: print again, drier filament and no draught.',
                  'The top face of the tub rim (the land) is smooth and unbroken all round. The lid gasket seals on it.',
                  'The 5 bosses and their corbels are solid and the 2.5 mm pilot holes are open.',
                  'Hold the tub against a bright lamp in a dark room: no light through the walls. The three knock-out marks stay closed.',
                  'Slide a 50 x 70 mm perfboard into slot A from the top. It must go down to the floor of the slot without force.',
-                 'The two round sockets at the back corners (10 mm) slide onto the 9 mm posts of the servo bay.'],
+                 'The two round sockets at the back corners (10.2 mm) slide onto the 9 mm posts of the servo bay.'],
         post=['Break the two support columns off the button recess and scrape both corners clean (the button gasket seats in the recess).',
               'Cut the two mouse ears off flush and restore the small 0.4 mm chamfer on the bottom back edge with a knife.',
               'Ream the two light-pipe holes with a 5.1 mm drill by hand (horizontal holes sag at the top).',
@@ -215,10 +219,10 @@ A('')
 A('## Files')
 A('')
 A('Chassis:')
-A('- `Kibble_Dispenser_v64_chassis_PETG.bambu.3mf`: plates PETG-0 to PETG-6. Three colours from the AMS lite.')
+A('- `Kibble_Dispenser_v64_chassis_PETG.bambu.3mf`: plates PETG-1 to PETG-6. Three colours from the AMS lite.')
 A('- `Kibble_Dispenser_v64_chassis_IP66_PETG.bambu.3mf`: plate PETG-7, the two sealed chassis parts (servo bay, cap), black, with '
   'low-fan filament settings stored in the project.')
-A('- `Kibble_Dispenser_v64_chassis_TPU.bambu.3mf`: TPU-0 (test), TPU-1 (seals), TPU-2 (cap lip seal and module gasket).')
+A('- `Kibble_Dispenser_v64_chassis_TPU.bambu.3mf`: TPU-1 (seals), TPU-2 (cap lip seal and module gasket).')
 A('')
 A('Electronics module, case 1.0:')
 A('- `Kibble_Module_case_1.0_PETG.bambu.3mf`: MOD-1 (tub and speaker ring), MOD-2 (lid), black, low-fan filament settings.')
@@ -236,7 +240,7 @@ A('')
 A('1. Filament. You need about:')
 for k, v in T['grams_per_filament'].items():
     A(f'   - {k}: {g(v)}')
-A(f"   - That is {g(T['grams_PETG'])} of PETG and {g(T['grams_TPU'])} of TPU for everything, test plates included. Black is "
+A(f"   - That is {g(T['grams_PETG'])} of PETG and {g(T['grams_TPU'])} of TPU for everything. Black is "
   f"{T['grams_per_filament'].get('PETG black', 0) / max(T['grams_PETG'], 1) * 100:.0f} % of the PETG, so keep a second black spool ready.")
 A('2. Dry the filament. PETG from an open spool: 65 C for 6 to 8 hours. TPU: 65 to 70 C for 6 to 8 hours right before printing, every '
   'time. Wet TPU makes strings and bubbles and the thin sealing lips fail.')
@@ -253,40 +257,9 @@ A('8. Tools for the work after printing: flush cutters, long-nose pliers, a debu
 A('')
 A('Colour language: black is structure, orange is a touch point, green is the food path, yellow TPU is a seal.')
 A('')
-A('## Step 1: test coupons (PETG-0, then TPU-0)')
+A('## Steps 1 to 12: the plates')
 A('')
-p = P['PETG-0']
-A(f"### Step 1a - PETG-0: {p['name']}")
-A('')
-plate_facts(p)
-A('- Load: PETG black in AMS slot 1. Supports: none. Nothing to change in the settings.')
-A('- How to judge the spline test (test_scanalato, 3 coupons with 1, 2 or 3 notches = 0.05, 0.10, 0.20 mm clearance):')
-A('  - Push each coupon onto the servo output spline by hand.')
-A('  - The right one goes on with firm thumb pressure, has no play when you twist it, and comes off again by hand.')
-A('  - The hub (mozzo_v6) is built like the coupon with 2 notches. If 2 notches fits, go on.')
-A('  - If only the coupon with 1 or 3 notches fits, stop before PETG-3 and ask for a hub with that clearance (SPL_CLEAR in parts/build_drivetrain.py).')
-A('- How to judge the three groove coupons (bowl rim, cap upstand, flange skirt):')
-A('  - The grooves are open and clean down to the bottom, with no blobs.')
-A('  - Measure the cap coupon wall with calipers: it should be 4.4 mm thick. More than 4.6 mm means too much flow: run the flow '
-  'calibration for this filament before the sealed parts.')
-A('  - Keep the coupons for step 1b.')
-A('')
-p = P['TPU-0']
-A(f"### Step 1b - TPU-0: {p['name']}")
-A('')
-plate_facts(p)
-A('- Load: dried TPU 95A on the external spool. Supports: none.')
-A('- How to judge:')
-A('  - Each flap is one clean, continuous line: no gaps, no blobs, no hairs. It springs back when you bend it flat.')
-A('  - Press each strip into its groove coupon with your thumb (rim lip into the rim coupon, cap lip into the cap coupon, skirt lip into '
-  'the skirt coupon). The foot seats fully and stays in when you turn the coupon upside down.')
-A('  - If a foot will not go in or falls out, do not print the big PETG parts yet: report which strip and which coupon.')
-A('  - Comb lip: all slits are open. A sheet of paper passes through each slit.')
-A('  - Strings between the parts or a rough, bubbly surface mean wet TPU. Dry it again and repeat this plate.')
-A('')
-A('## Steps 2 to 13: the plates')
-A('')
-n = 1
+n = 0
 for key in ORDER:
     n += 1
     p = P[key]
@@ -315,23 +288,23 @@ for key in ORDER:
         A('The chassis is now complete. The next steps are the electronics module.')
         A('')
 
-A('## Step 14: final checks before assembly')
+A('## Step 13: final checks before assembly')
 A('')
 A('1. Tick every part in the check list below.')
 A('2. Press the rim lip seal into the bowl groove, the skirt lip into the lower flange plate and the cap lip seal into the cap. Each must '
   'seat all round.')
 A('3. Push the cap onto the servo bay without screws: the cap lip touches the bay rim all round.')
 A('4. Slide the empty module up into the chassis: it moves freely, the two sockets find the posts over the last 18 mm, and the seams to '
-  'the cap and the shell are even (0.35 mm). Hold the module when it leaves the posts on the way out.')
+  'the cap and the shell are even (0.6 mm). Hold the module when it leaves the posts on the way out.')
 A('5. Drive each PT screw by hand (about 0.6 N m) and open each PT joint at most 5 times. Tighten the M3x40 stack screws to 0.4 N m and '
   'the two M3x16 module screws to 0.5 N m.')
 A('6. Hose-test the closed servo bay with the cap, and the closed module, before electronics go inside.')
-A('7. Assemble in the order of the assembly guide ("Build it yourself"): the servo bay goes onto the tower before the shell. With the '
+A('7. Assemble in the order of the assembly guide ("Build it yourself"): the chute goes on before the tower, and the servo bay goes onto the tower before the shell. With the '
   'shell already on, the hook on the post of the bay runs into the rib of the shell opening while the hub is already on the shaft.')
 A('')
 A('## Totals')
 A('')
-for name, key in (('Chassis (PETG-0 to PETG-7, TPU-0, TPU-1)', 'chassis'), ('Module case 1.0 (MOD-1, MOD-2)', 'module')):
+for name, key in (('Chassis (PETG-1 to PETG-7, TPU-1)', 'chassis'), ('Module case 1.0 (MOD-1, MOD-2)', 'module')):
     t = S['products'][key]['totals']
     A(f"- {name}: {t['time_hm']}, PETG {g(t['grams_PETG'])}, TPU {g(t['grams_TPU'])}, {t['plates']} plates, {t['colour_swaps']} colour swaps.")
 t = S['products']['shared_plate_TPU_2']
@@ -345,11 +318,10 @@ A('## Check list: all printed parts')
 A('')
 cc = S['cross_check']['count_print_v64']
 A(f"Chassis: {cc['chassis']['PETG_parts']} PETG parts ({cc['chassis']['PETG_pieces']} pieces) and {cc['chassis']['TPU_pieces']} TPU pieces. "
-  f"Module: {cc['module']['PETG_pieces']} PETG pieces and {cc['module']['TPU_pieces']} TPU piece. Plus {cc['test_pieces']} test pieces.")
+  f"Module: {cc['module']['PETG_pieces']} PETG pieces and {cc['module']['TPU_pieces']} TPU piece.")
 A('')
 for title, sel in (('Chassis', lambda c: c['kind'] == 'part' and c['product'] == 'chassis'),
-                   ('Electronics module, case 1.0', lambda c: c['kind'] == 'part' and c['product'] == 'module'),
-                   ('Test pieces', lambda c: c['kind'] == 'test')):
+                   ('Electronics module, case 1.0', lambda c: c['kind'] == 'part' and c['product'] == 'module')):
     A(f'### {title}')
     A('')
     for c in S['parts_checklist']:
@@ -392,7 +364,8 @@ A('- **Speaker ring colour**: the viewer shows it orange. It is inside the seale
 A('- **Flange plates (PETG-3 and PETG-4)**: the reviewer could not rule out warping of the two 180 mm plates on an open '
   'printer. They print without a brim. If a corner lifts, add an outer brim of 5 mm to that object.')
 A('- **Mouse ears and brims**: shell 6 mm brim, interlock ring 5 mm brim, shaft 5 mm brim, tub 2 mouse ears. Nothing else has one.')
-A('- **Test coupons**: the groove coupons and the lip strips are cut from the real parts (bowl, cap, lower flange plate and their seals).')
+A('- **No test prints**: every part is a real part. The fits are made so that they still run on a printer twice as bad as assumed (design '
+  'rules in `hardware/README.md`).')
 A('- **Plain 3MF files** carry no settings, supports or enforcers (the tub mouse ears are in them as geometry).')
 A('- The Bambu projects are generated by a script in the Bambu Studio project format (metadata `BambuStudio-02.05.00.00`). The settings come '
   f"from the Bambu system profiles ({S['validation']['bambu_profiles']}). **The projects were regenerated from the current parts but not "

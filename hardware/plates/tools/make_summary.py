@@ -77,8 +77,7 @@ def cross_check():
                     TPU_pieces=sum(ours[k] for k in ids if pv.PART[k]['material'] == 'TPU'))
     return dict(expected_from_v64_json=expected, missing=missing, extra=extra, qty_mismatch=qty_mismatch,
                 count_v64_json=dict(chassis=v64['grams']['chassis_v64'], module=v64['grams']['module_case_1_0']),
-                count_print_v64=dict(chassis=cnt('chassis'), module=cnt('module'),
-                                     test_pieces=sum(1 for p in pv.PARTS if p['kind'] == 'test')),
+                count_print_v64=dict(chassis=cnt('chassis'), module=cnt('module')),
                 print_files_match_v64_json_hashes=all(hashes.values()), hash_mismatch=[k for k, ok in hashes.items() if not ok])
 
 
@@ -86,7 +85,7 @@ def bought_parts():
     S = 'v64.json hardware / v64_viewer.json'
     C, M = 'chassis', 'module'
     rows = [
-        (C, 1, 'dowel pin ISO 2338 4 m6 x 6, stainless', 'gate blade pivot, pressed into the lower flange plate'),
+        (C, 1, 'dowel pin ISO 2338 4 m6 x 6, stainless', 'gate blade pivot, in the lower flange plate'),
         (C, 4, 'wood screw 5x35 pan head (5x30 for an 18 mm shelf)', 'flange set -> shelf (they also clamp the cable jacket)'),
         (C, 9, 'M3 heat-set insert RX-M3x5.7', '3 in the bowl (stack screws P1..P3), 4 in the servo cradle of the bay, 2 in the lower ends of the holder posts (module lock)'),
         (C, 3, 'M3x40 DIN912 A2', 'servo bay + tower + bowl stack, from below'),
@@ -99,7 +98,7 @@ def bought_parts():
         (C, 1, 'M3x8 DIN912 A2', 'hub -> servo spline'),
         (C, 2, 'O-ring NBR70 9x2', 'shaft (tower module)'),
         (C, 1, 'O-ring NBR70 24x2', 'tower <-> bay face seal'),
-        (C, 1, 'O-ring NBR70 14x1.5', 'latch push-button, in the shell bore groove'),
+        (C, 1, 'O-ring NBR70 14x1.5', 'latch push-button, in the shell bore groove (wiper, not a seal)'),
         (C, 1, 'M12x1.5 cable gland IP68, cable range 3 to 6.5 mm, + locknut', 'bay south wall; seals on the round servo branch of the harness (dome nut 2.5 N m)'),
         (C, 1, 'adhesive ePTFE vent patch d12', 'servo bay vent (d2 hole)'),
         (C, 1, 'M8 A-coded 4-pin IP67 inline connector pair', 'unit pigtail <-> supply cable, in the pod top'),
@@ -221,7 +220,7 @@ def main(work, stats_note=None):
                               source=p['source'], kit_module=p.get('module')))
     totals = tot(lambda p: True)
     totals['note'] = ('slicer estimates (OrcaSlicer 2.5.0 with the Bambu A1 system profiles); include supports, prime tower and flush; '
-                      'test plates included; MOD-TPU-1 (duplicate of the gasket on TPU-2) not counted')
+                      'MOD-TPU-1 (duplicate of the gasket on TPU-2) not counted')
     warn_all = [(k, p_['id'], p_['warning']) for k, r in validation.items() for p_ in r['plates'] if p_['warning']]
     by_key = {p['key']: p for p in plates_out}
     review = dict(
@@ -243,7 +242,7 @@ def main(work, stats_note=None):
     if os.path.exists(extra_path):
         review['extra_checks'] = json.load(open(extra_path))
     summary = dict(
-        project='Kibble Dispenser Outdoor hardware 6.4.2 (chassis 6.4 + electronics module case 1.0, 1.0.2)',
+        project='Kibble Dispenser Outdoor hardware 6.4.3 (chassis 6.4 + electronics module case 1.0, 1.0.3)',
         generated=datetime.date.today().isoformat(),
         printer=dict(model='Bambu Lab A1', bed_mm=[256, 256, 256], plate='Textured PEI', nozzle_mm=0.4, ams='AMS lite (4 slots)',
                      machine_profile=b.MACHINE, process_profile=b.PROCESS),

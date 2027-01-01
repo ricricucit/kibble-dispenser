@@ -6,7 +6,6 @@
  "zero_volume_fins": "none in the print files of the 8 parts marked drop_fins (all load as one watertight body)",
  "elefant_foot_compensation_object_override": "verified on a test slice: the per-object value changes the first-layer outline (0.075 -> 0.30 moved the outer radius of the speaker ring by 0.225 mm)",
  "guscio_v64_supports": "G-code check: support only in three clusters at the tab angles, radius 49..75 mm from the shell axis, print z 0.2..63.8",
- "test_coupons": "test_groove_cap (961.6 mm3) and test_cap_lip (77.7 mm3) are cut from the cap and the cap lip seal",
  "modulo_vasca_v64_button_recess": {
   "finding": "with support off the full tub gets \"floating regions\"; band bisection (support off): cut at z<=12 and z<=20 no warning, z<=24 warning; part above z 23 or 24.5 no warning",
   "cause": "the two upper corners of the d17 button recess where its rim meets the leaning outer skin start as free slivers at print z 21.5 (assembly (57.1, 12.2, -82.5) and (53.1, 26.3, -82.4)) and join the skin about 2.5 mm higher",

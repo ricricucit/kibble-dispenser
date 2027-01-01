@@ -1,4 +1,4 @@
-"""Printed parts of Kibble Dispenser Outdoor hardware 6.4.2: sources, colours, quantities and slicer settings.
+"""Printed parts of Kibble Dispenser Outdoor hardware 6.4.3: sources, colours, quantities and slicer settings.
 
 Two products: 'chassis' (mechanics + electronics-case holder, 6.x) and 'module' (detachable electronics module, case 1.0).
 drop_fins=True removes zero-volume bodies (4-face fins left by the CAD export) from a part; the other parts are written as built.
@@ -69,17 +69,17 @@ PARTS = [
       {**S_STRUCT, **SUP_BED}, 'flat base on the bed; supports on build plate only (3 bayonet lugs)'),
     P('flangia_piano_v63', 'Lower flange plate (dowel hole)', 'PETG', 1, [('black', 'flangia_piano_v63_print.stl')],
       {'wall_loops': '3', 'sparse_infill_density': '25%'},
-      'shelf-side face on the bed (d4.1 x 2.7 dowel hole with a 0.4 lead-in); press the 4 x 6 dowel in after printing (light press, in a vice); no supports'),
-    P('flangia_alta_v63', 'Upper flange plate (3 press-fit pins, tie window)', 'PETG', 1, [('black', 'flangia_alta_v63_print.stl')],
-      {'wall_loops': '3', 'sparse_infill_density': '25%'}, 'shelf face on the bed, the 3 press-fit pins grow up; no supports'),
+      'shelf-side face on the bed (d4.35 x 2.7 dowel hole with a 0.4 lead-in; the 4 x 6 dowel drops in); 5 spring fingers in the rim; no supports'),
+    P('flangia_alta_v63', 'Upper flange plate (3 locating pins, tie window)', 'PETG', 1, [('black', 'flangia_alta_v63_print.stl')],
+      {'wall_loops': '3', 'sparse_infill_density': '25%'}, 'shelf face on the bed, the 3 locating pins grow up; no supports'),
     P('colonna_v63', 'Tower (3 pillars)', 'PETG', 1, [('black', 'colonna_v63_print.stl')],
       {'wall_loops': '4', 'sparse_infill_density': '100%'},
       'upright, flange on the bed; 100 % infill (the pillars carry the M3x40 preload)', module='drive tower'),
     P('albero_v6', 'Shaft', 'PETG', 1, [('black', 'albero_v6_print.stl')],
       {**S_SOLID, 'layer_height': '0.15', 'brim_type': 'outer_only', 'brim_width': '5'},
-      'bottom hex on the bed; 100 % infill; 0.15 mm layers; 5 mm brim', module='drive tower'),
+      'bottom tang on the bed; 100 % infill; 0.15 mm layers; 5 mm brim', module='drive tower'),
     P('mozzo_v6', 'Servo hub', 'PETG', 1, [('black', 'mozzo_v6_print.stl')],
-      dict(S_SOLID), 'spline socket on the bed (print test_scanalato first); 100 % infill',
+      dict(S_SOLID), 'spline socket on the bed; 100 % infill; try it on the servo spline right after printing',
       module='servo bay (hub on the servo)'),
     P('piastra_gate_v62', 'Gate plate', 'PETG', 1, [('black', 'piastra_gate_v62_print_black.stl'), ('green', 'piastra_gate_v62_print_green.stl')],
       dict(S_STRUCT), 'bottom face on the bed; green OUT band in the top 3 layers'),
@@ -129,32 +129,8 @@ PARTS = [
       'flat; any colour (it sits inside the sealed module; the viewer shows it orange)', product='module', drop_fins=True),
     P('modulo_guarnizione_v64', 'Module lid lip gasket', 'TPU', 1, [('yellow', 'modulo_guarnizione_v64_print.stl')],
       dict(S_TPU_LIP), 'base on the bed, lip up; Arachne walls, 15 mm/s (the thin lip prints as one line)', product='module', drop_fins=True),
-    # ================= test pieces =================
-    P('test_scanalato', 'Spline fit test (3 coupons)', 'PETG', 1, [('black', 'test_scanalato_print.stl')],
-      dict(S_SOLID), 'socket on the bed; 1/2/3 notches = 0.05/0.10/0.20 mm radial clearance; mozzo_v6 is built with 0.10',
-      source='drivetrain.json', kind='test'),
-    P('test_groove_rim', 'Bowl rim groove coupon (30 mm cut of chiocciola_v63)', 'PETG', 1, [('black', None)],
-      {'wall_loops': '3', 'sparse_infill_density': '15%'}, 'rim with the 3.0 x 2.2 lip-seal groove; cut face on the bed',
-      reorient='cut_rim', source='cut from chiocciola_v63.stl', kind='test'),
-    P('test_groove_cap', 'Cap upstand groove coupon (20 mm cut of fondello_v64)', 'PETG', 1, [('black', None)],
-      dict(S_IP66), 'straight side of the cap upstand with the 2.2 x 1.15 retaining groove; cut face on the bed',
-      reorient='cut_cap', source='cut from fondello_v64.stl', kind='test'),
-    P('test_groove_skirt', 'Flange skirt groove coupon (30 mm cut of flangia_piano_v63)', 'PETG', 1, [('black', None)],
-      {'wall_loops': '3', 'sparse_infill_density': '25%'}, 'plate edge with the skirt-lip groove (groove up); shelf face on the bed',
-      reorient='cut_skirt', source='cut from flangia_piano_v63.stl', kind='test'),
-    P('test_rim_lip', 'TPU rim lip seal test arc (30 mm)', 'TPU', 1, [('yellow', None)],
-      dict(S_TPU_LIP), 'same cut box as test_groove_rim; foot on the bed', reorient='cut_rim_lip', source='cut from guarnizione_baionetta_v61.stl', kind='test'),
-    P('test_cap_lip', 'TPU cap lip seal test strip (20 mm)', 'TPU', 1, [('yellow', None)],
-      dict(S_TPU), 'same cut box as test_groove_cap; base on the bed', reorient='cut_cap_lip', source='cut from guarnizione_fondello_v64.stl', kind='test'),
-    P('test_skirt_lip', 'TPU skirt lip test arc (30 mm)', 'TPU', 1, [('yellow', None)],
-      dict(S_TPU_LIP), 'same cut box as test_groove_skirt; anchor on the bed', reorient='cut_skirt_lip', source='cut from labbro_ombra_v611.stl', kind='test'),
-    P('test_comb_lip', 'TPU comb lip test (spare labbro_pettine_v62)', 'TPU', 1, [('yellow', 'labbro_pettine_v62_print.stl')],
-      dict(S_TPU_LIP), 'one spare comb lip: check the slits and the flap', source='labbro_pettine_v62_print.stl', kind='test'),
 ]
 PART = {p['id']: p for p in PARTS}
-SKIRT_CUT = (72.0, 92.0)   # radial cut range for the skirt groove coupon at 0 deg
-LIP_DZ = 8.0               # the flange + gate stack is 8 mm higher than v6.1.1 (lip asm copy is at the v6.1.1 height)
-CAP_DX = -24.75            # offset of the cap coupon box: the straight side of the cap upstand is at x 15.85
 ALIAS = {}
 
 
@@ -186,38 +162,11 @@ def _manifold_clean(m, drop_fins=False):
     return _from_manifold(M)
 
 
-def _box_cut(m, x0, x1, y0, y1, z0=-500.0, z1=500.0):
-    box = mf.Manifold.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, y0, z0])
-    return _from_manifold(_to_manifold(m) ^ box)
-
-
 def load_bodies(pid):
     """[(colour, trimesh)] in print orientation, z=0 on the bed, cleaned. Colour bodies keep their common frame."""
     p = PART[pid]
-    r = p['reorient']
-    L = lambda f: trimesh.load(os.path.join(PARTS_DIR, f))
-    FX = trimesh.transformations.rotation_matrix(np.pi, [1, 0, 0])
-    if r == 'cut_rim':
-        out = [('black', _box_cut(L('chiocciola_v63.stl'), 45, 75, -15, 15, 56, 80))]
-    elif r == 'cut_rim_lip':
-        out = [('yellow', _box_cut(L('guarnizione_baionetta_v61.stl'), 45, 75, -15, 15, 56, 80))]
-    elif r == 'cut_cap':
-        out = [('black', _box_cut(L('fondello_v64.stl'), 35 + CAP_DX, 44 + CAP_DX, 14, 34, -84, -60))]
-    elif r == 'cut_cap_lip':
-        out = [('yellow', _box_cut(L('guarnizione_fondello_v64.stl'), 32 + CAP_DX, 50 + CAP_DX, 14, 34, -90, -60))]
-    elif r == 'cut_skirt':
-        c = _box_cut(L('flangia_piano_v63.stl'), SKIRT_CUT[0], SKIRT_CUT[1], -15, 15, 40, 100)
-        c.apply_transform(FX)
-        out = [('black', c)]
-    elif r == 'cut_skirt_lip':
-        lip = L('labbro_ombra_v611.stl')
-        lip.apply_translation([0, 0, LIP_DZ])
-        c = _box_cut(lip, SKIRT_CUT[0], SKIRT_CUT[1], -15, 15, 40, 100)
-        c.apply_transform(FX)
-        out = [('yellow', c)]
-    else:
-        out = [(c, trimesh.load(os.path.join(PARTS_DIR, f))) for c, f in p['bodies']]
-    fins = p['drop_fins'] and p['kind'] == 'part'
+    out = [(c, trimesh.load(os.path.join(PARTS_DIR, f))) for c, f in p['bodies']]
+    fins = p['drop_fins']
     out = [(c, _manifold_clean(m, drop_fins=fins)) for c, m in out]
     zmin = min(m.bounds[0, 2] for _, m in out)
     for _, m in out:
