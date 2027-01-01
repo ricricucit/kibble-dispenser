@@ -140,7 +140,7 @@ var q=s.cus[cui];if(q&&cu){var kk=null;if(q.keys.length){var c=an.c[q.mover];kk=
 function play(n){var s=S[cur],t=.7,c=[];s.mv.forEach(function(m){var k=clock(m.keys,t);c.push(k);t=k.end+.5});an={t0:performance.now()/1000,c:c,end:s.explode?4.2:t,left:n,done:!s.mv.length&&!s.explode};if(an.done||(calm&&n>1)){an.done=true;frame(1e4)}}
 var HI={A:'#ff2f92',B:'#00b8f0'},LINK={template:'template/dima_foratura_v64.pdf',module:'../module/',manual:'../manual/'};
 function chap(id){return D.chapters.find(function(c){return c.id===id})}
-function keep(h){return D.pics?null:h+(h.slice(-1)==='/'?'?lang='+lang:'')}
+function keep(h){return(D.pics?'https://ricricucit.github.io/kibble-dispenser/assembly/':'')+h+(h.slice(-1)==='/'?'?lang='+lang:'')}
 function show(i,jump){cur=i;cui=0;PIC=null;main=cu=an=null;views.length=0;var my=++ticket,s=S[i],c=chap(s.ch),l=S.filter(function(x){return x.ch===s.ch}),n=l.indexOf(s);
 var h='<div class="chh"><span>'+U('chapter')+' '+c.n+': '+L(c.name)+'</span><span>'+(n+1)+' '+U('of')+' '+l.length+'</span></div><div class="tr" role="group" aria-label="'+U('steps')+'">'+l.map(function(x,j){return'<button data-i="'+S.indexOf(x)+'" class="'+(j<n?'d':'')+'" aria-label="'+U('step')+' '+(j+1)+': '+L(x.title)+'" aria-current="'+(j===n)+'"><i></i></button>'}).join('')+'</div>';
 h+='<div class="two"><div><h2>'+L(s.title)+'</h2><p class="hold">'+L(s.hold)+'</p><div class="stage main"><canvas id="c1" role="img" aria-label="'+U('figure')+': '+L(s.title)+'"></canvas><div class="msg" id="ms">'+U('loading')+'</div></div><div class="tb"><button id="bt">'+U('flip')+'</button>'+(s.mv.length||s.explode?'<button id="rp">'+U('replay')+'</button>':'')+'</div>';
@@ -149,7 +149,7 @@ h+=A.length?row('moves',A)+row('placed',B):row('seen',B);
 if(i===start)h+='<p class="note">'+U('help')+'</p>';
 if(s.cus.length){if(s.cus.length>1)h+='<div class="seg">'+s.cus.map(function(q,j){return'<button data-c="'+j+'" aria-pressed="'+(j===0)+'">'+L(q.title)+'</button>'}).join('')+'</div>';h+='<h3 class="cuh"><span>'+U('near')+':</span> <b id="ct"></b></h3><div class="stage cu"><canvas id="c2" role="img" aria-label="'+U('near')+'"></canvas></div><div class="key" id="ck"></div><p class="note" id="cn"></p>'}
 h+='</div><div>';if(s.needs.length)h+='<div class="bx wk"><b class="t">'+U('needs')+'</b><ul>'+s.needs.map(function(x){return'<li>'+L(x)+'</li>'}).join('')+'</ul></div>';
-h+='<ol>'+s['do'].map(function(x){return'<li>'+L(x)+'</li>'}).join('')+'</ol>'+(s.link&&!D.pics?'<a class="go" href="'+keep(LINK[s.link])+'">'+U({template:'template',module:'module',manual:'manual_link'}[s.link])+'</a>':'');
+h+='<ol>'+s['do'].map(function(x){return'<li>'+L(x)+'</li>'}).join('')+'</ol>'+(s.link?'<a class="go" href="'+keep(LINK[s.link])+'">'+U({template:'template',module:'module',manual:'manual_link'}[s.link])+'</a>':'');
 h+='<div class="bx"><b class="t">'+U('expect')+'</b>'+L(s.expect)+'</div>'+(s.ifnot?'<div class="bx"><b class="t">'+U('ifnot')+'</b>'+L(s.ifnot)+'</div>':'');
 var v=s.verdict;h+='<div class="ver"><span class="bd '+v.v+'">'+L(D.vt[v.v])+'</span><p>'+L(v.head)+'</p>'+(v.lines.length?'<details><summary>'+U('details')+'</summary><ul>'+v.lines.map(function(x){return'<li>'+L(x)+'</li>'}).join('')+'</ul></details>':'')+'</div>';
 $('#step').innerHTML=h+'</div></div>';if(s.cus.length)cuText(s);
