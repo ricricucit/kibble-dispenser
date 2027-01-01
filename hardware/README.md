@@ -1,6 +1,6 @@
 # Hardware 6.4: chassis with a detachable electronics module
 
-**Status: designed and checked in CAD only (hardware 6.4.2, status designed; electronics module case 1.0 (1.0.2), status designed), including a check of every assembly step along its insertion path with the print allowances of a Bambu Lab A1 (`cad/check_assembly_paths.py`). Hardware 6.4.2 has not been printed, assembled or tested yet, and the firmware for its one-button control panel does not exist yet ([issue #2](https://github.com/ricricucit/kibble-dispenser/issues/2)).** The working prototype is still prototype 1 on the bench, with its two buttons (see [the as-built baseline](../docs/AS_BUILT_BASELINE.it.md) and [the bench notes](../docs/PROTOTYPE_BENCH.md)).
+**Status: designed and checked in CAD only (hardware 6.4.3, status designed; electronics module case 1.0 (1.0.3), status designed), including a check of every assembly step along its insertion path with the print allowances of a Bambu Lab A1 (`cad/check_assembly_paths.py`). Hardware 6.4.3 has not been printed, assembled or tested yet, and the firmware for its one-button control panel does not exist yet ([issue #2](https://github.com/ricricucit/kibble-dispenser/issues/2)).** The working prototype is still prototype 1 on the bench, with its two buttons (see [the as-built baseline](../docs/AS_BUILT_BASELINE.it.md) and [the bench notes](../docs/PROTOTYPE_BENCH.md)).
 
 The product is two parts: the **chassis** (mechanics and a holder for the electronics, this folder, version line 6.x) and a detachable **electronics module** with its own version line (case 1.x, in [`module/`](module/README.md)). The electronics inside the module can evolve without touching the chassis.
 
@@ -41,21 +41,36 @@ An independent print review of every part was made before the first print: [docs
 
 From `v64.json`, `build_order`:
 
-1. Latch, tower module, chute (unit upside down).
-2. Servo bay onto the tower, before the shell: 3 × M3 × 40 from below. With the shell already on, the hook on the south post of the bay meets the return rib of the shell opening while the hub is already on the shaft hex, so the bay cannot go in.
+1. Latch, chute, tower module, in this order (unit upside down). The chute goes on before the tower: then nothing stands in its way. Two springs in the latch hold it in its slot until the shell is on.
+2. Servo bay onto the tower, before the shell: 3 × M3 × 40 from below. With the shell already on, the hook on the south post of the bay meets the return rib of the shell opening while the hub is already on the shaft, so the bay cannot go in.
 3. Shell with the release button, from below over bowl, tower, chute and bay: 3 × PT K30 × 12 through its tabs.
 4. Harness: servo branch through the gland, JR female crimped on and plugged to the servo; 12 V branch to the M8 connector in the pod top; tail tied to the bay lug with a 2.5 × 100 cable tie.
 5. Cap: push on, 4 × PT K30 × 12 with an O-ring 3 × 1 from below (T10); the M8 plug hangs out of the opening on its tail.
 6. Rim seal, comb lips, plates and disc from the top. The plates and the disc lift out again for cleaning.
 7. Module: plug J1 with the module below the pod, lay the tail loop on the lid, slide it up, 2 × M3 × 16 from below (0.5 N·m).
 
-The flange set is built on its own: skirt lip, then the ring (peg under the entry notch just past OPEN, push up until it clicks, back to OPEN), dowel, blade (arm hole on the peg), upper plate with the gate at half-way (3 pins, light press), collar.
+The flange set is built on its own: skirt lip, then the ring (peg under the entry notch just past OPEN, push up until it clicks, back to OPEN), dowel (drops in), blade (arm slot over the peg), upper plate with the gate at half-way (3 locating pins), collar. Only the four wood screws clamp the two plates: keep the set level until it is on the shelf.
+
+## Design rules for fits
+
+Print allowances assumed for a Bambu Lab A1 with PETG (assumed, not measured on the owner's printer): outer contours +0.15 mm per side, holes −0.10 mm per side, first layer +0.20 mm. An open slot, and the island inside an annular groove, count as outer contours. Faces along the print Z do not grow.
+
+- **No test prints.** Every plate holds real parts. The design has to absorb the spread of the printer.
+- **Sliding and turning fits** between rigid printed parts: at least 0.30 mm per side as printed, and still no contact on a printer twice as bad. That is 0.55 mm nominal between an outer contour and a hole, 0.60 mm between two outer contours.
+- **Located fits**, where screws or a snap already hold the part: +0.05 to +0.15 mm per side as printed. No press fits between printed parts.
+- **Snaps** deflect 0.40 mm at most as printed, have a lead-in, and still touch on a printer that prints true to size. Springs worked by a button are sized by strain instead (the latch tab: under 1 %).
+- **First layer**: every mating edge on the bed has a chamfer, 0.4 mm or more.
+- **Water**: TPU seals and O-rings keep it out, not tight rigid fits.
+
+Exceptions, each listed with its limit in the checker: the latch foot has 0.20 mm per side as printed between the front and the back of its slot (the slot in the bowl is only 1.3 mm deep); the shell stands 0.16 mm off the bowl base (it does not move and three screws hold it).
+
+What the play means in use: the coupling servo hub, shaft and disc is a flat tang in a slot of the same shape, with 7.8° of play either way as printed (14° if the printer were exact). The plate openings are 7.2° wider than the disc pocket on each side, so up to there it changes nothing; beyond that the mouth of the pocket narrows by the excess. The seal margin of the disc is 47.8°, so no position opens a path from the container to the outlet. The tang is symmetric: shaft and disc fit both ways round. The release button runs free in its bore, so its O-ring only wipes the shaft of the button and does not seal; water that gets into the pod there leaves through the drain, and the servo bay and the module are sealed on their own.
 
 ## Checks in CAD
 
 `build_v64_checks.py` verifies, among others: every part watertight after export; no interference in 1457 pairs of parts; the module removal sweep (free all the way out); the servo bay and the module each one closed dry volume, separate from each other, the pod and the outside (voxel flood fill); seal continuity; a straight key reaching every screw; the panel probes (a paw pad or a snout does not reach the button, a fingertip does); knock-out skins and LED flushness; the pod seams; the load case. The print files of the parts made by the stages are checked against their hashes. CI checks the committed meshes on every push and regenerates the whole chain when the CAD scripts change (`.github/workflows/cad.yml`).
 
-`check_assembly_paths.py` checks the assembly itself, on the committed meshes, on every push (`.github/workflows/ci.yml`): for every step of the build order it sweeps the incoming part along its real insertion path against the parts already in place, it runs the motions (the disc a full turn, the gate ring and blade between their stops, the bayonet rise and twist, the release button, the latch drop onto the button), and it measures the fits meant to slide, turn or press. Every number is taken twice: nominal, and as printed on a Bambu Lab A1 (outer faces +0.15 mm per side, holes and slots −0.10 mm per side, first layer +0.20 mm), following the print orientation of each part. Running fits need at least +0.05 mm per side as printed, press fits (the dowel, the 3 pins of the upper plate) are a light press of at most 0.10 mm per side; the designed contacts (ring snap barb, latch spring nub, gate end stops, the push-on fits of the cap) are listed with their limits.
+`check_assembly_paths.py` checks the assembly itself and enforces the design rules above, on the committed meshes, on every push (`.github/workflows/ci.yml`): for every step of the build order it sweeps the incoming part along its real insertion path against the parts already in place; it runs the motions (the disc a full turn, the gate ring and blade between their stops, the bayonet rise and twist, the release button, the latch drop onto the button); it measures every fit and the play of the coupling between servo and disc; and it scans every pair of printed parts at the seat, so that no tight spot goes unnoticed. Every number is taken nominal, as printed on a Bambu Lab A1 and, for running fits, on a printer twice as bad.
 
 ## Firmware
 

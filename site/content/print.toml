@@ -8,7 +8,7 @@ it = "Guida di stampa · Kibble Dispenser 6.4"
 de = "Druckanleitung · Kibble Dispenser 6.4"
 
 [meta.description]
-en = "Step-by-step print guide for the Kibble Dispenser Outdoor hardware 6.4 (chassis and electronics module case 1.0) on a Bambu Lab A1 with AMS lite: test coupons, one step per plate and final checks. Designed, not yet printed or tested."
+en = "Step-by-step print guide for the Kibble Dispenser Outdoor hardware 6.4 (chassis and electronics module case 1.0) on a Bambu Lab A1 with AMS lite: one step per plate and final checks. Designed, not yet printed or tested."
 
 [nav]
 model = { en = "3D model", it = "Modello 3D", de = "3D-Modell" }
@@ -19,12 +19,12 @@ assembly = { en = "Assembly", it = "Montaggio", de = "Montage" }
 [head]
 kicker = { en = "Kibble Dispenser Outdoor · hardware 6.4", it = "Kibble Dispenser Outdoor · hardware 6.4", de = "Kibble Dispenser Outdoor · Hardware 6.4" }
 title = { en = "Print guide", it = "Guida di stampa", de = "Druckanleitung" }
-lead = { en = "Everything in order on a Bambu Lab A1 with the AMS lite: prepare, print the test coupons, then one plate per step with what to load, what to check in the slicer, what to look at on the parts and what to do with them before assembly.", it = "Tutto in ordine su una Bambu Lab A1 con AMS lite: preparate, stampate i provini, poi un piatto per passo, con cosa caricare, cosa controllare nello slicer, cosa guardare sui pezzi e cosa farne prima del montaggio.", de = "Alles der Reihe nach auf einem Bambu Lab A1 mit AMS lite: vorbereiten, Testproben drucken, dann eine Platte pro Schritt, mit dem, was geladen wird, was im Slicer zu prüfen ist, worauf man an den Teilen achtet und was vor der Montage zu tun ist." }
+lead = { en = "Everything in order on a Bambu Lab A1 with the AMS lite: prepare, then one plate per step with what to load, what to check in the slicer, what to look at on the parts and what to do with them before assembly.", it = "Tutto in ordine su una Bambu Lab A1 con AMS lite: preparate, poi un piatto per passo, con cosa caricare, cosa controllare nello slicer, cosa guardare sui pezzi e cosa farne prima del montaggio.", de = "Alles der Reihe nach auf einem Bambu Lab A1 mit AMS lite: vorbereiten, dann eine Platte pro Schritt, mit dem, was geladen wird, was im Slicer zu prüfen ist, worauf man an den Teilen achtet und was vor der Montage zu tun ist." }
 products = { en = "Hardware 6.4 is two products: the chassis 6.4 (the dispenser, with the servo bay and the holder) and the electronics module case 1.0 (a sealed case that slides in from below and has its own files and version).", it = "L'hardware 6.4 è fatto di due prodotti: il telaio 6.4 (il distributore, con il vano servo e il supporto) e il modulo elettronica case 1.0 (una scatola stagna che entra da sotto e ha i suoi file e la sua versione).", de = "Hardware 6.4 besteht aus zwei Produkten: dem Gehäuse 6.4 (der Spender, mit Servofach und Halter) und dem Elektronikmodul case 1.0 (ein dichtes Gehäuse, das von unten eingeschoben wird und eigene Dateien und eine eigene Version hat)." }
 
 [banner]
 title = { en = "Hardware 6.4: designed, not yet printed or tested", it = "Hardware 6.4: disegnato, non ancora stampato né provato", de = "Hardware 6.4: konstruiert, noch nicht gedruckt oder getestet" }
-body = { en = "Every part is checked in CAD, an independent print review is done and its findings are fixed, and every plate slices without warnings. Nobody has printed 6.4 yet: start with the test coupons and tell us how they fit. Two parts need supports, both set up in the projects: tree supports under the three tabs of the shell, and two tiny columns under the button recess of the module tub.", it = "Ogni pezzo è verificato in CAD, una revisione di stampa indipendente è fatta e i suoi rilievi sono corretti, e ogni piatto passa lo slicing senza avvisi. Nessuno ha ancora stampato la 6.4: cominciate dai provini e diteci come vanno. Due pezzi chiedono supporti, già impostati nei progetti: supporti ad albero sotto le tre alette del guscio e due colonnine minuscole sotto l'incavo del pulsante della vasca del modulo.", de = "Jedes Teil ist im CAD geprüft, eine unabhängige Druckprüfung ist gemacht und ihre Punkte sind behoben, und jede Platte slict ohne Warnungen. Gedruckt hat 6.4 noch niemand: fangt mit den Testproben an und erzählt uns, wie sie passen. Zwei Teile brauchen Stützen, beide in den Projekten eingerichtet: Baumstützen unter den drei Laschen der Hülle und zwei winzige Säulen unter der Tastermulde der Modulwanne." }
+body = { en = "Every part is checked in CAD, an independent print review is done and its findings are fixed, and the parts are made to fit even on a printer that is not well tuned, so there are no test prints. Nobody has assembled 6.4 yet: tell us how it goes. Two parts need supports, both set up in the projects: tree supports under the three tabs of the shell, and two tiny columns under the button recess of the module tub.", it = "Ogni pezzo è verificato in CAD, una revisione di stampa indipendente è fatta e i suoi rilievi sono corretti, e i pezzi sono fatti per andare insieme anche su una stampante non ben tarata: niente stampe di prova. Nessuno ha ancora montato la 6.4: diteci come va. Due pezzi chiedono supporti, già impostati nei progetti: supporti ad albero sotto le tre alette del guscio e due colonnine minuscole sotto l'incavo del pulsante della vasca del modulo.", de = "Jedes Teil ist im CAD geprüft, eine unabhängige Druckprüfung ist gemacht und ihre Punkte sind behoben, und die Teile passen auch von einem nicht gut eingestellten Drucker, deshalb gibt es keine Testdrucke. Montiert hat 6.4 noch niemand: erzählt uns, wie es läuft. Zwei Teile brauchen Stützen, beide in den Projekten eingerichtet: Baumstützen unter den drei Laschen der Hülle und zwei winzige Säulen unter der Tastermulde der Modulwanne." }
 review = { en = "Print review", it = "Revisione di stampa", de = "Druckprüfung" }
 
 [facts]
@@ -38,7 +38,6 @@ swaps = { en = "colour swaps", it = "cambi colore", de = "Farbwechsel" }
 downloads = { en = "Downloads", it = "Download", de = "Downloads" }
 ams = { en = "AMS lite", it = "AMS lite", de = "AMS lite" }
 step0 = { en = "Step 0: prepare", it = "Passo 0: preparazione", de = "Schritt 0: Vorbereitung" }
-step1 = { en = "Step 1: test coupons", it = "Passo 1: provini", de = "Schritt 1: Testproben" }
 plates = { en = "The plates", it = "I piatti", de = "Die Platten" }
 final = { en = "Final checks", it = "Controlli finali", de = "Schlusskontrollen" }
 checklist = { en = "Check list", it = "Lista di controllo", de = "Checkliste" }
@@ -49,13 +48,13 @@ lead = { en = "One set of files per product, so the module can be printed again 
 chassis = { en = "Chassis 6.4", it = "Telaio 6.4", de = "Gehäuse 6.4" }
 module = { en = "Electronics module, case 1.0", it = "Modulo elettronica, case 1.0", de = "Elektronikmodul, case 1.0" }
 zip = { en = "Everything for this product as ZIP", it = "Tutto per questo prodotto in ZIP", de = "Alles für dieses Produkt als ZIP" }
-release = { en = "Both products in one place: the GitHub release hw-v6.4.2 (STL and 3MF zips, template, manuals).", it = "Entrambi i prodotti in un posto solo: la release GitHub hw-v6.4.2 (zip STL e 3MF, dima, manuali).", de = "Beide Produkte an einem Ort: das GitHub-Release hw-v6.4.2 (STL- und 3MF-Zips, Schablone, Handbücher)." }
-check = { en = "The projects were generated by a script and sliced with OrcaSlicer 2.5 without errors, but not opened in Bambu Studio itself. After opening, check the plate list and the filament mapping and slice once.", it = "I progetti sono generati da uno script e passati allo slicing con OrcaSlicer 2.5 senza errori, ma non aperti in Bambu Studio. Dopo averli aperti controllate l'elenco dei piatti e l'assegnazione dei filamenti, e fate lo slicing una volta.", de = "Die Projekte wurden per Skript erzeugt und mit OrcaSlicer 2.5 ohne Fehler geslict, aber nicht in Bambu Studio selbst geöffnet. Nach dem Öffnen Plattenliste und Filamentzuordnung prüfen und einmal slicen." }
+release = { en = "Both products in one place: the GitHub release hw-v6.4.3 (STL and 3MF zips, template, manuals).", it = "Entrambi i prodotti in un posto solo: la release GitHub hw-v6.4.3 (zip STL e 3MF, dima, manuali).", de = "Beide Produkte an einem Ort: das GitHub-Release hw-v6.4.3 (STL- und 3MF-Zips, Schablone, Handbücher)." }
+check = { en = "The projects were generated by a script from the current parts. They have not been sliced again or opened in Bambu Studio. After opening, check the plate list and the filament mapping and slice once.", it = "I progetti sono generati da uno script dai pezzi attuali. Non sono stati rifatti allo slicer né aperti in Bambu Studio. Dopo averli aperti controllate l'elenco dei piatti e l'assegnazione dei filamenti, e fate lo slicing una volta.", de = "Die Projekte wurden per Skript aus den aktuellen Teilen erzeugt. Sie wurden nicht neu geslict und nicht in Bambu Studio geöffnet. Nach dem Öffnen Plattenliste und Filamentzuordnung prüfen und einmal slicen." }
 
 [dl.project]
-"Kibble_Dispenser_v64_chassis_PETG.bambu.3mf" = { en = "Chassis PETG: plates PETG-0 to PETG-6, three colours from the AMS lite", it = "Telaio PETG: piatti da PETG-0 a PETG-6, tre colori dall'AMS lite", de = "Gehäuse PETG: Platten PETG-0 bis PETG-6, drei Farben aus dem AMS lite" }
+"Kibble_Dispenser_v64_chassis_PETG.bambu.3mf" = { en = "Chassis PETG: plates PETG-1 to PETG-6, three colours from the AMS lite", it = "Telaio PETG: piatti da PETG-1 a PETG-6, tre colori dall'AMS lite", de = "Gehäuse PETG: Platten PETG-1 bis PETG-6, drei Farben aus dem AMS lite" }
 "Kibble_Dispenser_v64_chassis_IP66_PETG.bambu.3mf" = { en = "Chassis IP66 PETG: plate PETG-7, servo bay and cap, black, low-fan settings stored in the project", it = "Telaio PETG IP66: piatto PETG-7, vano servo e fondello, nero, impostazioni con ventola bassa salvate nel progetto", de = "Gehäuse PETG IP66: Platte PETG-7, Servofach und Boden, schwarz, Einstellungen mit wenig Lüfter im Projekt" }
-"Kibble_Dispenser_v64_chassis_TPU.bambu.3mf" = { en = "Chassis TPU: TPU-0 (test), TPU-1 (seals), TPU-2 (servo-bay lip seal and module gasket)", it = "Telaio TPU: TPU-0 (prova), TPU-1 (guarnizioni), TPU-2 (labbro del vano servo e guarnizione del modulo)", de = "Gehäuse TPU: TPU-0 (Test), TPU-1 (Dichtungen), TPU-2 (Servofachlippe und Moduldichtung)" }
+"Kibble_Dispenser_v64_chassis_TPU.bambu.3mf" = { en = "Chassis TPU: TPU-1 (seals), TPU-2 (servo-bay lip seal and module gasket)", it = "Telaio TPU: TPU-1 (guarnizioni), TPU-2 (labbro del vano servo e guarnizione del modulo)", de = "Gehäuse TPU: TPU-1 (Dichtungen), TPU-2 (Servofachlippe und Moduldichtung)" }
 "Kibble_Module_case_1.0_PETG.bambu.3mf" = { en = "Module PETG: MOD-1 (tub and speaker ring), MOD-2 (lid), black, low-fan settings", it = "Modulo PETG: MOD-1 (vasca e anello dell'altoparlante), MOD-2 (coperchio), nero, ventola bassa", de = "Modul PETG: MOD-1 (Wanne und Lautsprecherring), MOD-2 (Deckel), schwarz, wenig Lüfter" }
 "Kibble_Module_case_1.0_TPU.bambu.3mf" = { en = "Module TPU: MOD-TPU-1, the lid gasket alone, only when you reprint the module later", it = "Modulo TPU: MOD-TPU-1, solo la guarnizione del coperchio, solo quando ristampate il modulo più tardi", de = "Modul TPU: MOD-TPU-1, nur die Deckeldichtung, nur wenn ihr das Modul später neu druckt" }
 
@@ -67,7 +66,7 @@ de = "Schwarz ist etwa 83 % des ganzen PETG, und Hülle und Schale brauchen je e
 [step0]
 title = { en = "Step 0: before the first print", it = "Passo 0: prima della prima stampa", de = "Schritt 0: vor dem ersten Druck" }
 items = [
-  { en = "Filament: about {black} of PETG black, {green} of green, {orange} of orange and {tpu} of TPU 95A yellow, test plates included.", it = "Filamento: circa {black} di PETG nero, {green} di verde, {orange} di arancione e {tpu} di TPU 95A giallo, piatti di prova compresi.", de = "Filament: etwa {black} PETG schwarz, {green} grün, {orange} orange und {tpu} TPU 95A gelb, Testplatten eingerechnet." },
+  { en = "Filament: about {black} of PETG black, {green} of green, {orange} of orange and {tpu} of TPU 95A yellow.", it = "Filamento: circa {black} di PETG nero, {green} di verde, {orange} di arancione e {tpu} di TPU 95A giallo.", de = "Filament: etwa {black} PETG schwarz, {green} grün, {orange} orange und {tpu} TPU 95A gelb." },
   { en = "Dry the filament: PETG from an open spool at 65 °C for 6 to 8 hours; TPU at 65 to 70 °C for 6 to 8 hours right before printing, every time. Wet TPU makes strings and bubbles, and the thin sealing lips fail.", it = "Asciugate il filamento: il PETG di una bobina aperta a 65 °C per 6–8 ore; il TPU a 65–70 °C per 6–8 ore subito prima di stampare, ogni volta. Il TPU umido fa fili e bolle, e i labbri sottili di tenuta non funzionano.", de = "Filament trocknen: PETG von einer offenen Spule 6 bis 8 Stunden bei 65 °C; TPU jedes Mal direkt vor dem Druck 6 bis 8 Stunden bei 65 bis 70 °C. Feuchtes TPU zieht Fäden und Blasen, und die dünnen Dichtlippen versagen." },
   { en = "Load the AMS lite as shown above and turn on “Filament backup”. TPU goes on the external spool holder: choose “External spool” in the print dialog.", it = "Caricate l'AMS lite come sopra e attivate “Backup filamento”. Il TPU va sul supporto bobina esterno: scegliete “Bobina esterna” nella finestra di stampa.", de = "Belegt das AMS lite wie oben und schaltet „Filament-Backup“ ein. TPU kommt auf den externen Spulenhalter: im Druckdialog „Externe Spule“ wählen." },
   { en = "Build plate: Textured PEI. Wash it with dish soap and warm water, dry it, and do not touch the surface. Bed 80 °C for PETG, 45 °C for TPU (set by the profiles).", it = "Piatto: PEI testurizzato. Lavatelo con detersivo per piatti e acqua tiepida, asciugatelo e non toccate la superficie. Letto a 80 °C per il PETG, 45 °C per il TPU (impostati dai profili).", de = "Druckplatte: texturiertes PEI. Mit Spülmittel und warmem Wasser waschen, trocknen und die Fläche nicht anfassen. Bett 80 °C für PETG, 45 °C für TPU (von den Profilen gesetzt)." },
@@ -76,13 +75,8 @@ items = [
   { en = "Tools for the work after printing: flush cutters, long-nose pliers, a deburring knife, drills 1.5, 2.0, 5.1 and 8.2 mm (turned by hand), a soldering iron with an M3 insert tip, a small vice or hammer, a steel rule and calipers.", it = "Attrezzi per il lavoro dopo la stampa: tronchesine, pinze a becchi lunghi, un raschietto sbavatore, punte da 1,5, 2,0, 5,1 e 8,2 mm (girate a mano), un saldatore con punta per inserti M3, una piccola morsa o un martello, una riga d'acciaio e un calibro.", de = "Werkzeug für die Nacharbeit: Seitenschneider, Spitzzange, Entgratmesser, Bohrer 1,5, 2,0, 5,1 und 8,2 mm (von Hand gedreht), ein Lötkolben mit M3-Einsatzspitze, ein kleiner Schraubstock oder Hammer, ein Stahllineal und ein Messschieber." },
 ]
 
-[step1]
-title = { en = "Step 1: test coupons", it = "Passo 1: provini", de = "Schritt 1: Testproben" }
-lead = { en = "Two short plates, about 45 minutes together: the spline fit for the servo hub, and the TPU lips in their grooves. Do not print the big parts before both pass.", it = "Due piatti brevi, circa 45 minuti in tutto: l'accoppiamento dello scanalato per il mozzo del servo e i labbri in TPU nelle loro gole. Non stampate i pezzi grandi prima che passino entrambi.", de = "Zwei kurze Platten, zusammen etwa 45 Minuten: die Verzahnung für die Servonabe und die TPU-Lippen in ihren Nuten. Druckt die großen Teile erst, wenn beide bestehen." }
-pass = { en = "Pass / fail", it = "Passa / non passa", de = "Bestanden / nicht bestanden" }
-
 [plates]
-title = { en = "Steps 2 to 13: the plates", it = "Passi da 2 a 13: i piatti", de = "Schritte 2 bis 13: die Platten" }
+title = { en = "Steps 1 to 12: the plates", it = "Passi da 1 a 12: i piatti", de = "Schritte 1 bis 12: die Platten" }
 lead = { en = "One step per plate, chassis first, then the module. The detailed checks of each plate come from the print guide in the repository.", it = "Un passo per piatto, prima il telaio, poi il modulo. I controlli dettagliati di ogni piatto vengono dalla guida di stampa nel repository.", de = "Ein Schritt pro Platte, zuerst das Gehäuse, dann das Modul. Die ausführlichen Prüfungen jeder Platte stammen aus der Druckanleitung im Repository." }
 english = { en = "", it = "Le istruzioni dettagliate di ogni piatto (controlli nello slicer, cosa guardare sui pezzi, lavori dopo la stampa) sono per ora in inglese, come nella guida di stampa del repository.", de = "Die ausführlichen Anweisungen jeder Platte (Prüfungen im Slicer, worauf man an den Teilen achtet, Nacharbeit) sind vorerst auf Englisch, wie in der Druckanleitung im Repository." }
 step = { en = "Step", it = "Passo", de = "Schritt" }
@@ -91,7 +85,6 @@ supports = { en = "Supports", it = "Supporti", de = "Stützen" }
 slicer = { en = "Check in the slicer before printing", it = "Da controllare nello slicer prima di stampare", de = "Vor dem Druck im Slicer prüfen" }
 look = { en = "Look at the finished parts", it = "Da guardare sui pezzi finiti", de = "An den fertigen Teilen prüfen" }
 after = { en = "Work after printing", it = "Lavori dopo la stampa", de = "Nacharbeit" }
-judge = { en = "How to judge", it = "Come giudicare", de = "So beurteilen" }
 note = { en = "Note", it = "Nota", de = "Hinweis" }
 in_project = { en = "plate in the project", it = "piatto nel progetto", de = "Platte im Projekt" }
 swaps = { en = "colour swaps", it = "cambi colore", de = "Farbwechsel" }
@@ -101,8 +94,6 @@ module = { en = "module case 1.0", it = "modulo case 1.0", de = "Modul case 1.0"
 only_alone = { en = "Only when the module is printed again on its own: the same gasket is already on TPU-2.", it = "Solo quando il modulo si ristampa da solo: la stessa guarnizione è già sul TPU-2.", de = "Nur wenn das Modul später allein neu gedruckt wird: dieselbe Dichtung ist schon auf TPU-2." }
 
 [plate]
-"PETG-0" = { en = "Test: spline, rim, cap and skirt grooves", it = "Prova: scanalato, gole di bordo, fondello e bordino", de = "Test: Verzahnung, Rand-, Boden- und Schürzennut" }
-"TPU-0" = { en = "Test: rim, cap, skirt and comb lips", it = "Prova: labbri di bordo, fondello, bordino e pettine", de = "Test: Rand-, Boden-, Schürzen- und Kammlippen" }
 "PETG-1" = { en = "Pod shell", it = "Guscio", de = "Hülle" }
 "PETG-2" = { en = "Bowl", it = "Vasca dosatore", de = "Schale" }
 "PETG-3" = { en = "Lower flange, tower, shaft and hub", it = "Flangia inferiore, torre, albero e mozzo", de = "Unterer Flansch, Turm, Welle und Nabe" }
@@ -146,22 +137,14 @@ guarnizione_baionetta_v61 = { en = "Rim lip seal", it = "Labbro del bordo", de =
 guarnizione_piano_v5 = { en = "Shelf gasket", it = "Guarnizione del ripiano", de = "Regalbrett-Dichtung" }
 labbro_ombra_v611 = { en = "Skirt lip", it = "Bordino (labbro ombra)", de = "Schürzenlippe" }
 labbro_scivolo_v611 = { en = "Chute lip ring", it = "Labbro dello scivolo", de = "Rutschenlippe" }
-test_scanalato = { en = "Spline fit test, 3 coupons", it = "Prova dello scanalato, 3 provini", de = "Verzahnungstest, 3 Proben" }
-test_groove_rim = { en = "Rim groove coupon", it = "Provino della gola del bordo", de = "Probe der Randnut" }
-test_groove_cap = { en = "Cap groove coupon", it = "Provino della gola del fondello", de = "Probe der Bodennut" }
-test_groove_skirt = { en = "Skirt groove coupon", it = "Provino della gola del bordino", de = "Probe der Schürzennut" }
-test_rim_lip = { en = "Rim lip test strip", it = "Striscia di prova del labbro del bordo", de = "Teststreifen Randlippe" }
-test_cap_lip = { en = "Cap lip test strip", it = "Striscia di prova del labbro del fondello", de = "Teststreifen Bodenlippe" }
-test_skirt_lip = { en = "Skirt lip test strip", it = "Striscia di prova del bordino", de = "Teststreifen Schürzenlippe" }
-test_comb_lip = { en = "Comb lip test (spare lip)", it = "Prova del labbro a pettine (labbro di scorta)", de = "Kammlippen-Test (Ersatzlippe)" }
 
 [final]
-title = { en = "Step 14: final checks before assembly", it = "Passo 14: controlli finali prima del montaggio", de = "Schritt 14: Schlusskontrollen vor der Montage" }
+title = { en = "Step 13: final checks before assembly", it = "Passo 13: controlli finali prima del montaggio", de = "Schritt 13: Schlusskontrollen vor der Montage" }
 items = [
   { en = "Tick every part in the check list below.", it = "Spuntate ogni pezzo nella lista di controllo qui sotto.", de = "Hakt jedes Teil in der Checkliste unten ab." },
   { en = "Press the rim lip seal into the bowl groove, the skirt lip into the lower flange plate and the servo-bay lip seal into the cap. Each must seat all round.", it = "Premete il labbro del bordo nella gola della vasca, il bordino nella flangia inferiore e il labbro del vano servo nel fondello. Ognuno deve sedersi tutto intorno.", de = "Drückt die Randlippe in die Nut der Schale, die Schürzenlippe in den unteren Flansch und die Servofachlippe in den Boden. Jede muss rundum sitzen." },
   { en = "Push the cap onto the servo bay without screws: the cap lip touches the bay rim all round.", it = "Infilate il fondello sul vano servo senza viti: il labbro tocca il bordo del vano tutto intorno.", de = "Steckt den Boden ohne Schrauben auf das Servofach: die Lippe berührt den Fachrand rundum." },
-  { en = "Slide the empty module up into the chassis: it moves freely, the two sockets find the posts over the last 18 mm, and the seams to the cap and the shell are even (0.35 mm). Hold the module when it leaves the posts on the way out.", it = "Fate salire il modulo vuoto nel telaio: scorre libero, le due sedi trovano le colonnine negli ultimi 18 mm e le fessure verso fondello e guscio sono regolari (0,35 mm). Tenete il modulo quando lascia le colonnine all'uscita.", de = "Schiebt das leere Modul von unten ins Gehäuse: es läuft frei, die zwei Buchsen finden die Säulen auf den letzten 18 mm, und die Fugen zu Boden und Hülle sind gleichmäßig (0,35 mm). Haltet das Modul fest, wenn es beim Herausziehen die Säulen verlässt." },
+  { en = "Slide the empty module up into the chassis: it moves freely, the two sockets find the posts over the last 18 mm, and the seams to the cap and the shell are even (0.6 mm). Hold the module when it leaves the posts on the way out.", it = "Fate salire il modulo vuoto nel telaio: scorre libero, le due sedi trovano le colonnine negli ultimi 18 mm e le fessure verso fondello e guscio sono regolari (0,6 mm). Tenete il modulo quando lascia le colonnine all'uscita.", de = "Schiebt das leere Modul von unten ins Gehäuse: es läuft frei, die zwei Buchsen finden die Säulen auf den letzten 18 mm, und die Fugen zu Boden und Hülle sind gleichmäßig (0,6 mm). Haltet das Modul fest, wenn es beim Herausziehen die Säulen verlässt." },
   { en = "Drive each PT screw by hand (about 0.6 N·m) and open each PT joint at most 5 times. Tighten the M3 × 40 stack screws to 0.4 N·m and the two M3 × 16 module screws to 0.5 N·m.", it = "Avvitate ogni vite PT a mano (circa 0,6 N·m) e aprite ogni giunto PT al massimo 5 volte. Stringete le viti M3 × 40 del pacco a 0,4 N·m e le due viti M3 × 16 del modulo a 0,5 N·m.", de = "Dreht jede PT-Schraube von Hand ein (etwa 0,6 N·m) und öffnet jede PT-Verbindung höchstens 5-mal. Zieht die M3 × 40-Stapelschrauben mit 0,4 N·m und die zwei M3 × 16-Modulschrauben mit 0,5 N·m an." },
   { en = "Hose-test the closed servo bay with its cap, and the closed module, before any electronics go inside.", it = "Provate col getto d'acqua il vano servo chiuso con il suo fondello e il modulo chiuso, prima di metterci dentro l'elettronica.", de = "Prüft das geschlossene Servofach mit Boden und das geschlossene Modul mit dem Schlauch, bevor Elektronik hineinkommt." },
 ]
@@ -248,11 +231,6 @@ de = "Hakt jedes Teil ab, wenn es von der Platte kommt. Die Haken bleiben nur in
 en = "PETG and TPU parts"
 it = "Pezzi in PETG e TPU"
 de = "PETG- und TPU-Teile"
-
-[check.tests]
-en = "Test pieces"
-it = "Pezzi di prova"
-de = "Testteile"
 
 [check.done]
 en = "done"

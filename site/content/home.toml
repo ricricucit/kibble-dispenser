@@ -242,9 +242,9 @@ it = "Materiali e linguaggio dei colori"
 de = "Material und Farbsprache"
 
 [materials.lead]
-en = "Four filaments, and each colour means something, so the parts explain themselves. Grams are slicer estimates for one dispenser, test pieces included."
-it = "Quattro filamenti, e ogni colore ha un significato, così i pezzi si spiegano da soli. I grammi sono stime dello slicer per un distributore, pezzi di prova compresi."
-de = "Vier Filamente, und jede Farbe bedeutet etwas, damit die Teile sich selbst erklären. Die Gramm sind Slicer-Schätzungen für einen Spender, Testteile inklusive."
+en = "Four filaments, and each colour means something, so the parts explain themselves. Grams are slicer estimates for one dispenser."
+it = "Quattro filamenti, e ogni colore ha un significato, così i pezzi si spiegano da soli. I grammi sono stime dello slicer per un distributore."
+de = "Vier Filamente, und jede Farbe bedeutet etwas, damit die Teile sich selbst erklären. Die Gramm sind Slicer-Schätzungen für einen Spender."
 
 [materials.black]
 name = { en = "Black PETG", it = "PETG nero", de = "PETG schwarz" }
@@ -285,7 +285,7 @@ de = "Alles, was ihr braucht, ist hier, kostenlos: Druckdateien, die Liste der Z
 
 [build.print]
 title = { en = "Print guide", it = "Guida di stampa", de = "Druckanleitung" }
-body = { en = "Step by step on a Bambu Lab A1 with AMS lite: test coupons first, then one plate per step. Chassis and module have their own files.", it = "Passo per passo su una Bambu Lab A1 con AMS lite: prima i provini, poi un piatto per passo. Telaio e modulo hanno i loro file.", de = "Schritt für Schritt auf einem Bambu Lab A1 mit AMS lite: zuerst die Testproben, dann eine Platte pro Schritt. Gehäuse und Modul haben eigene Dateien." }
+body = { en = "Step by step on a Bambu Lab A1 with AMS lite: one plate per step. Chassis and module have their own files.", it = "Passo per passo su una Bambu Lab A1 con AMS lite: un piatto per passo. Telaio e modulo hanno i loro file.", de = "Schritt für Schritt auf einem Bambu Lab A1 mit AMS lite: eine Platte pro Schritt. Gehäuse und Modul haben eigene Dateien." }
 cta = { en = "Open the print guide", it = "Apri la guida di stampa", de = "Druckanleitung öffnen" }
 plates = { en = "plates", it = "piatti", de = "Platten" }
 hours = { en = "printing", it = "di stampa", de = "Druckzeit" }
@@ -356,7 +356,7 @@ disc = { en = "An early printed disc in the bowl of prototype 1", it = "Un primo
 title = { en = "Roadmap", it = "Prossimi passi", de = "Fahrplan" }
 now = { en = "now", it = "ora", de = "jetzt" }
 items = [
-  { en = "Print the test coupons, then hardware 6.4; assemble it with the guide and hose-test the servo bay and the module", it = "Stampare i provini, poi l'hardware 6.4; montarlo con la guida e provare con la canna vano servo e modulo", de = "Testproben drucken, dann Hardware 6.4; mit der Anleitung montieren und Servofach und Modul mit dem Schlauch testen" },
+  { en = "Print hardware 6.4; assemble it with the guide and hose-test the servo bay and the module", it = "Stampare l'hardware 6.4; montarlo con la guida e provare con la canna vano servo e modulo", de = "Hardware 6.4 drucken; mit der Anleitung montieren und Servofach und Modul mit dem Schlauch testen" },
   { en = "Firmware for the one-button panel and the stored rest position (issue #2)", it = "Firmware per il pannello a un pulsante e la posizione di riposo salvata (issue #2)", de = "Firmware für das Ein-Knopf-Bedienfeld und die gespeicherte Ruheposition (Issue #2)" },
   { en = "Weigh real portions and calibrate the disc zero", it = "Pesare porzioni vere e tarare lo zero del disco", de = "Echte Portionen wiegen und den Nullpunkt der Scheibe einstellen" },
   { en = "Solder the bench electronics onto the 5 × 7 cm board and fit it into the module", it = "Saldare l'elettronica del banco sulla scheda 5 × 7 cm e montarla nel modulo", de = "Die Elektronik der Werkbank auf die 5 × 7-cm-Platine löten und ins Modul setzen" },

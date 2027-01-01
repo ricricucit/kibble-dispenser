@@ -40,7 +40,7 @@ The website in `site/` is plain HTML, CSS and JavaScript. Preview it with `pytho
 - Units: millimetres.
 - MicroPython firmware: pins and calibration values live only in `firmware/micropython/src/config.py`; keep `ruff check` clean for new code (see [firmware/micropython/README.md](firmware/micropython/README.md)).
 - Frame: Z-up, with X=Y=0 on the shaft axis and Z=0 at the underside of the bowl base; parts are modelled at their assembled position (see [hardware/README.md](hardware/README.md)).
-- Part names are Italian and kept as they are, for example `disco` (disc), `chiocciola` (bowl), `albero` (shaft), `mozzo` (hub), `scatola` (servo bay), `fondello` (cap), `guscio` (shell), `scivolo` (chute) and `test_scanalato` (spline test).
+- Part names are Italian and kept as they are, for example `disco` (disc), `chiocciola` (bowl), `albero` (shaft), `mozzo` (hub), `scatola` (servo bay), `fondello` (cap), `guscio` (shell) and `scivolo` (chute).
 
 ## Licensing of contributions
 

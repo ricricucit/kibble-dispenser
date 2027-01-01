@@ -4,7 +4,7 @@ Step-by-step print guide of the current hardware (print/), in English, Italian a
 Sources:
   hardware/plates/summary.json         plates, parts, products (chassis, module), times, grams
   hardware/plates/PRINT_GUIDE.md       the detailed checks of each plate (load, supports, slicer, look at the parts, work
-                                       after printing, how to judge the test coupons), in English
+                                       after printing), in English
   site/content/print.toml              every other word of the page, in three languages
 The detailed per-plate checks stay in English in every language (the page says so in Italian and German).
 
@@ -102,8 +102,6 @@ def build(out, pg):
     zips = {}
     for pid, prod in products.items():
         stl = sorted({f for c in summary['parts_checklist'] if c.get('product') == pid for f in c.get('stl', [])})
-        if pid == 'chassis':        # the test pieces belong to the chassis package
-            stl = sorted(set(stl) | {f for c in summary['parts_checklist'] if c['kind'] == 'test' for f in c.get('stl', [])})
         plain = [plates[k]['plain_3mf'] for k in prod['plates'] if k in plates]
         name = f'Kibble_Dispenser_6.4_{pid}_print_files.zip'
         members = ([(plates_dir / f, f) for f in prod['bambu_projects']] + [(plates_dir / f, f) for f in plain]
@@ -126,7 +124,7 @@ def build(out, pg):
           <div><dt>{L(P['facts']['tpu'])}</dt><dd>{g_text(tot['grams_TPU'], 1)}</dd></div>
           <div><dt>{L(P['facts']['swaps'])}</dt><dd>{tot['colour_swaps']}</dd></div>
         </dl>'''
-    toc_keys = ['downloads', 'ams', 'step0', 'step1', 'plates', 'final', 'checklist']
+    toc_keys = ['downloads', 'ams', 'step0', 'plates', 'final', 'checklist']
     review = f'{pg.REPO}/blob/main/docs/reviews/2026-11-15-v6.4-print-review/REVIEW.md'
     head = f'''    <section class="phead" aria-labelledby="p-title">
       <p class="kicker">{L(P['head']['kicker'])}</p>
@@ -156,7 +154,7 @@ def build(out, pg):
       <h2 id="dl-title">{L(P['dl']['title'])}</h2>
       <p class="lead">{L(P['dl']['lead'])}</p>
       <div class="dl-prods">{''.join(blocks)}</div>
-      <p class="aside"><a href="{pg.REPO}/releases/tag/hw-v6.4.2">{L(P['dl']['release'])}</a></p>
+      <p class="aside"><a href="{pg.REPO}/releases/tag/hw-v6.4.3">{L(P['dl']['release'])}</a></p>
       <p class="check-note">{L(P['dl']['check'])}</p>
     </section>'''
 
@@ -211,11 +209,10 @@ def build(out, pg):
             elif label == 'Supports':
                 sup = text
             elif sub:
-                lab = (T['judge'] if label.startswith('How to judge') else T['slicer'] if label.startswith('Check in the slicer')
+                lab = (T['slicer'] if label.startswith('Check in the slicer')
                        else T['look'] if label.startswith('Look at') else T['after'] if label.startswith('Work after') else None)
                 head_ = L(lab) if lab else f'<span lang="en">{inline(label)}</span>'
-                extra = f' <span class="g-sub" lang="en">({inline(label[len("How to judge"):].strip())})</span>' if label.startswith('How to judge') and len(label) > 12 else ''
-                lists.append(f'<div class="glist{" gjudge" if label.startswith("How to judge") else ""}"><h4>{head_}{extra}</h4>'
+                lists.append(f'<div class="glist"><h4>{head_}</h4>'
                              f'<ul lang="en">{"".join(f"<li>{inline(s)}</li>" for s in sub)}</ul></div>')
             else:
                 lists.append(f'<p class="gline" lang="en">{inline(label + ": " if label else "")}{inline(text)}</p>')
@@ -263,20 +260,12 @@ def build(out, pg):
         </li>'''
 
     order = sorted(guide, key=lambda k: (int(re.sub(r'\D', '', guide[k]['step']) or 0), guide[k]['step']))
-    tests = [k for k in order if re.fullmatch(r'1[a-z]', guide[k]['step'])]
-    rest = [k for k in order if k not in tests]
     eng = f'<p class="aside g-en">{L(english)}</p>'
-    step1 = f'''    <section class="psec" id="step1" aria-labelledby="s1-title">
-      <h2 id="s1-title">{L(P['step1']['title'])}</h2>
-      <p class="lead">{L(P['step1']['lead'])}</p>
-      {eng}
-      <ol class="gsteps">{''.join(step_card(k) for k in tests)}</ol>
-    </section>'''
     steps = f'''    <section class="psec" id="plates" aria-labelledby="plates-title">
       <h2 id="plates-title">{L(T['title'])}</h2>
       <p class="lead">{L(T['lead'])}</p>
       {eng}
-      <ol class="gsteps">{''.join(step_card(k) for k in rest)}</ol>
+      <ol class="gsteps">{''.join(step_card(k) for k in order)}</ol>
     </section>'''
 
     final = f'''    <section class="psec" id="final" aria-labelledby="fin-title">
@@ -303,10 +292,9 @@ def build(out, pg):
 
     # ---- check list (ticks kept in the browser by js/main.js, as on the other print pages)
     ck = P['check']
-    groups_ck = {'chassis': [], 'module': [], 'test': []}
+    groups_ck = {'chassis': [], 'module': []}
     for c in summary['parts_checklist']:
-        k = 'test' if c['kind'] == 'test' else c.get('product', 'chassis')
-        groups_ck[k].append(
+        groups_ck[c.get('product', 'chassis')].append(
             f'<li><label><input type="checkbox" data-check="{esc(c["id"])}"> {dots(c["colours"])}'
             f'<span class="pn">{L(part_name[c["id"]])}</span><span class="q">×{c["qty"]}</span>'
             f'<span class="pk">{esc(", ".join(c["plates"]))}</span></label></li>')
@@ -319,8 +307,6 @@ def build(out, pg):
       <ul class="cklist">{''.join(groups_ck['chassis'])}</ul>
       <h3 class="ck-h">{L(P['dl']['module'])}</h3>
       <ul class="cklist">{''.join(groups_ck['module'])}</ul>
-      <h3 class="ck-h">{L(ck['tests'])}</h3>
-      <ul class="cklist">{''.join(groups_ck['test'])}</ul>
     </section>'''
 
     stl = sorted((plates_dir / 'stl').iterdir())
@@ -345,7 +331,7 @@ def build(out, pg):
     H = pg.load_toml('home.toml')
     nav = [('../', pg.NAV_HOME, True), ('../3d/', P['nav']['model'], True), ('../parts/', P['nav']['parts'], True),
            ('../module/', P['nav']['module'], True), ('../assembly/', P['nav']['assembly'], False)]
-    body = '\n'.join([head, dl, ams, step0, step1, steps, final, bought, checklist, stl_html, notes_html])
+    body = '\n'.join([head, dl, ams, step0, steps, final, bought, checklist, stl_html, notes_html])
     s = pg.page(root='../', titles=P['meta']['title'], description=P['meta']['description']['en'], nav=nav, body=body,
                 footer=pg.footer_html('../', H), cls='print guide')
     (page_dir / 'index.html').write_text(s, encoding='utf-8')

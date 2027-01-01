@@ -16,7 +16,7 @@ labels: build-report
 - Printer and slicer:
 - Filament per part (brand, colour):
 - Parts that needed changes or reprints:
-- Spline coupon that fitted your servo (1, 2 or 3 notches):
+- Hub on the servo spline (loose, firm by hand, too tight):
 
 ## Electronics and firmware
 

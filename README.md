@@ -12,7 +12,7 @@ The owner's MicroPython firmware is the baseline firmware for prototype 1, and E
 
 ## Versions
 
-Hardware, the electronics module, firmware and the sellable product each have their own version line and tags (`hw-v6.4.2`, `case-v1.0.2`, `fw-v0.1.0+dev.20260324`, `product-v…`), published as [GitHub Releases](https://github.com/ricricucit/kibble-dispenser/releases) by a workflow on every push to `main`. The current hardware is 6.4.0 (the chassis) with the electronics module case 1.0 (`case-v1.0.0`), both status designed; it needs the one-button firmware that is still to be written ([issue #2](https://github.com/ricricucit/kibble-dispenser/issues/2)). No product has been released yet. Until the public launch only the latest version of each line is kept in the repository, on the website and in the releases; earlier iterations are in the git history. Bump rules, statuses and compatibility: [VERSIONS.md](VERSIONS.md).
+Hardware, the electronics module, firmware and the sellable product each have their own version line and tags (`hw-v6.4.3`, `case-v1.0.3`, `fw-v0.1.0+dev.20260324`, `product-v…`), published as [GitHub Releases](https://github.com/ricricucit/kibble-dispenser/releases) by a workflow on every push to `main`. The current hardware is 6.4.0 (the chassis) with the electronics module case 1.0 (`case-v1.0.0`), both status designed; it needs the one-button firmware that is still to be written ([issue #2](https://github.com/ricricucit/kibble-dispenser/issues/2)). No product has been released yet. Until the public launch only the latest version of each line is kept in the repository, on the website and in the releases; earlier iterations are in the git history. Bump rules, statuses and compatibility: [VERSIONS.md](VERSIONS.md).
 
 ## Physical prototype first: do not overwrite
 
@@ -38,7 +38,7 @@ Prototype 1, work in progress. The current design, **hardware 6.4, is designed a
 1. The v6 mechanism (coaxial servo, hub, shaft and two-pocket disc; the whole unit comes off the shelf with one twist) closed in a smooth, claw-proof pod with the chute hidden inside, and a shut-off gate in the flange with an interlock on the release button.
 2. The product splits in two: the chassis (hardware 6.4), with the servo in its own sealed bay, and a detachable electronics module with its own version line (case 1.0). The module slides in from below, locks with two screws and connects with one M8 plug; the electronics can change without reprinting the chassis.
 3. The control panel is on the module: one recessed push-button (a fingertip reaches it, a paw or a snout does not), two flush LEDs, a speaker grille facing down and three flush knock-outs. Hang the dispenser with the panel facing you.
-4. Everything: about 1076 g of PETG and 9 g of TPU 95A over 13 plates, 44 h of printing (slicer estimates).
+4. Everything: about 1069 g of PETG and 9 g of TPU 95A over 11 plates, 44 h of printing (slicer estimates).
 
 The website always shows the current design at these stable addresses, in English, Italian and German:
 

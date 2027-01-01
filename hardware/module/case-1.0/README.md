@@ -1,6 +1,6 @@
 # Electronics module, case 1.0
 
-**Version 1.0.2 (tag `case-v1.0.2`), fits hardware 6.4. Status: designed and checked in CAD only, not printed, assembled or tested.** Page: <https://ricricucit.github.io/kibble-dispenser/module/>
+**Version 1.0.3 (tag `case-v1.0.3`), fits hardware 6.4. Status: designed and checked in CAD only, not printed, assembled or tested.** Page: <https://ricricucit.github.io/kibble-dispenser/module/>
 
 One sealed case that slides into the chassis from below. Its outer wall is the missing piece of the pod skin and carries the control panel; the lid on top carries the interface connector J1. Four printed pieces:
 
@@ -22,7 +22,7 @@ A new case must respect all of this; the chassis is not touched when the electro
 
 - **Opening** in the shell and the cap: the prism x ≥ 17.05, |y| ≤ 52.35 (104.7 wide), from the cap at z -104.0 … -72.6 up through the shell at z -72.0 … -36.5 (67.5 tall). Return ribs 2.0 × 6.0 at the cut edges.
 - **Module envelope**: back face at x 17.4, width 104.0 (|y| ≤ 52.0), from z -104.0 to -37.0. The outer face is the pod skin inside the prism, flush; the control panel band is a module feature, not part of the interface.
-- **Clearance**: 0.35 all round, top seam 0.5 (the posts are the vertical stop, the top seam stays open).
+- **Clearance**: 0.6 all round (0.3 as printed on a Bambu Lab A1), top seam 0.5 (the posts are the vertical stop, the top seam stays open).
 - **Top lip**: 4.0 high, 2.0 thick, behind the shell wall at z -37 … -33, 0.4 gap.
 - **Corner notches** at the back: x 17.4 … 29.6, |y| 38.0 … 52.0, open above z -89.0 (room for the posts and their webs).
 - **Posts** (on the servo bay): Ø9.0 at (24.0, ±45.5), z -89.0 … -30.0, M3 heat-set insert (Ø4.0 × 6.5 hole) in the lower end.
