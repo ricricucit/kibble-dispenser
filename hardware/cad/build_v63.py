@@ -167,7 +167,7 @@ PILOT_DEPTH = 10.5                                          # box boss pilot (K3
 COL_A = dict(x0_lo=12.0, x0_hi=CRADLE_HALF_X - 0.01, x1=19.5, y0=26.5, y1=33.5)   # A hanger column (servo | board corridor)
 BOWL_PILOT = dict(d=2.5, depth=v6.INS_DEPTH, csk=0.4)      # chute ears + shell tabs: PT K30 pilots where the inserts were
 # ---- flange ----
-# DOWEL: ISO 2338 4 m6 x 6 A2, pressed into the lower plate (defined with the 6.4.2 fits below)
+# DOWEL: ISO 2338 4 m6 x 6 A2, in the lower plate (defined with the fits below)
 PIVOT_WALL_R = 4.6                                          # 6.3.0: funnel opening apex pulled back to r 4.6 -> 2.6 mm wall all round the seat
 OPENING63 = v5.OPENING.difference(Point(0, 0).buffer(PIVOT_WALL_R, resolution=64))
 # 6.4.1 (first print, PETG-3): the landing drain slot (1.6 wide, 12 deg past the far edge of the opening) started at r 6, where
@@ -176,35 +176,33 @@ OPENING63 = v5.OPENING.difference(Point(0, 0).buffer(PIVOT_WALL_R, resolution=64
 DRAIN_R0 = 14.0
 _DRAIN_A = math.radians(-OPEN_HALF - DRAIN_ANG)              # 12 deg between the opening edge and the slot axis
 assert DRAIN_R0 * math.sin(_DRAIN_A) - 0.8 * math.cos(_DRAIN_A) >= 2.0      # slot corner -> opening edge
-FPIN = dict(d=3.0, h=2.8, hole_d=3.4, hole_depth=3.0, ch=0.4)   # press-fit pins (upper plate -> lower plate) at the JOIN sites
-# ---- 6.4.2: fits that survive the A1 print allowances (outer faces +0.15 per side, holes -0.10 per side, first-layer flare 0.2) ----
-# Sliding and turning fits get >= 0.30 per side nominal (>= +0.05 as printed) and a 0.4 x 45 deg chamfer where the fit meets the bed
-# face; press fits are a light press as printed (about 0.1 mm on the diameter), not 0.5 mm.
-#   FPIN hole_d 3.0 -> 3.4: pins d 3.0 print as 3.3, holes as 3.2 (line to line would be 0.5 mm interference as printed).
-#   DOWEL d 4.0 -> 4.1: the d 4 m6 steel dowel in a hole that prints as 3.9; 0.4 mm lead-in on the bed face.
-#   Ring tongue groove 1.8 -> 2.1 wide (tongue 1.5, 0.30 per side); the snap lip moves out with it: barb r 87.0 over the lip r 86.8
-#   (0.20 nominal, 0.45 as printed: a closed ring only ovalizes); undercut r 87.2 -> 87.45 (the barb runs free in it).
-#   Peg slot 3.4 -> 3.7 wide (peg d 3.0; 0.35 on the inner side, the outer contour of the plate's centre island) with a 0.4 mm
-#   chamfer on the bed face, where the first layer flared into it.
-#   B2: the peg (d 3.0) could never pass the 1.8 mm groove into its slot. RING_NOTCH: a d 3.6 entry from the groove up into the slot,
-#   6 deg past the OPEN end of the working stroke (peg 64 deg OPEN .. -49 deg CLOSED); the slot runs on to it. Fit the ring with the
-#   peg under the notch, push it up until the barb clicks, turn it 6 deg back to OPEN. Once the blade is on the peg and the upper
-#   plate is on, the blade stops in its pocket keep the peg inside the stroke, away from the notch: there the peg cannot drop
-#   (it sits over the 2.1 groove) and the barb holds all round except over the 3.6 mm of the notch.
-DOWEL = dict(d=4.1, pin_d=4.0, depth=2.7, len=6.0, ch=0.4)
-RING_GRV63 = dict(r0=84.70, r1=86.80, z1=69.3, uc=(87.45, 67.85))
-RING_SLOT63 = dict(r0=83.85, r1=87.55, z0=68.8, ch=0.4)   # inner wall: outer contour of the plate's centre island
-RING_NOTCH = dict(ang=ARM_ANG + 6.0, d=3.6)
-PEG_HOLE63 = 3.6                                            # blade arm hole on the d 3.0 peg (+0.05 per side as printed)
-PIVOT_HOLE63 = 4.4                                          # blade pivot on the d 4.0 dowel: the blade is a sector, the hole edge is part
-#                                                             of its outer contour (+0.15 as printed): 0.20 per side, +0.05 as printed
-HOLE_CH = 0.4                                               # lead-in on the bed face of holes (first-layer flare)
-BLADE_HOLE_CH = 0.5                                         # the same on the two blade holes (the blade is only 3.0 thick: 0.5 still leaves 2.5)
-# Latch (audit M4): the rail is 0.40 per side narrower than its T-slot (+0.09 per side as printed; the slot is open to the
-# outside, so its walls are part of the outer contour of the bowl and grow 0.15 like the latch), the foot 0.25 off both slot walls, the foot edges on the bed get
-# a 0.5 chamfer, the mouth of the slot on the bed face of the bowl a 0.4 lead-in, and a ledge under the nub rests 0.5 mm above the release-button shaft once the shell is on: the latch can drop
-# 0.5 mm at most (without it only friction holds it). The bowl slot and the button are not changed for it.
-LATCH63 = dict(clr=0.40, foot_gap=0.25, ch=0.5, mouth_ch=0.4, ledge_gap=0.5, ledge_r1=62.9)
+# ---- fits (rule in hardware/README): sliding and turning fits >= 0.30 mm per side AS PRINTED on the A1 allowances (outer contours +0.15
+# per side, holes -0.10 per side, first-layer flare 0.20); located fits +0.05..0.10 as printed, no press fits between printed parts;
+# snaps deflect <= 0.40; 0.4 x 45 deg lead-in on every mating edge that lies on the bed. An open slot, and the island inside an annular
+# groove, belong to the outer contour (+0.15).
+FPIN = dict(d=3.0, h=2.8, hole_d=3.65, hole_depth=3.0, ch=0.4)   # locating pins upper -> lower plate (JOIN sites): the wood screws clamp the plates
+DOWEL = dict(d=4.35, pin_d=4.0, depth=2.7, len=6.0, ch=0.4)      # d 4 m6 steel dowel: drops in, captive between the two plates
+# Interlock ring: tongue r 85.0..86.5, barb r 87.0. The groove gives both 0.55 and more, so its plain walls no longer hold the ring: five
+# spring fingers cut in the rim do (arc FINGERS, 2.4 thick, free at the +angle end), each with a lip r 86.90 under the barb.
+# They bend 0.40 at most as printed (0.10 nominal). Over the peg slot the groove keeps a lip r 87.25: 2.8 wide, the d 3.0 peg cannot drop
+# through it. The peg goes up through RING_NOTCH, 6 deg past OPEN, where it cannot get back once the upper plate is on.
+RING_GRV63 = dict(r0=84.45, r1=87.60, z1=69.3, lip_r=87.25, lip_z=67.85)
+RING_SLOT63 = dict(r0=83.65, r1=87.85, z0=68.8, ch=0.4)
+RING_NOTCH = dict(ang=ARM_ANG + 6.0, d=4.2)
+FINGERS = dict(a0=(84.0, 130.0, 176.0, 222.0, 284.0), arc=15.0, lip_arc=5.0, lip_r=86.90, slit=1.0, skin_r0=86.60)
+# Gate blade: own outline inside the pocket of the upper plate: 0.60 off the outer wall, off both end walls (parallel) and off the arm sweep
+# walls; U slot 4.2 wide, open outward, on the d 3.0 ring peg; notch r 2.45 on the d 4 dowel.
+BLADE63 = dict(r=69.4, edge=0.60, pivot_r=2.45, arm_w=7.7, arm_r1=88.4, slot_w=4.2, ch=0.7)
+PIVOT_HOLE63 = 2 * BLADE63['pivot_r']
+HOLE_CH = 0.4                                               # lead-in on the bed faces (first-layer flare)
+# Bayonet seats of the lower plate: hooks 0.65 off the bowl wall (the latch nub grows with them: same 1.0 mm catch)
+HOOK_R63 = 62.65
+# Latch in the T-slot of the bowl (8.3 / 12.3 wide, all its walls outer contour): 0.60 per side. Radially the foot has 0.35 per side
+# nominal in the 1.3 deep slot, 0.20 as printed (only the bowl face grows): the depth of the slot limits it. Two springs in the rail
+# (beam 1.3 thick, 18 long, slit 1.0) press a smooth bump on each side wall: 0.10 nominal, 0.40 as printed. Their friction holds the latch
+# (1.6 g) until the shell is on; then the ledge under the nub over the release-button shaft is a positive stop.
+LATCH63 = dict(clr=0.60, foot_gap=0.35, ch=0.5, mouth_ch=0.4, ledge_gap=0.5, ledge_r1=62.9, nub_h=1.65,
+               spring=dict(z0=4.0, z1=22.0, t=1.3, slit=1.0, bump=0.70, bump_l=8.0))
 TUN63 = dict(TUN, zh=76.0)                                  # cable centre at the rim exit: top 78.5 = 0.4 proud of the shelf face
 TIE_POCKET = dict(r0=80.8, r1=86.8, half_w=8.5)             # cable-tie window through the upper plate (floor = lower plate)
 BELL = dict(r0=88.0, d1=8.0)                                # rounded exit: bore Ø5.6 -> Ø8.0 at the rim
@@ -644,41 +642,54 @@ def build_flange_low63():
     if plate.volume < 0:
         plate.invert()
     skirt = D(cyl(2 * v6.SKIRT_R1, v5.HOOK_Z0, FL_Z0 + 0.01), cyl(2 * v6.SKIRT_R0, v5.HOOK_Z0 - 1, FL_Z0 + 1))
-    tongues = [bd.sector_solid(a0, a1, v5.HOOK_R0, v6.SKIRT_R1 - 0.5, v5.HOOK_Z0, v5.HOOK_Z1, 24) for a0, a1 in HOOKS61]
+    tongues = [bd.sector_solid(a0, a1, HOOK_R63, v6.SKIRT_R1 - 0.5, v5.HOOK_Z0, v5.HOOK_Z1, 24) for a0, a1 in HOOKS61]
     pins = []
     for a in PIN_ANG61:
         x, y = polar(v6.PIN_R, a)
         z0 = b61.W1 + v6.PIN_GAP
         pins.append(at(U([cyl(v6.PIN_D, z0, FL_Z0 + 0.01, 48), hull_of((circle_pts(v6.PIN_D, 48), FL_Z0 - 1.0), (circle_pts(v6.PIN_D + 2.0, 48), FL_Z0 + 0.01))]), x, y))
     body = U([plate, skirt] + tongues + pins)
-    a_lo, a_hi = ARM_ANG - STROKE - 3.0, RING_NOTCH['ang'] + 3.0          # 6.4.2: the slot runs on past OPEN to the entry notch
-    RG, RS = RING_GRV63, RING_SLOT63
+    a_lo, a_hi = ARM_ANG - STROKE - 3.0, RING_NOTCH['ang'] + 3.0          # the slot runs on past OPEN to the entry notch
+    RG, RS, FG = RING_GRV63, RING_SLOT63, FINGERS
     slot2d = sector_ring(a_lo, a_hi, RS['r0'], RS['r1'])
     nx, ny = polar(PEG['r'], RING_NOTCH['ang'])
+    lip = prism(sector_ring(a_lo - 1.5, a_hi + 1.5, RG['lip_r'], RG['r1'] + 0.5), FL_Z0 - 2.0, RG['lip_z'])
+    groove = D(cyl(2 * RG['r1'], FL_Z0 - 1, RG['z1'], 2 * SEG), [cyl(2 * RG['r0'], FL_Z0 - 2, RG['z1'] + 1, 2 * SEG), lip])
+    rl, rb = FG['lip_r'], RG['r1'] + 0.3
+    snap = revolve([(rl, FL_Z0 + 0.6), (rl + 0.5, FL_Z0 + 0.1), (rb, FL_Z0 + 0.1), (rb, RG['lip_z'] - 0.7 + rb - rl), (rl, RG['lip_z'] - 0.7)], 2 * SEG)
+    if snap.volume < 0:
+        snap.invert()
+    fingers, flips = [], []
+    for a0 in FG['a0']:
+        a1 = a0 + FG['arc']
+        da = math.degrees(FG['slit'] / FL_R62)
+        fingers += [prism(sector_ring(a0, a1 + da, FG['skin_r0'], RG['r1'], 48), FL_Z0 - 1.0, FL_Z1 + 0.02),      # through the thin top skin
+                    prism(sector_ring(a1, a1 + da, FG['skin_r0'], FL_R62 + 1.0, 8), FL_Z0 - 1.0, FL_Z1 + 0.02)]   # free end
+        # snap lip at the free end: 45 deg lead-in from below, 45 deg back face (prints without support, the ring can come off on purpose)
+        flips.append(I(snap, prism(sector_ring(a1 - FG['lip_arc'], a1, FG['skin_r0'], FL_R62, 16), FL_Z0 - 1.0, FL_Z1)))
     cuts = [prism(OPENING63, FL_Z0 - 1.0, FL_Z1 + 0.02),          # 6.3.0: apex pulled back, full wall round the dowel seat
             D(cyl(2 * v5.LGROOVE_R1, FL_Z0 - 1, FL_Z0 + v5.LGROOVE_D), cyl(2 * v5.LGROOVE_R0, FL_Z0 - 2, FL_Z0 + v5.LGROOVE_D + 1)),
             D(cyl(2 * b611.SH_GRV[1], FL_Z0 - 1, FL_Z0 + b611.SH_GRV[2], 2 * SEG), cyl(2 * b611.SH_GRV[0], FL_Z0 - 2, FL_Z0 + b611.SH_GRV[2] + 1, 2 * SEG)),
-            D(cyl(2 * RG['r1'], FL_Z0 - 1, RG['z1'], 2 * SEG), cyl(2 * RG['r0'], FL_Z0 - 2, RG['z1'] + 1, 2 * SEG)),
-            D(cyl(2 * RG['uc'][0], RG['uc'][1], RG['z1'], 2 * SEG), cyl(2 * RG['r1'] - 0.02, RG['uc'][1] - 1, RG['z1'] + 1, 2 * SEG)),
+            groove,
             prism(slot2d, RS['z0'], FL_Z1 + 0.02),
-            # 0.4 x 45 deg on the slot edges at the bed face (FL_Z1), as 0.1 mm steps: the first layer no longer flares into the peg's path
+            # 0.4 x 45 deg on the slot edges at the bed face (FL_Z1), as 0.1 mm steps: the first layer does not flare into the peg's path
             U([prism(slot2d.buffer(RS['ch'] * (1 - j / 4), join_style=1, resolution=16), FL_Z1 - RS['ch'] * (j + 1) / 4,
                      FL_Z1 + 0.02 - RS['ch'] * j / 4) for j in range(4)]),
-            at(cyl(RING_NOTCH['d'], FL_Z0 - 1.0, RS['z0'] + 0.05, 48), nx, ny),          # B2: peg entry from the groove into the slot
+            at(cyl(RING_NOTCH['d'], FL_Z0 - 1.0, RS['z0'] + 0.05, 48), nx, ny),          # peg entry from the groove into the slot
             prism(affinity.rotate(sbox(DRAIN_R0, -0.8, 50.0, 0.8), DRAIN_ANG, origin=(0, 0)), FL_Z0 - 1.0, FL_Z1 + 0.02),
             tunnel_solid63(TUN['bore'] / 2, z_hi=FL_Z1 + 0.01, r_out_max=FL_R62 + 2),
             cyl(DOWEL['d'], FL_Z1 - DOWEL['depth'], FL_Z1 + 1.0, 48),                      # dowel hole (pivot)
-            hull_of((circle_pts(DOWEL['d'] + 2 * DOWEL['ch'], 48), FL_Z1 + 0.01), (circle_pts(DOWEL['d'], 48), FL_Z1 - DOWEL['ch']))]
+            hull_of((circle_pts(DOWEL['d'] + 2 * DOWEL['ch'], 48), FL_Z1 + 0.01), (circle_pts(DOWEL['d'], 48), FL_Z1 - DOWEL['ch']))] + fingers
     for a in WOOD_ANG62:
         x, y = polar(WOOD_R62, a)
         cuts.append(at(U([cyl(v5.WOOD_D, FL_Z0 - 1, FL_Z1 + 1, 32), cyl(v5.WOOD_CB_D, FL_Z0 - 1, FL_Z0 + v5.WOOD_CB_H, 48)]), x, y))
-    for a in JOIN['ang']:                                    # press-fit pin holes (blind, 1.1 mm skin to the rim-seal face)
+    for a in JOIN['ang']:                                    # locating pin holes (blind, 1.1 mm skin to the rim-seal face)
         x, y = polar(JOIN['r'], a)
         cuts.append(at(U([cyl(FPIN['hole_d'], FL_Z1 - FPIN['hole_depth'], FL_Z1 + 1, 32),
                           hull_of((circle_pts(FPIN['hole_d'], 32), FL_Z1 - 0.4), (circle_pts(FPIN['hole_d'] + 0.8, 32), FL_Z1 + 0.01))]), x, y))
     ex, ey = polar(72.0, 180.0)
     cuts.append(face_region(affinity.scale(text_poly(VER, 5.0, ex, ey, 90.0), -1, 1, origin=(ex, ey)), FL_Z0, False))
-    return D(body, cuts)
+    return U([D(body, cuts)] + flips)
 
 
 def build_flange_up63(cav):
@@ -687,7 +698,7 @@ def build_flange_up63(cav):
         plate.invert()
     hc = v6.HOLE_C
     pins = []
-    for aj in JOIN['ang']:                                   # press-fit pins replace the 3 ST2.9 join screws
+    for aj in JOIN['ang']:                                   # locating pins replace the 3 ST2.9 join screws
         x, y = polar(JOIN['r'], aj)
         pins.append(at(U([cyl(FPIN['d'], FL_Z1 - FPIN['h'] + FPIN['ch'], FL_Z1 + 0.01, 32),
                           hull_of((circle_pts(FPIN['d'] - 2 * FPIN['ch'], 32), FL_Z1 - FPIN['h']), (circle_pts(FPIN['d'], 32), FL_Z1 - FPIN['h'] + FPIN['ch']))]), x, y))
@@ -703,7 +714,7 @@ def build_flange_up63(cav):
     bell.apply_transform(trimesh.transformations.rotation_matrix(math.pi / 2, [1, 0, 0]))    # axis +z -> -y
     bell.apply_translation([0.0, -BELL['r0'], TUN63['zh']])
     cuts.append(rotz(bell, CABLE_ANG - 270.0))                                                  # built at -y = 270 deg
-    for x, y in v6.COLLAR_PINS:                              # 6.4.2: 0.4 x 45 deg lead-in on the bed face (first-layer flare)
+    for x, y in v6.COLLAR_PINS:                              # 0.4 x 45 deg lead-in on the bed face (first-layer flare)
         cuts.append(at(U([cyl(3.4, FL_Z1_62 - 3.0, FL_Z1_62 + 1.0, 32),
                           hull_of((circle_pts(3.4, 32), FL_Z1_62 - HOLE_CH), (circle_pts(3.4 + 2 * HOLE_CH, 32), FL_Z1_62 + 0.01))]), x, y))
     for aw in WOOD_ANG62:
@@ -745,20 +756,36 @@ def build_ring63():
     return D(m, [rotz(w, WIN_ANG), rotz(ch_, WIN_ANG)])
 
 
+def blade2d63():
+    """plan outline of the blade at OPEN: the sector with both edges moved in parallel to the end walls of the pocket"""
+    B = BLADE63
+    sec = blade_sector(LEAD_OPEN, LEAD_OPEN + b62.BLADE_W, B['r'])
+    for a in (LEAD_OPEN, LEAD_OPEN + b62.BLADE_W):                # the walls stand 0.3 deg outside: counted as zero near the pivot
+        strip = affinity.rotate(sbox(-100, -B['edge'], 100, B['edge']), a, origin=(0, 0))
+        sec = sec.difference(strip)
+    return sec.difference(Point(0, 0).buffer(B['pivot_r'], resolution=48))
+
+
 def build_blade63():
-    """v6.2 blade geometry, printed in ONE colour (green): the arm runs hidden inside the flange.
-    6.4.2: arm hole d 3.6 on the d 3.0 peg, and a 0.4 x 45 deg lead-in on the bed face (z0) of both holes (first-layer flare)."""
-    with patched(b62, PEG=dict(PEG, hole=PEG_HOLE63), PIVOT_HOLE=PIVOT_HOLE63):
-        m, g, o = b62.build_blade62()
-    z0 = BLADE_Z[0]
-    ax, ay = polar(PEG['r'], ARM_ANG)
-    lead = [hull_of((circle_pts(d + 2 * BLADE_HOLE_CH, 48), z0 - 0.01), (circle_pts(d, 48), z0 + BLADE_HOLE_CH)) for d in (PIVOT_HOLE63, PEG_HOLE63)]
-    # the arm runs 0.4 from the walls of its sweep in the upper-plate pocket: 0.4 x 45 deg on its bed edges outside the blade disc
-    arm = b62.arm_poly(ARM_ANG)
-    out = sbox(-200, -200, 200, 200).difference(Point(0, 0).buffer(BLADE_R + 0.3, resolution=256))
-    edge = [prism(arm.buffer(1.0, join_style=2).difference(arm.buffer(-HOLE_CH * (1 - j / 4), join_style=2)).intersection(out),
-                  z0 - 0.5 if j == 0 else z0 + HOLE_CH * j / 4 - 0.01, z0 + HOLE_CH * (j + 1) / 4) for j in range(4)]
-    return D(m, [lead[0], at(lead[1], ax, ay)] + edge)
+    """v6.2 blade (knife bevel, arm) in ONE colour (green: the arm runs hidden inside the flange) on the outline blade2d63, arm with a U
+    slot for the ring peg; 0.7 x 45 deg on the bed edges (z0) except the scraping edge"""
+    B, (z0, z1) = BLADE63, BLADE_Z
+    a = math.radians(LEAD_OPEN)
+    d, n = np.array([math.cos(a), math.sin(a)]), np.array([-math.sin(a), math.cos(a)])             # n points into the blade
+    pts = []
+    for s in (-2.0, B['r'] + 2.0):
+        for w, z in ((B['edge'] - 1.0, z0 + b62.KNIFE['edge_t'] - 0.4), (B['edge'] - 1.0, z1 + 1.0), (B['edge'] + b62.KNIFE['run'], z1 + 1.0), (B['edge'] + b62.KNIFE['run'], z1 + 0.001)):
+            p = s * d + w * n
+            pts.append([p[0], p[1], z])
+    wedge = trimesh.convex.convex_hull(np.array(pts))
+    arm = arm_poly(ARM_ANG, B['arm_w'], B['r'] - 0.8, B['arm_r1'])
+    slot = affinity.rotate(sbox(PEG['r'], -B['slot_w'] / 2, PEG['r'] + 20, B['slot_w'] / 2).union(Point(PEG['r'], 0).buffer(B['slot_w'] / 2, resolution=32)), ARM_ANG, origin=(0, 0))
+    sec = blade2d63()
+    plan = sec.union(arm).difference(slot)
+    knife_strip = affinity.rotate(sbox(3.5, -1.0, B['r'] - 1.0, B['edge'] + 1.0), LEAD_OPEN, origin=(0, 0))
+    edge = [prism(plan.buffer(1.0, join_style=2).difference(plan.buffer(-B['ch'] * (1 - j / 4), join_style=2)).difference(knife_strip),
+                  z0 - 0.5 if j == 0 else z0 + B['ch'] * j / 4 - 0.01, z0 + B['ch'] * (j + 1) / 4) for j in range(4)]
+    return D(U([D(prism(sec, z0, z1), [wedge]), prism(arm.difference(slot), z0, z1)]), [prism(slot, z0 - 1, z1 + 1)] + edge)
 
 
 def build_grommet63():
@@ -767,24 +794,37 @@ def build_grommet63():
 
 
 def build_latch63():
-    """linguetta_sicura: the v4 latch (build_dosing.build_latch) with the 6.4.2 fits (LATCH63): 0.40 per side in the unchanged
-    T-slot of the bowl, 0.4 chamfers on the foot edges that lie on the bed, and a ledge under the nub that rests on the
-    release-button shaft (positive stop once the shell is on)."""
+    """linguetta_sicura: the v4 latch (build_dosing.build_latch) with the fits of LATCH63, two springs in the rail that hold it in the
+    T-slot of the bowl, 0.5 chamfers on the foot edges that lie on the bed, and a ledge under the nub that rests on the release-button
+    shaft (positive stop once the shell is on)."""
+    NH = LATCH63['nub_h']
     c = LATCH63['clr'] - bd.SLOT_CLR                        # each side moves in by this much
     w, fw = bd.LATCH_W - 2 * c, bd.LATCH_FOOT_W - 2 * c
     R, rn = bd.BOWL_R_OUT, bd.BOWL_R_OUT - 2.2
-    rf0 = rn - bd.LATCH_FOOT_T + 0.05                       # foot back face = bed face of the print, 0.25 off the slot wall
+    rf0 = rn - 1.3 + LATCH63['foot_gap']                      # foot back face = bed face of the print
     ch = LATCH63['ch']
-    rf1 = rn - LATCH63['foot_gap']                           # foot outer face, 0.25 off the slot wall
-    foot2d = Polygon([(rf0, -fw / 2 + ch), (rf0 + ch, -fw / 2), (rf1, -fw / 2), (rf1, fw / 2), (rf0 + ch, fw / 2), (rf0, fw / 2 - ch)])
+    rf1 = rn - LATCH63['foot_gap']                           # foot outer face
+    foot2d = Polygon([(rf0, -fw / 2 + ch), (rf0 + 0.2, -fw / 2 + ch), (rf1, -fw / 2), (rf1, fw / 2), (rf0 + 0.2, fw / 2 - ch), (rf0, fw / 2 - ch)])   # first layer 0.5 back
     rail = U([box(rf1 - 0.01, R - 0.3, -w / 2, w / 2, 0.0, bd.RAIL_Z1), prism(foot2d, 0.0, bd.RAIL_Z1)])
     tab = box(R - 0.3 - bd.LATCH_T, R - 0.3, -w / 2, w / 2, bd.RAIL_Z1 - 0.01, bd.TAB_Z1)
     nub = trimesh.convex.convex_hull(np.array(
         [[R - 0.4, -w / 2, bd.NUB_Z0], [R - 0.4, w / 2, bd.NUB_Z0], [R - 0.4, -w / 2, bd.NUB_Z1], [R - 0.4, w / 2, bd.NUB_Z1],
-         [R + bd.NUB_H, -w / 2, bd.NUB_Z0], [R + bd.NUB_H, -w / 2, bd.NUB_Z1],
-         [R + bd.NUB_H, w / 2 - bd.NUB_H, bd.NUB_Z0], [R + bd.NUB_H, w / 2 - bd.NUB_H, bd.NUB_Z1]]))
+         [R + NH, -w / 2, bd.NUB_Z0], [R + NH, -w / 2, bd.NUB_Z1],
+         [R + NH, w / 2 - NH, bd.NUB_Z0], [R + NH, w / 2 - NH, bd.NUB_Z1]]))
     z_ledge = BTN_Z + b611.BTN611['shaft_d'] / 2 + LATCH63['ledge_gap']
     ledge = box(R - 0.4, LATCH63['ledge_r1'], -w / 2, w / 2, z_ledge, bd.NUB_Z0 + 0.01)
+    # side springs: the rail between z0 and z1 becomes a centre web and two beams, which go down to the bed face beside the foot
+    S = LATCH63['spring']
+    yb = w / 2 - S['t']
+    wings = [box(rf0 - 1.0, rf1 + 0.001, sg * w / 2 if sg > 0 else -fw, fw if sg > 0 else -w / 2, S['z0'] - 1.0, S['z1'] + 1.0) for sg in (1, -1)]
+    slits = [box(rf0 - 1.0, R + 1.0, min(sg * yb, sg * (yb - S['slit'])), max(sg * yb, sg * (yb - S['slit'])), S['z0'], S['z1']) for sg in (1, -1)]
+    zm, hl, bp = (S['z0'] + S['z1']) / 2, S['bump_l'] / 2, S['bump']
+    bumps = []
+    for sg in (1, -1):                                       # bump on the neck of the slot (r 59.8..62), 45 deg underside for the print
+        P_ = [[r_, sg * (w / 2 - 0.3), z_] for r_ in (rn + 0.05 - bp - 0.3, R - 0.3) for z_ in (zm - hl - 0.5, zm + hl + 0.5)]
+        P_ += [[r_, sg * (w / 2 + bp), z_] for r_ in (rn + 0.05, R - 0.3) for z_ in (zm - 1.0, zm + 1.0)]
+        bumps.append(trimesh.convex.convex_hull(np.array(P_)))
+    rail = U([D(rail, wings + slits)] + bumps)
     return rotz(U([rail, tab, nub, ledge]), LATCH_A)
 
 
@@ -911,7 +951,7 @@ def build_all():
     P['saracinesca_v63'] = build_blade63()
     P['anello_saracinesca_v63'] = build_ring63()
     P['passacavo_v63'] = build_grommet63()
-    P['linguetta_sicura_v63'] = build_latch63()                             # 6.4.2: fits, foot chamfers, ledge on the button shaft
+    P['linguetta_sicura_v63'] = build_latch63()                             # fits, side springs, ledge on the button shaft
     col = {'saracinesca_v63': 'green', 'anello_saracinesca_v63': 'orange', 'passacavo_v63': 'yellow', 'linguetta_sicura_v63': 'orange'}
     for k, m in P.items():
         COLOUR[k] = [(col.get(k) or 'black', m)]

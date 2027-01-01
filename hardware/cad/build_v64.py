@@ -25,7 +25,7 @@ M3x16 screws from below lock it. Interface connector J1 on the lid is reached th
 lowered ~30 mm.
 Frame and pose as 6.3 (Z-up mm, shaft axis x=y=0, Z=0 = bowl base underside). No existing file is modified.
 
-Status: designed and checked in CAD only; not printed, assembled or tested yet. Hardware 6.4.2 + electronics module case 1.0 (1.0.2).
+Status: designed and checked in CAD only; not printed, assembled or tested yet. Hardware 6.4.3 + electronics module case 1.0 (1.0.3).
 
 Run from anywhere:  python hardware/cad/build_v64.py
   1. runs the earlier stages first when their outputs are missing or older than their scripts, each into build/:
@@ -113,13 +113,16 @@ BAY = (-CRADLE_HALF_X, CRADLE_HALF_X, -41.0, 41.0)          # x0, x1, y0, y1: th
 BAY_OUT = b61.rrect(BAY[0], BAY[1], BAY[2], BAY[3], b61.BX_R)
 BAY_IN = BAY_OUT.buffer(-b61.BX_T, join_style=1, resolution=16)
 WALL_C64 = BAY_OUT.buffer(-0.5, join_style=1, resolution=16)  # centreline of the 3.0 wide bay rim face (cap lip)
+BAY_BOSS_D = 7.3                                            # cap bosses of the bay, 0.60 from the cap upstand
 CAP64 = {'A': (-21.2, 33.0), 'B': (-21.2, -33.0), 'C': (11.0, 47.0), 'D': (11.0, -47.0)}   # cap screws PT K30x12, all outside the bay
 P3_PAD = dict(r=6.0, z0=-36.0)                              # P3 (17.6, 14) outside the bay: cup-shaped pad, head seat as 6.3
 VENT64 = dict(y=-25.0, z=-64.0, d=2.0, patch_d=12.0)        # adhesive ePTFE vent over a Ø2 hole in the bay -X wall
 # ---- module opening / holder interface (FIXED for every module version) ----
-XM0 = 17.4                                                  # module back face
-YM = 52.0                                                   # module half width
-GAP = 0.35                                                  # clearance module | pod opening and holder
+XM0 = 17.65                                                 # module back face
+YM = 51.75                                                  # module half width
+GAP = 0.60                                                  # clearance module | pod opening and holder (0.30 as printed: both are outer contours)
+OPEN_X0, OPEN_Y = XM0 - GAP, YM + GAP                       # pod opening: x 17.05, |y| 52.35
+assert abs(OPEN_X0 - 17.05) < 1e-9 and abs(OPEN_Y - 52.35) < 1e-9   # the opening is the fixed interface
 ZMT = -37.0                                                 # module top (lid top, skin top)
 TOP_SEAM = 0.5                                              # review m1: the post ends are the vertical stop, the top seam stays open
 ZSH = ZMT + TOP_SEAM                                        # lower edge of the shell above the module: -36.5
@@ -127,15 +130,16 @@ NX1, NY0 = 29.6, 38.0                                       # back corner notche
 ZN0 = -89.0                                                 # notches open above this height; below: solid screw columns
 ZSOCK = -71.5                                               # ZN0..ZSOCK: closed sockets round the posts
 POST = dict(xy=(24.0, 45.5), d=9.0, z0=-89.0, z1=Z_R, web_z0=-70.5, ins_d=4.0, ins_depth=6.5)   # review M1: post + web run up to the roof plane (the bed)
-SOCK_GAP = 0.5                                              # review m12: sockets Ø10.0 on Ø9.0 posts
+SOCK_GAP = 0.6                                              # sockets Ø10.2 on Ø9.0 posts (0.30 as printed)
 LOCK = dict(d=3.0, clr=3.4, head_d=5.5, head_h=3.0, cb_d=6.5, seat_z=Z_BOT + 4.9, len=16.0)   # 2 x M3x16 ISO 4762 from below
-LIP = dict(h=4.0, t=2.0, gap=0.4)                           # top lip of the module behind the shell wall
-LID_CH = 0.4                                                # case 1.0.2: lead-in on the outer edge of the lid bed face
+LIP = dict(h=4.0, t=2.0, gap=0.6)                           # top lip of the module behind the shell wall
+LID_CH = 0.4                                                # lead-in on the outer edge of the lid bed face
 RIB = dict(t=2.0, depth=6.0)                                # return ribs at the cut edges of cap and shell
 # ---- module "case 1.0" ----
 WALL_M, WALL_B, WALL_S, FLOOR_M = 2.5, 2.0, 2.5, 2.5        # skin wall, back wall, side walls, floor
 PAR = 4.5                                                   # skin wall thickness at the top (parapet round the lid + lip root)
 LID_T = 3.2
+LID_GAP = 0.4                                               # lid in the parapet recess of the tub: located (+0.10 as printed), screwed down
 Z_LU = ZMT - LID_T                                          # lid underside -40.2
 Z_LAND = Z_LU - 0.5                                         # tub seal land -40.7 (lip gasket bent as the cap lip)
 Z_RIM0 = -46.5                                              # the rim thickening is full from here up; 45 deg stair below
@@ -259,11 +263,11 @@ def build_box64():
     # cap bosses: A, B on webs from the -X wall, C, D on webs from the north / south wall
     for k in ('A', 'B'):
         bx, by = CAP64[k]
-        parts += [at(cyl(BOX_BOSS_D, CAP_BOSS_TOP, Z_R, 48), bx, by), box(bx + BOX_BOSS_D / 2 - 1.0, BAY[0] + 0.5, by - 3.5, by + 3.5, Z_W, Z_R)]
+        parts += [at(cyl(BAY_BOSS_D, CAP_BOSS_TOP, Z_R, 48), bx, by), box(bx + BAY_BOSS_D / 2 - 1.0, BAY[0] + 0.5, by - 3.5, by + 3.5, Z_W, Z_R)]
     for k, s in (('C', 1), ('D', -1)):
         bx, by = CAP64[k]
-        y_in, y_out = s * (BAY[3] - 0.5), s * (abs(by) - BOX_BOSS_D / 2 + 1.0)
-        parts += [at(cyl(BOX_BOSS_D, CAP_BOSS_TOP, Z_R, 48), bx, by), box(bx - 3.5, bx + 3.5, min(y_in, y_out), max(y_in, y_out), Z_W, Z_R)]
+        y_in, y_out = s * (BAY[3] - 0.5), s * (abs(by) - BAY_BOSS_D / 2 + 1.0)
+        parts += [at(cyl(BAY_BOSS_D, CAP_BOSS_TOP, Z_R, 48), bx, by), box(bx - 3.5, bx + 3.5, min(y_in, y_out), max(y_in, y_out), Z_W, Z_R)]
     # P1 ear (as 6.3) and P3 pad (cup: thick ring round the head, seat at the roof underside as 6.3)
     x1, y1 = P_SCREWS[0]
     ear2d = shapely.unary_union([Point(x1, y1).buffer(EAR_R, resolution=32), sbox(BAY[0] - 0.5, y1 - EAR_ROOT, BAY[0] + 1.0, y1 + EAR_ROOT)]).convex_hull
@@ -302,6 +306,8 @@ def build_box64():
     cuts.append(at(cyl(3.4, EAR_Z0 - 1.0, Z_R + 1.0, 32), x1, y1))
     zr0 = Z_R - ROOF_T
     c = OR_3x1['csk_d']
+    for x, y in P_SCREWS:                                    # 0.4 x 45 deg on the bed face: the first layer does not close on the M3 screws
+        cuts.append(at(hull_of((circle_pts(3.4, 32), Z_R - 0.4), (circle_pts(4.3, 32), Z_R + 0.05)), x, y))
     for k, (x, y) in enumerate(P_SCREWS[1:]):
         cuts.append(at(cyl(3.4, zr0 - 1.0, Z_R + 1.0, 32), x, y))
         cuts.append(at(cyl(P3_POCKET_D if k == 1 else 6.6, v6.BOSS_Z0 - 1.0, zr0 + 0.01, 48), x, y))
@@ -319,6 +325,7 @@ def build_box64():
 # =====================================================================================
 # 2. CAP (fondello_v64) + its TPU lip
 # =====================================================================================
+CAP_SPIG_GAP = 0.60                                         # cap spigot | shell mouth: cap and shell hang from different parts, so free play (0.35 as printed)
 TAB_GUS_R0 = 62.6                                           # bowl radius at the tabs is 62.0
 
 
@@ -337,7 +344,7 @@ def build_cap64():
     clip_in = pod_solid(T_CAP - 0.3)
     up = I(prism(ring2d(BAY_OUT.buffer(b611.UP_OUT, join_style=1, resolution=16), BAY_OUT.buffer(-b611.UP_IN, join_style=1, resolution=16)),
                  Z_BOT - 5, b61.Z_C), clip_in)
-    so, si = b611.SEAM_R - (b611.SPIG_OFF - T_SHELL), b611.SEAM_R - (b611.SPIG_IN - T_SHELL)
+    so, si = b611.SEAM_R - CAP_SPIG_GAP, b611.SEAM_R - (b611.SPIG_IN - T_SHELL)
     zt, rw = Z_S - b611.SEAM, SPIG_COLLAR_RW
     spig = at(D(cyl(2 * so, zt - 0.6, b611.SPIG_TOP, 512), cyl(2 * si, zt - 1.6, b611.SPIG_TOP + 1, 512)), b611.SEAM_CX, 0)
     collar = revolve([(si, zt - 0.4), (rw, zt - 0.4), (rw, zt - 0.4 - (rw - si))], 512)
@@ -453,7 +460,7 @@ def band_inner64(off):
 
 def lid_plan():
     c, r = pod_circle(0.0, Z_LAND)
-    return PLAN_RIM.intersection(Point(c, 0).buffer(r - PAR - 0.3, resolution=128))
+    return PLAN_RIM.intersection(Point(c, 0).buffer(r - PAR - LID_GAP, resolution=128))
 
 
 def lid_opening():
@@ -490,10 +497,9 @@ def build_tub64():
     outer = U([outer] + [I(a, pod_o) for a in add])
     # top lip behind the shell wall (retains the module top against an outward pull; closes the horizontal seam)
     lip = I(D(pod_solid(T_SHELL + LIP['gap']), [pod_solid(T_SHELL + LIP['gap'] + LIP['t'])]), prism(sbox(XM0, -YM + 3.0, 200.0, YM - 3.0), ZMT - 0.01, ZMT + LIP['h']))   # review m10: the lip stops 3 mm before its ends
-    # case 1.0.2 (audit M7): the lip follows the leaning pod skin (about 14 deg), so while the module slides up its top outer edge
-    # passed the lower inner corner of the shell lintel 2.5 to 3.5 mm before the seat (0.12 to 0.16 mm overlap nominal, about 0.4
-    # as printed). Its outer face is now vertical, the 0.4 mm gap it has at the lintel edge (z -36.5) carried straight up: the gap
-    # to the shell only grows above it (the lip is 2.0 thick at the root, about 1.2 at the top).
+    # the pod skin leans about 14 deg: a lip that followed it would meet the lower inner corner of the shell lintel while the module
+    # slides up. Its outer face is vertical, the gap it has at the lintel edge (z -36.5) carried straight up (2.0 thick at the root, about 1.2
+    # at the top).
     cxl, rl_ = pod_circle(T_SHELL + LIP['gap'], ZSH)
     lip = I(lip, at(cyl(2 * rl_, ZMT - 1.0, ZMT + LIP['h'] + 1.0, 720), cxl, 0.0))
     # cavity
@@ -612,8 +618,8 @@ def build_lid64():
     ux, uy = USB['xy']                                       # blind USB-C position: engraved ring + dot on the top face
     cuts += [at(D(cyl(USB['ring_d'] + 0.6, ZMT - 0.3, ZMT + 1, 64), cyl(USB['ring_d'] - 0.6, ZMT - 1, ZMT + 2, 64)), ux, uy), at(cyl(1.2, ZMT - 0.3, ZMT + 1, 24), ux, uy)]
     cuts.append(face_region(text_poly(CASE_VER.upper(), 4.0, 33.0, 16.0), ZMT, True))
-    # case 1.0.2: 0.4 x 45 deg on the outer edge of the bed face (0.1 mm steps). The lid is flush with the side walls of the tub
-    # (y +-52.0), 0.35 from the return ribs of the opening: its flared first layer would catch on them while the module slides up
+    # 0.4 x 45 deg on the outer edge of the bed face (0.1 mm steps). The lid is flush with the side walls of the tub
+    # 0.60 from the return ribs of the opening: its flared first layer would catch on them while the module slides up
     big = sbox(-300, -300, 300, 300)
     cuts += [prism(big.difference(lp.buffer(-LID_CH * (1 - j / 4), join_style=2)), Z_LU - 0.5 if j == 0 else Z_LU + LID_CH * j / 4 - 0.01,
                    Z_LU + LID_CH * (j + 1) / 4) for j in range(4)]
@@ -689,7 +695,7 @@ def chassis_bought():
     vp.apply_transform(trimesh.transformations.rotation_matrix(math.pi / 2, [0, 1, 0]))
     vp.apply_translation([BAY[0] + b61.BX_T + 0.15, VENT64['y'], VENT64['z']])
     B['vent_patch_eptfe'] = vp
-    B['oring_shaft_9x2'] = U([v6.torus(v6.SHAFT_FIT['or_groove_d'] / 2 + 1.0, 1.0, z) for z in v6.OR_SHAFT_Z])   # 6.4.2 shaft groove
+    B['oring_shaft_9x2'] = U([v6.torus(v6.SHAFT_FIT['or_groove_d'] / 2 + 1.0, 1.0, z) for z in v6.OR_SHAFT_Z])
     B['oring_face_24x2'] = v6.torus(v6.FACE_OR['id'] / 2 + 1.0, 1.0, Z_R + 1.0)
     B['oring_3x1'] = U([v6.torus(OR_3x1['id'] / 2 + 0.55, OR_3x1['cs'] / 2, Z_R - ROOF_T + 0.45, x=x, y=y, n=48) for x, y in P_SCREWS[1:2]])     # P2 only
     B['oring_3x1_cap'] = U([v6.torus(OR_3x1['id'] / 2 + 0.55, OR_3x1['cs'] / 2, CAP_SEAT_Z + 0.45, x=x, y=y, n=48) for x, y in CAP64.values()])

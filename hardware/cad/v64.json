@@ -1,8 +1,8 @@
 {
  "version": "v6.4",
- "release": "6.4.2",
+ "release": "6.4.3",
  "module_version": "case 1.0",
- "module_release": "1.0.2",
+ "module_release": "1.0.3",
  "base": "6.3.0 (v63.json): everything not listed here is unchanged",
  "split": "product = (1) mechanics + electronics-case holder [6.x], (2) detachable electronics module [case 1.x]: the mechanics can be printed now",
  "frame": "as 6.3: Z-up mm, shaft axis x=y=0, Z=0 = bowl base underside, LOCKED bayonet pose",
@@ -12,7 +12,7 @@
   "panel_side": "the panel moves with the electronics from the room side (button at 77 deg, under the release button) to the side away from the bowl: the button now faces 16 deg, i.e. 60 deg clockwise from the release button seen from above. The room side is blocked by the servo body (the servo cannot be turned: P2 would fall under it)",
   "envelope": "not feasible in this pod: the bay wall is at x 15.25 and the skin 59-65 from the axis, so the depth is 35-43 on the centre line and falls to 25-33 at y +-34; width 68 between the guides (99 across the front lobes), height 61",
   "second_board": "slot B is real but shares the depth: with the ESP32 stack at 25 mm the board in slot A fills the depth in front of it, so a second FULL board only fits when the stack in A is <= 6.0 mm (regulator board in A, ESP board on low sockets in B: [np.float64(12.8), np.float64(19.2)] mm in front of B). The 6 V / 5 V regulators and the capacitor fit beside / under the ESP stack and in the lobes (demo layout)",
-  "pod_seam_oring": "dropped: the opening crosses the cap / shell seam, and nothing in the pod needs the pod to be sealed any more (bay and module are sealed on their own); the pod stays closed (gaps <= 0.4 mm) with its drain"
+  "pod_seam_oring": "dropped: the opening crosses the cap / shell seam, and nothing in the pod needs the pod to be sealed any more (bay and module are sealed on their own); the pod stays closed (gaps <= 0.6 mm) with its drain"
  },
  "review_2026_11_15": {
   "source": "docs/reviews/2026-11-15-v6.4-print-review/REVIEW.md (0 blocker, 3 major, 19 minor)",
@@ -126,7 +126,7 @@
     -72.0,
     -36.5
    ],
-   "gap_mm": 0.35,
+   "gap_mm": 0.6,
    "top_seam_mm": 0.5,
    "outer_face": "the pod skin inside the prism (flush); the band of the control panel (z -98..-74.6) is a module feature, not part of the interface",
    "return_ribs": {
@@ -137,24 +137,24 @@
    "opening_height_mm": 67.5
   },
   "module_envelope": {
-   "back_face_x": 17.4,
-   "half_width_y": 52.0,
+   "back_face_x": 17.65,
+   "half_width_y": 51.75,
    "top_z": -37.0,
    "bottom_z": -104.0,
    "top_lip": {
     "h": 4.0,
     "t": 2.0,
-    "gap": 0.4,
+    "gap": 0.6,
     "where": "behind the shell wall, z -37..-33"
    },
    "corner_notches": {
     "x": [
-     17.4,
+     17.65,
      29.6
     ],
     "abs_y": [
      38.0,
-     52.0
+     51.75
     ],
     "open_above_z": -89.0,
     "rim_thickening_allowed_to_abs_y": 40.0
@@ -181,7 +181,7 @@
     "insert": "M3 heat-set (\u00d84.0 x 6.5 hole) in the lower end"
    },
    "module_sockets": {
-    "d": 10.0,
+    "d": 10.2,
     "z": [
      -89.0,
      -71.5
@@ -247,7 +247,7 @@
   },
   "seal_faces": {
    "module": "self-contained: lid lip gasket on the tub land; panel parts, J1 and lid screws sealed in the module",
-   "module_to_chassis": "none (0.35 mm seams, top lip, return ribs)",
+   "module_to_chassis": "none (0.6 mm seams, top lip, return ribs)",
    "servo_bay": "cap lip on the bay rim, face O-ring 24x2, shaft O-rings, O-ring 3x1 under P2, M12 gland, ePTFE vent patch"
   },
   "electrical_J1": {
@@ -366,27 +366,27 @@
      ],
      "parked_clearances_mm": {
       "tail_to_P3_pad": [
-       5.77,
+       5.76,
        [
         29.4,
-        13.8,
-        -34.5
+        14.1,
+        -34.6
        ]
       ],
       "tail_to_shell_and_opening_edges": [
        2.92,
        [
-        33.4,
-        -50.2,
-        -35.7
+        33.6,
+        -50.1,
+        -35.5
        ]
       ],
       "tail_to_posts_and_webs": [
-       0.14,
+       0.16,
        [
-        14.1,
+        14.2,
         -58.0,
-        -35.9
+        -35.8
        ]
       ],
       "tail_to_bowl_tabs_and_screws": [
@@ -398,19 +398,19 @@
        ]
       ],
       "tail_to_lid_screw_heads": [
-       0.84,
+       0.81,
        [
-        34.3,
-        -44.3,
-        -34.8
+        34.2,
+        -43.5,
+        -34.6
        ]
       ],
       "splice_to_shell": [
-       1.1,
+       1.08,
        [
-        7.7,
+        7.6,
         -67.9,
-        -59.7
+        -60.0
        ]
       ]
      }
@@ -432,7 +432,7 @@
    "order": "pass the stripped round cable through the dome nut, seal insert and gland body from outside, crimp and insert the 3 terminals, tighten the dome nut (2.5 N m), plug the servo; then fit the cap"
   },
   "keep_out": {
-   "above_the_lid": "z -37.0..-10, x > 23.4: J1 turret, angled plug and harness loop",
+   "above_the_lid": "z -37.0..-10, x > 23.65: J1 turret, angled plug and harness loop",
    "P3_pad": {
     "xy": [
      17.6,
@@ -442,7 +442,7 @@
     "down_to_z": -36.0
    },
    "posts_and_webs": "the corner notches",
-   "behind_the_back_face": "x < 17.4: cap upstand and bay wall"
+   "behind_the_back_face": "x < 17.65: cap upstand and bay wall"
   },
   "mass_budget": "module <= 1 kg",
   "drawing": [
@@ -455,11 +455,11 @@
   "version": "case 1.0",
   "printed_parts": {
    "modulo_vasca_v64": {
-    "grams_print_est": 89.8,
+    "grams_print_est": 88.5,
     "material": "PETG"
    },
    "modulo_coperchio_v64": {
-    "grams_print_est": 16.0,
+    "grams_print_est": 15.9,
     "material": "PETG"
    },
    "modulo_guarnizione_v64": {
@@ -486,53 +486,53 @@
    "inner_height_under_the_rim_mm": 48.2,
    "inner_width_between_guides_mm": 68.0,
    "board_slot_width_mm": 70.6,
-   "inner_width_front_mm": 99.0,
+   "inner_width_front_mm": 98.5,
    "depth_back_wall_to_skin_mm": {
     "z -50": {
-     "y 0": 44.0,
-     "y 20": 41.2,
-     "y 30": 37.4,
-     "y 34": 35.4
+     "y 0": 43.8,
+     "y 20": 40.9,
+     "y 30": 37.2,
+     "y 34": 35.2
     },
     "z -60": {
-     "y 0": 42.1,
-     "y 20": 39.2,
-     "y 30": 35.4,
-     "y 34": 33.4
+     "y 0": 41.9,
+     "y 20": 39.0,
+     "y 30": 35.2,
+     "y 34": 33.1
     },
     "z -72": {
-     "y 0": 39.6,
-     "y 20": 36.7,
-     "y 30": 32.8,
-     "y 34": 30.7
+     "y 0": 39.4,
+     "y 20": 36.4,
+     "y 30": 32.5,
+     "y 34": 30.4
     },
     "z -87": {
-     "y 0": 34.1,
-     "y 20": 31.0,
-     "y 30": 26.9,
-     "y 34": 24.6
+     "y 0": 33.9,
+     "y 20": 30.7,
+     "y 30": 26.6,
+     "y 34": 24.4
     },
     "z -98": {
-     "y 0": 30.0,
-     "y 20": 26.8,
-     "y 30": 22.4,
-     "y 34": 20.0
+     "y 0": 29.8,
+     "y 20": 26.5,
+     "y 30": 22.1,
+     "y 34": 19.7
     }
    },
-   "free_volume_cm3": 149.6,
+   "free_volume_cm3": 148.0,
    "boxes_that_fit (y width x z height x x depth)": {
-    "68 x 50 x d (board zone, z -96..-46)": 21.3,
-    "68 x 40 x d (z -86..-46)": 25.0,
-    "60 x 45 x d (z -95..-50)": 23.9,
-    "40 x 50 x d (z -96..-46)": 27.9,
-    "61 x 28 x d (ESP zone z -78..-50)": 30.1
+    "68 x 50 x d (board zone, z -96..-46)": 21.0,
+    "68 x 40 x d (z -86..-46)": 24.8,
+    "60 x 45 x d (z -95..-50)": 23.7,
+    "40 x 50 x d (z -96..-46)": 27.6,
+    "61 x 28 x d (ESP zone z -78..-50)": 29.9
    },
    "target_80x60x45": "not feasible in this pod: the bay wall is at x 15.25 and the skin 59-65 from the axis, so the depth is 35-43 on the centre line and falls to 25-33 at y +-34; width 68 between the guides (99 across the front lobes), height 61",
    "slots": {
     "A_board_back_x": 22.4,
     "B_board_back_x": 30.0,
     "pitch_mm": 7.600000000000001,
-    "behind_A_mm": 3.0,
+    "behind_A_mm": 2.8,
     "stack_in_front_of_A_mm (centre 61 x 28, z -78..-50)": 25.5,
     "between_A_and_B_mm": 6.0,
     "in_front_of_B_mm (z -86..-46, 68 wide / 40 wide)": [
@@ -544,7 +544,7 @@
   },
   "board_slots": {
    "boards": "50 x 70 mm perfboard standing, 70 across (y), 50 tall (z), slides in from the top; slots 1.9 wide, 1.3 deep in the guide walls, board bottom edge at z -91.5",
-   "A": "board back face at x 22.4: 3.0 mm behind for the pins",
+   "A": "board back face at x 22.4: 2.8 mm behind for the pins",
    "B": "board back face at x 30.0",
    "see": "internal_envelope.slots"
   },
@@ -621,7 +621,7 @@
     },
     "future_switch": {
      "ko1": {
-      "free_depth_behind_the_seat_mm_empty_case": 31.8,
+      "free_depth_behind_the_seat_mm_empty_case": 31.5,
       "collisions_mm3": {
        "body|regulators (demo position)": 313.9735
       },
@@ -629,7 +629,7 @@
       "fits_with_the_demo_electronics": false
      },
      "ko2": {
-      "free_depth_behind_the_seat_mm_empty_case": 28.9,
+      "free_depth_behind_the_seat_mm_empty_case": 28.6,
       "collisions_mm3": {
        "nut_swing|regulators (demo position)": 11.6395,
        "body|regulators (demo position)": 1052.8423
@@ -707,9 +707,9 @@
    },
    "flangia_piano_v63": {
     "file": "flangia_piano_v63.stl",
-    "sha256_16": "76ad9cf390a88ea5",
+    "sha256_16": "fd9f0604c0a520e5",
     "print_file": "flangia_piano_v63_print.stl",
-    "print_sha256_16": "da84621e34ce0e06",
+    "print_sha256_16": "e0e867dffcd0dc12",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
@@ -723,9 +723,9 @@
    },
    "saracinesca_v63": {
     "file": "saracinesca_v63.stl",
-    "sha256_16": "4391a1d51f149f7b",
+    "sha256_16": "b83bf6233463966a",
     "print_file": "saracinesca_v63_print.stl",
-    "print_sha256_16": "c8a46e6ebed50f8d",
+    "print_sha256_16": "ec57c498fa06f4bd",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
@@ -747,33 +747,33 @@
    },
    "linguetta_sicura_v63": {
     "file": "linguetta_sicura_v63.stl",
-    "sha256_16": "b0c0fe86eb8561ab",
+    "sha256_16": "1895a68b623e4555",
     "print_file": "linguetta_sicura_v63_print.stl",
-    "print_sha256_16": "59f6aad621a8c9c6",
+    "print_sha256_16": "d08d19a23df54065",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "disco_v61": {
     "file": "disco_v61.stl",
-    "sha256_16": "232010765a08bfd2",
+    "sha256_16": "6b3ca7a1e1ec6f28",
     "print_file": "disco_v61_print.stl",
-    "print_sha256_16": "ca5a4f09722c3901",
+    "print_sha256_16": "8720dc6861cdb154",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "piastra_gate_v62": {
     "file": "piastra_gate_v62.stl",
-    "sha256_16": "7a65117f99dced3e",
+    "sha256_16": "5af2663603276b6e",
     "print_file": "piastra_gate_v62_print.stl",
-    "print_sha256_16": "617a6d5a4198039b",
+    "print_sha256_16": "fba991e4d750bd74",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "piastra_finestra_v62": {
     "file": "piastra_finestra_v62.stl",
-    "sha256_16": "61089dc23fa3d213",
+    "sha256_16": "f2746812e6e06c4e",
     "print_file": "piastra_finestra_v62_print.stl",
-    "print_sha256_16": "d4b0f706bcf7fe79",
+    "print_sha256_16": "92baaac867029e3f",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
@@ -795,25 +795,25 @@
    },
    "pulsante_v611": {
     "file": "pulsante_v611.stl",
-    "sha256_16": "9a81d8a42d847d5d",
+    "sha256_16": "0a45cf35de7f4b7f",
     "print_file": "pulsante_v611_print.stl",
-    "print_sha256_16": "4c1ca1bf5c56f3dc",
+    "print_sha256_16": "f72a18f4a173b4ea",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "albero_v6": {
     "file": "albero_v6.stl",
-    "sha256_16": "0da7ffb977213296",
+    "sha256_16": "926b0a0f8906775f",
     "print_file": "albero_v6_print.stl",
-    "print_sha256_16": "49957ddd3d46355b",
+    "print_sha256_16": "d1dc2f8e651623d7",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
    "mozzo_v6": {
     "file": "mozzo_v6.stl",
-    "sha256_16": "c56c27ecb4ae02f3",
+    "sha256_16": "4eeb8f2fa4c2f84b",
     "print_file": "mozzo_v6_print.stl",
-    "print_sha256_16": "d65a371af1c806a0",
+    "print_sha256_16": "f7b541589f6a6472",
     "byte_identical_to_6_3_0": true,
     "how": "v6.4 uses the file of the 6.3 stage (build_v63.py) itself (not rebuilt, not re-exported)"
    },
@@ -870,7 +870,7 @@
     "replaces": "scatola_v63",
     "v63": {
      "faces": 9120,
-     "volume_cm3": 70.256,
+     "volume_cm3": 70.223,
      "bounds": [
       [
        -25.2,
@@ -885,17 +885,17 @@
      ]
     },
     "v64": {
-     "faces": 15410,
-     "volume_cm3": 71.446,
+     "faces": 15600,
+     "volume_cm3": 69.634,
      "bounds": [
       [
-       -25.2,
+       -24.85,
        -58.5,
        -96.5
       ],
       [
        37.65,
-       51.0,
+       50.65,
        -30.0
       ]
      ]
@@ -905,8 +905,8 @@
    "fondello_v64": {
     "replaces": "fondello_v63",
     "v63": {
-     "faces": 124228,
-     "volume_cm3": 114.7,
+     "faces": 124236,
+     "volume_cm3": 114.523,
      "bounds": [
       [
        -82.0,
@@ -921,8 +921,8 @@
      ]
     },
     "v64": {
-     "faces": 72602,
-     "volume_cm3": 91.4,
+     "faces": 72610,
+     "volume_cm3": 90.619,
      "bounds": [
       [
        -82.0,
@@ -1020,15 +1020,15 @@
   "also_safe": "the chassis parts above are final too unless the interface changes: print them now, the module later"
  },
  "build_order": [
-  "1-3 latch, tower module, chute (unit upside down)",
-  "4 servo bay onto the tower BEFORE the shell: 3 x M3x40 from below (P3 outside the bay). With the shell on first, the C-hook on the south post meets the return rib of the shell opening (1.65 mm) while the hub is already on the shaft hex",
+  "1-3 latch, chute (2 x PT K30x10), tower module, in this order (unit upside down): the chute first, then nothing stands in its way",
+  "4 servo bay onto the tower BEFORE the shell: 3 x M3x40 from below (P3 outside the bay). With the shell on first, the C-hook on the south post meets the return rib of the shell opening (1.65 mm) while the hub is already on the shaft tang",
   "5 shell with the release button from below over bowl, tower, chute and bay; 3 x PT K30x12 through the tabs",
   "5b harness: servo branch through the gland, JR female crimped on and plugged to the servo; 12 V branch to the pod-top M8; tail tied to the bay lug (cable tie 2.5 x 100)",
   "6 cap: push on, 4 x PT K30x12 + O-ring 3x1 from below (T10); the M8 plug hangs out of the opening on its 180 mm tail",
   "7 rim seal, comb lips, plates, disc from the top",
   "8 module: plug J1 with the module below the pod, lay the tail loop on the lid (between the back fence and the turret, U-turn to the north), slide up, 2 x M3x16 from below"
  ],
- "assembly_paths_check": "hardware/cad/check_assembly_paths.py sweeps every step of this order along its insertion path, the motions (disc, gate, bayonet, button, latch drop) and the sliding, turning and press fits, nominal and with the A1 print allowances (outer +0.15 per side, holes -0.10 per side, first layer +0.20); CI runs it on every push",
+ "assembly_paths_check": "hardware/cad/check_assembly_paths.py sweeps every step of this order along its insertion path, the motions (disc, gate, bayonet, button, latch drop) and the sliding, turning and located fits, nominal, with the A1 print allowances (outer +0.15 per side, holes -0.10 per side, first layer +0.20) and with twice those; CI runs it on every push",
  "checks": {
   "watertight_built": {
    "scatola_v64": true,
@@ -1063,7 +1063,7 @@
     "role": "stack screws through the roof"
    },
    "scatola_v64|gland_m12": {
-    "overlap_mm3": 0.5572,
+    "overlap_mm3": 0.4816,
     "role": "gland thread in the bay wall"
    },
    "scatola_v64|vent_patch_eptfe": {
@@ -1123,7 +1123,7 @@
     "role": "shadow-gap skirt lip on the shell"
    },
    "albero_v6|oring_shaft_9x2": {
-    "overlap_mm3": 1.2693,
+    "overlap_mm3": 1.2586,
     "role": "shaft O-rings in their grooves"
    },
    "mozzo_v6|servo": {
@@ -1139,7 +1139,7 @@
     "role": "O-ring 3x1 on the shank"
    },
    "colonna_v63|oring_shaft_9x2": {
-    "overlap_mm3": 8.0476,
+    "overlap_mm3": 12.488,
     "role": "shaft O-rings in the bushing"
    },
    "colonna_v63|oring_face_24x2": {
@@ -1231,7 +1231,7 @@
     "role": "lock screws in the inserts"
    },
    "modulo_vasca_v64|modulo_guarnizione_v64": {
-    "overlap_mm3": 243.4402,
+    "overlap_mm3": 242.1321,
     "role": "module seal: lid lip on the tub land"
    },
    "modulo_vasca_v64|switch_12mm_ip67": {
@@ -1255,7 +1255,7 @@
     "role": "thread-forming engagement in the tub bosses"
    },
    "modulo_coperchio_v64|modulo_guarnizione_v64": {
-    "overlap_mm3": 14.1896,
+    "overlap_mm3": 14.1067,
     "role": "lid lip in its groove"
    },
    "modulo_coperchio_v64|socket_m8_5p": {
@@ -1359,12 +1359,12 @@
    },
    "modulo_guarnizione_v64 | modulo_vasca_v64 (land)": {
     "sectors": 48,
-    "min_overlap_mm3": 2.4735,
+    "min_overlap_mm3": 2.4499,
     "all_in_contact": true
    },
    "modulo_guarnizione_v64 | modulo_coperchio_v64 (groove)": {
     "sectors": 48,
-    "min_overlap_mm3": 0.1422,
+    "min_overlap_mm3": 0.1408,
     "all_in_contact": true
    },
    "oring_3x1 P2 (-1.5, -25.5) | scatola_v64": {
@@ -1450,7 +1450,7 @@
    "servo_bay_separate_from_module_pod_exterior": true,
    "module_separate_from_bay_pod_exterior": true,
    "servo_bay_free_volume_cm3": 118.6,
-   "module_free_volume_cm3": 149.6,
+   "module_free_volume_cm3": 148.0,
    "pod_drains_to_exterior": true,
    "method": "all 8 new printed parts, chute + chute lip, light pipes, cap and lock screws as solids; gland, vent patch, acoustic membrane, J1, lid screws, the switch in its hole and light-pipe O-rings drawn as closed (their contact is in the continuity check); 0.4 mm voxels from the pod bottom to just under the bay roof top (top layer closed); free voxels labelled with 6-connectivity; seeds in the bay, the module, the pod and outside",
    "slices_retried": 0
@@ -1553,40 +1553,40 @@
    "module_to_bay_and_cap": [
     0.0,
     [
-     20.1,
-     -43.4,
+     22.2,
+     42.9,
      -89.0
     ]
    ],
    "module_to_shell_opening_edges": [
-    0.35,
+    0.5,
     [
-     32.1,
-     -52.0,
-     -60.6
+     57.8,
+     35.2,
+     -37.0
     ]
    ],
    "module_to_cap_opening_edges": [
-    0.35,
+    0.6,
     [
-     21.8,
-     -52.0,
-     -89.2
+     28.4,
+     51.8,
+     -94.5
     ]
    ],
    "lid_top_to_P3_pad": [
     1.0,
     [
-     19.9,
-     13.4,
+     20.7,
+     15.4,
      -37.0
     ]
    ],
    "lid_screw_heads_to_chassis": [
     2.6,
     [
-     36.3,
-     -45.7,
+     36.5,
+     -44.8,
      -34.6
     ]
    ],
@@ -1595,71 +1595,71 @@
     [
      44.2,
      -35.0,
-     -35.0
+     -34.6
     ]
    ],
    "J1_plug_to_bowl_tower_shell": [
-    3.28,
+    3.26,
     [
      49.5,
-     -5.7,
-     -10.1
+     -5.0,
+     -10.0
     ]
    ],
    "posts_to_module_sockets": [
     0.0,
     [
-     21.6,
-     -43.1,
+     20.7,
+     -42.5,
      -89.0
     ]
    ],
    "switch_body_to_board_A": [
-    2.63,
+    2.65,
     [
-     26.6,
-     17.8,
-     -86.1
+     26.7,
+     17.7,
+     -85.9
     ]
    ],
    "esp_stack_to_tub": [
     0.38,
     [
-     42.4,
-     16.0,
+     42.7,
+     15.4,
      -74.5
     ]
    ],
    "esp_stack_to_switch_leds": [
-    2.53,
+    2.54,
     [
-     40.0,
-     14.8,
+     39.8,
+     15.0,
      -74.5
     ]
    ],
    "speaker_to_switch": [
-    7.09,
+    7.03,
     [
-     31.7,
-     1.4,
+     30.9,
+     1.3,
      -94.0
     ]
    ],
    "J1_socket_body_to_esp_stack": [
     7.5,
     [
-     40.8,
-     -21.9,
+     47.1,
+     -25.7,
      -39.0
     ]
    ],
    "servo_to_bay_walls": [
     2.0,
     [
-     -5.9,
+     -8.6,
      37.0,
-     -61.6
+     -61.2
     ]
    ],
    "cap_boss_C_D_to_gland": [
@@ -1673,17 +1673,17 @@
    "P3_head_to_module_lid": [
     1.6,
     [
-     19.7,
-     15.2,
+     18.9,
+     14.9,
      -35.4
     ]
    ],
    "chute_to_cap_boss_A": [
     10.86,
     [
-     -27.6,
-     19.2,
-     -30.0
+     -27.7,
+     19.3,
+     -30.1
     ]
    ]
   },
@@ -1741,33 +1741,33 @@
   "pod_seams": {
    "vertical_stop": "post ends on the socket floors at z -89.0: the lock screws clamp there; top seam 0.5 mm nominal",
    "side_seams": {
-    "gap_mm": 0.35,
+    "gap_mm": 0.6,
     "path_mm": 8.0,
     "where": "|y| = 52.35, cap and shell, return rib 2.0 x 6.0 behind the cut edge"
    },
    "top_seam": {
     "gap_mm": 0.5,
-    "behind": "module lip 4.0 mm tall, 0.4 mm inside the shell wall: no line of sight, an outward pull at the top is taken by the shell"
+    "behind": "module lip 4.0 mm tall, 0.6 mm inside the shell wall: no line of sight, an outward pull at the top is taken by the shell"
    },
    "bottom_seam": {
-    "gap_mm": 0.35,
+    "gap_mm": 0.6,
     "where": "x = 17.05 across the flat bottom, cap floor edge with a dam",
     "note": "vertical slot, faces down: water cannot rise, it is also a drain"
    },
    "cap_to_shell_seam_mm": 0.6,
    "largest_gap_a_claw_meets_mm": 0.6,
-   "largest_gap_note": "the 0.6 mm cap-to-shell seam (shell edge z -72.0, cap shoulder z -72.6) is inherited from 6.1.1; the module seams are 0.35 (sides, bottom) and 0.5 (top, backed by the lip)",
+   "largest_gap_note": "the 0.6 mm cap-to-shell seam (shell edge z -72.0, cap shoulder z -72.6) is inherited from 6.1.1; the module seams are 0.6 (sides, bottom) and 0.5 (top, backed by the lip)",
    "edges": "cut edges of cap and shell blunted (face square to the skin 0.9 mm back from the edge), module lip stops 3 mm before its ends, 0.4 x 45 deg chamfers on the bottom seam edges",
    "pod": "closed second barrier, not sealed: the module and the servo bay are each sealed on their own; the 132x2 seam O-ring is dropped"
   },
   "print_downfacing_flatter_45_mm2": {
    "scatola_v64": 297.9,
-   "fondello_v64": 402.4,
+   "fondello_v64": 403.5,
    "guscio_v64": 821.7,
    "guarnizione_fondello_v64": 0.0,
-   "modulo_vasca_v64": 1391.1,
-   "modulo_coperchio_v64": 759.7,
-   "modulo_guarnizione_v64": 211.1,
+   "modulo_vasca_v64": 1370.7,
+   "modulo_coperchio_v64": 756.1,
+   "modulo_guarnizione_v64": 209.9,
    "modulo_anello_speaker_v64": 0.0
   },
   "inherited_from_6_3_0 (parts and outer envelope unchanged)": {
@@ -1799,7 +1799,7 @@
    "interlock": {
     "strict": true,
     "button_first_reachable_deg": 105.0,
-    "opening_fully_covered_from_deg": 101.0,
+    "opening_fully_covered_from_deg": 103.0,
     "probes": [
      "thumb \u00d816 centred",
      "fingertip \u00d810 offset 4 mm",
@@ -1825,11 +1825,11 @@
      "first_part_seen": [
       [
        "anello",
-       2266
+       2269
       ],
       [
        "flangia_piano_v63",
-       240
+       237
       ],
       [
        "guscio_v611",
@@ -1929,11 +1929,11 @@
    "SF_insert": 4.8,
    "post_tension_MPa": 2.47,
    "SF_post_across_layers_20MPa": 8.1,
-   "side_100N": "taken by the two closed sockets round the posts (\u00d89.0 in \u00d89.7) and the top lip behind the shell; post bending at the web root 12.9 MPa",
-   "module_weight_N": 2.23
+   "side_100N": "taken by the two closed sockets round the posts (\u00d89.0 in \u00d810.2) and the top lip behind the shell; post bending at the web root 12.9 MPa",
+   "module_weight_N": 2.22
   },
   "module_pulled_outward_at_the_top_100N": {
-   "lip_shear_area_mm2": 208.0,
+   "lip_shear_area_mm2": 207.0,
    "shear_MPa": 0.48,
    "SF": 52.0
   },
@@ -2038,7 +2038,7 @@
    "bayonet_lugs_hooks": {
     "unchanged": "lower flange plate keeps the v6.1 hooks and skirt; lugs unchanged",
     "bayonet_lugs_SF": 2.4,
-    "flange_hooks_SF": 2.1
+    "flange_hooks_SF": 2.0
    },
    "gate_blade_column": {
     "p_design_kPa": 5.4,
@@ -2069,7 +2069,7 @@
  "grams": {
   "method": "CAD estimate as v6.2: 1.2 mm shell over the whole surface + 15 % infill of the rest, PETG 1.27 / TPU 1.21 (same formula both versions); slicer figures for v6.2 in print_v62/summary.json; 6.4: bay, cap, tub and lid are printed solid (IP66 settings), so they are counted at 96 % of the solid mass. Reviewer slicer figures for the first 6.4 issue: tub 87 g, bay 84 g, cap 110 g, shell 153 g",
   "v63": {
-   "PETG_g": 1021.5,
+   "PETG_g": 1019.3,
    "TPU_g": 7.9,
    "pieces": 28,
    "PETG_pieces": 18,
@@ -2077,14 +2077,14 @@
    "parts": 25
   },
   "chassis_v64": {
-   "PETG_g": 1012.8,
+   "PETG_g": 1007.5,
    "TPU_g": 7.7,
    "pieces": 28,
    "PETG_pieces": 18,
    "TPU_pieces": 10
   },
   "module_case_1_0": {
-   "PETG_g": 106.4,
+   "PETG_g": 105.0,
    "TPU_g": 1.2,
    "pieces": 4,
    "PETG_pieces": 3,
@@ -2100,8 +2100,8 @@
    "fondello_v64": {
     "qty": 1,
     "material": "PETG",
-    "grams_print_est_each": 111.5,
-    "v63_each": 136.9
+    "grams_print_est_each": 110.5,
+    "v63_each": 136.8
    },
    "chiocciola_v63": {
     "qty": 1,
@@ -2111,7 +2111,7 @@
    "flangia_piano_v63": {
     "qty": 1,
     "material": "PETG",
-    "grams_print_est_each": 110.2
+    "grams_print_est_each": 108.9
    },
    "flangia_alta_v63": {
     "qty": 1,
@@ -2136,7 +2136,7 @@
    "saracinesca_v63": {
     "qty": 1,
     "material": "PETG",
-    "grams_print_est_each": 17.4
+    "grams_print_est_each": 16.9
    },
    "anello_saracinesca_v63": {
     "qty": 1,
@@ -2156,7 +2156,7 @@
    "linguetta_sicura_v63": {
     "qty": 1,
     "material": "PETG",
-    "grams_print_est_each": 1.6
+    "grams_print_est_each": 1.3
    },
    "pulsante_v611": {
     "qty": 1,
@@ -2181,7 +2181,7 @@
    "scatola_v64": {
     "qty": 1,
     "material": "PETG",
-    "grams_print_est_each": 87.1,
+    "grams_print_est_each": 84.9,
     "v63_each": 66.1
    },
    "labbro_pettine_v62": {
@@ -2225,12 +2225,12 @@
    "modulo_vasca_v64": {
     "qty": 1,
     "material": "PETG",
-    "grams_print_est_each": 89.8
+    "grams_print_est_each": 88.5
    },
    "modulo_coperchio_v64": {
     "qty": 1,
     "material": "PETG",
-    "grams_print_est_each": 16.0
+    "grams_print_est_each": 15.9
    },
    "modulo_guarnizione_v64": {
     "qty": 1,
@@ -2244,7 +2244,7 @@
    }
   },
   "total_v64": {
-   "PETG_g": 1119.2,
+   "PETG_g": 1112.5,
    "TPU_g": 8.9,
    "pieces": 32
   }
@@ -2328,7 +2328,7 @@
   "PT screws in the lid bosses: ~5-10 openings; for a development module melt M3 inserts into the 5 bosses (\u00d87.5) instead",
   "speakers \u00d826-28 need the tall ring and a board notch",
   "KO3 is shallow (guide wall behind it)",
-  "pod seams are 0.35 mm gaps without a seal: dust and insects are stopped by the ribs only; everything behind them is sealed or drains",
+  "pod seams are 0.6 mm gaps without a seal: dust and insects are stopped by the ribs only; everything behind them is sealed or drains",
   "the module weighs on two M3 inserts in printed posts (SF 4.8 at 250 N); do not hang anything from the module"
  ],
  "shelf_template": {

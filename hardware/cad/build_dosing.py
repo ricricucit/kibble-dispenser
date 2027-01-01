@@ -72,7 +72,7 @@ PLATE_CLR = 0.25
 GATE_R = BOWL_R_IN - PLATE_CLR
 WIN_R = BOWL_R_STEP - PLATE_CLR
 KEY_ANG = (90.0, 250.0)                 # asymmetric: plates go in one way only, cannot be flipped
-KEY_W, KEY_PROT_GATE, KEY_PROT_WIN, KEY_CLR = 6.0, 1.0, 1.5, 0.5
+KEY_W, KEY_PROT_GATE, KEY_PROT_WIN, KEY_CLR = 6.0, 1.0, 1.5, 0.6
 
 # ---- bayonet (bowl side; the flange must match -> dosing.json['bayonet']) ----
 RIM_Z = 66.0                            # rim top (gasket groove face); >= 6 above the window plate

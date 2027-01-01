@@ -69,7 +69,7 @@ SOFT_ROLE = {
     ('oring_5x1_lightpipe', 'fondello_v63'): 'NEW: light-pipe O-ring in its counterbore', ('oring_5x1_lightpipe', 'lightpipes_5mm'): 'NEW: light-pipe O-ring under the flange',
     ('lightpipes_5mm', 'fondello_v63'): 'NEW: light pipe flange on the boss face',
     ('membrane_acoustic_ip67', 'fondello_v63'): 'NEW: adhesive acoustic membrane on the dry floor over the grille',
-    ('cable_tie', 'cable_12v_supply'): 'NEW: strain-relief tie cinched on the cable', ('cable_tie', 'shelf'): 'NEW: tie strap over the proud cable crown, pressed by the shelf (adds clamping)', ('dowel_4x6', 'flangia_piano_v63'): 'dowel pressed in the lower plate'}
+    ('cable_tie', 'cable_12v_supply'): 'NEW: strain-relief tie cinched on the cable', ('cable_tie', 'shelf'): 'NEW: tie strap over the proud cable crown, pressed by the shelf (adds clamping)', ('chiocciola_v63', 'linguetta_sicura_v63'): 'side springs of the latch on the walls of its slot (0.10 nominal)'}
 for lk in LIPS:
     SOFT_ROLE[(lk, 'disco_v61@0')] = 'comb lip on the disc (0.15 preload)'; SOFT_ROLE[(lk, 'disco_v61@180')] = 'comb lip on the disc (0.15 preload)'
     SOFT_ROLE[(lk, 'piastra_gate_v62' if 'out' in lk else 'piastra_finestra_v62')] = 'comb lip anchor pressed in the groove'
@@ -124,8 +124,11 @@ PIE = OPENING63                                              # 6.3.0: funnel ope
 PIN2D = Point(0, 0).buffer(PIVOT_D / 2, resolution=64)
 
 
+BLADE2D = blade2d63()
+
+
 def blade2d(g):
-    return blade_sector(LEAD_OPEN - g, LEAD_OPEN + b62.BLADE_W - g).difference(Point(0, 0).buffer(b62.PIVOT_HOLE / 2, resolution=32))
+    return affinity.rotate(BLADE2D, -g, origin=(0, 0))
 
 
 open_free = PIE.difference(blade2d(0.0)).difference(PIN2D)
@@ -309,7 +312,7 @@ CLR = {'P3_head_to_board': min_dist(P3HEAD, BOUGHT['board_70x50']),
        'connector_to_shell': min_dist(BOUGHT['connector_m8_ip67'], P611['guscio_v611']),
        'supply_cable_to_shell': min_dist(I(BOUGHT['cable_12v_supply'], box(-30, 30, -90, 0, 0, 66.0)), P611['guscio_v611']),
        'supply_cable_to_flange_skirt': min_dist(I(BOUGHT['cable_12v_supply'], box(-30, 30, -90, 0, 40, 66.0)), P['flangia_piano_v63']),
-       'cable_tunnel_to_ring_groove_mm': round(min(z for r, z in tunnel_rz63(96)[0] if RING_GRV['r0'] - 3 <= r <= RING_GRV['uc'][0] + 3) - CABLE_D / 2 - RING_GRV['z1'], 2),
+       'cable_tunnel_to_ring_groove_mm': round(min(z for r, z in tunnel_rz63(96)[0] if RING_GRV63['r0'] - 3 <= r <= RING_GRV63['r1'] + 3) - CABLE_D / 2 - RING_GRV63['z1'], 2),
        'cable_top_proud_of_shelf_face_mm': round(TUN63['zh'] + CABLE_D / 2 - FL_Z1_62, 2),
        'tie_to_flange_plates': min_dist(BOUGHT['cable_tie'], U([P['flangia_piano_v63'], P['flangia_alta_v63']])),
        'bowl_insert_wall_mm': {}, 'bowl_pilot_wall_mm': {}}

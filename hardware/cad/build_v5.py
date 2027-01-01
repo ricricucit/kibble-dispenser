@@ -172,7 +172,7 @@ for a, w in zip(LUG_INS, LUG_W):
     start = max(lock - w / 2 + 2.0, a + w / 2 + 1.0)
     HOOKS.append((round(start, 1), round(lock + w / 2 + 1.0, 1)))
 TONGUE_R0, TONGUE_R1, TONGUE_H = 60.2, 61.2, 2.0          # bowl rim labyrinth tongue
-LGROOVE_R0, LGROOVE_R1, LGROOVE_D = 59.7, 61.7, 2.5       # flange groove for it
+LGROOVE_R0, LGROOVE_R1, LGROOVE_D = 59.6, 61.8, 2.5       # flange groove for it
 # ---- shelf, funnel neck ----
 SHELF_HOLE_D = 76.0                                       # bi-metal hole saw
 HOLE_C = (27.0, 0.0)

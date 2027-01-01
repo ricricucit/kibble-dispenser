@@ -311,7 +311,7 @@ v63doc = {
                  'why': 'they draw the cap home (no ~130 N push), the bosses bottom on the box (hard stop, lip compression as v6.2); twist-lock rejected: '
                         'the dry-box lip is D-shaped and the outlet socket sits 31.8 mm off the seam centre, so the cap cannot rotate at all; snap-fits rejected '
                         '(keep the 130 N push and cannot be opened for service)'},
-                {'what': '3 ST2.9 flange join screws', 'decision': '3 press-fit pins on the upper plate', 'why': 'the 4 wood screws clamp the set in service; the pins only hold it together in the box'},
+                {'what': '3 ST2.9 flange join screws', 'decision': '3 locating pins on the upper plate', 'why': 'the 4 wood screws clamp the set in service; the pins only locate the plates'},
                 {'what': '5 heat-set inserts (chute ears, shell tabs)', 'decision': 'PT K30 screws straight into Ø2.5 pilots', 'why': 'assembled once, low loads; the 3 stack inserts (preload, creep) and the 4 servo inserts stay'},
                 {'what': 'gate blade colours', 'decision': 'one colour (green)', 'why': f'the orange arm ran through all {SW62["saracinesca_v62"]} layers; it is hidden inside the flange'},
                 {'what': 'printed pivot pin', 'decision': 'ISO 2338 4x6 dowel (print_v62 correction folded into the CAD)', 'why': 'the pin made the plate float 3.3 mm on the bed'}],
@@ -348,12 +348,12 @@ v63doc = {
                     '5 electronics box onto the tower: 3 x M3x40 from below (P2, P3 with an O-ring 3x1 under the head)',
                     '6 cap (panel parts and harness fitted, harness plugged into the board): push on, 3 x PT K30x12 + O-ring 3x1 from below (T10)',
                     '7 rim seal, comb lips, plates, disc from the top',
-                    'flange set: ring snapped into the lower plate, dowel pressed in, blade on the dowel, upper plate pressed on (3 pins); on site: cable through the tunnel, '
+                    'flange set: ring snapped into the lower plate, dowel in, blade on the dowel, upper plate on (3 locating pins); on site: cable through the tunnel, '
                     'grommet, tie cinched in the window, 4 wood screws'],
     'kit_split': {'pre_assembled_unit': ['chiocciola_v63 + linguetta + rim seal', 'colonna_v63 drive module', 'scivolo + chute lip', 'scatola_v63 electronics box',
                                          '3 x M3x40', 'guscio + button', 'fondello_v63 with the panel (switch, 2 light pipes, 2 LEDs, speaker, membrane, harness) + 3 x PT K30x12 + O-rings',
                                          'plates, disc, 4 comb lips'],
-                  'separate_flange_assembly': ['flangia_piano_v63 + skirt lip + dowel', 'saracinesca_v63', 'anello_saracinesca_v63 (snapped in)', 'flangia_alta_v63 (pressed on, 3 pins)',
+                  'separate_flange_assembly': ['flangia_piano_v63 + skirt lip + dowel', 'saracinesca_v63', 'anello_saracinesca_v63 (snapped in)', 'flangia_alta_v63 (3 locating pins)',
                                                'passacavo_v63 (on the supply cable)', 'guarnizione_piano_v5', 'colletto_v6'],
                   'separate': ['supply cable with the M8 female', '1 cable tie 3.6 x 140 UV', '4 x wood screw 5x35', 'drilling template (template_v63)']},
     'shelf': {'underside_z': FL_Z1_62, 'hole_saw_d': 76.0, 'hole_centre_xy': list(v6.HOLE_C), 'wood_screws_xy': [[round(v, 2) for v in polar(WOOD_R62, a)] for a in WOOD_ANG62],
@@ -361,7 +361,7 @@ v63doc = {
     'changed_parts': {'chiocciola_v63': 'P3 insert moved 0.775 mm -X; chute-ear and shell-tab inserts -> PT pilots Ø2.5 x 7.5',
                       'colonna_v63': 'P3 pillar moved', 'scatola_v63': 'cups -> PT bosses (A, C on corridor columns, B on a -X web), P3 moved + Ø7.5 head pocket',
                       'fondello_v63': 'no thumb-turns; 3 PT counterbores + bosses; control panel (recessed button, 3 FLUSH knock-outs, light pipes square to the face) + dry pocket + speaker cup + grille; second drain; seam spigot joined to the wall (45 deg collar)',
-                      'flangia_piano_v63': 'dowel hole with a full wall (opening apex pulled back to r 4.6), pin holes, tunnel raised', 'flangia_alta_v63': 'no channel port, 3 press-fit pins, tie window, bell mouth, tunnel raised',
+                      'flangia_piano_v63': 'dowel hole with a full wall (opening apex pulled back to r 4.6), pin holes, tunnel raised', 'flangia_alta_v63': 'no channel port, 3 locating pins, tie window, bell mouth, tunnel raised',
                       'anello_saracinesca_v63': 'teardrop window', 'saracinesca_v63': 'one colour', 'passacavo_v63': 'follows the raised tunnel',
                       'linguetta_sicura_v63': 'geometry unchanged, print orientation corrected'},
     'reused_unchanged': ['guscio_v611', 'pulsante_v611', 'labbro_ombra_v611', 'scivolo_v611', 'labbro_scivolo_v611', 'disco_v61', 'guarnizione_baionetta_v61',
@@ -383,7 +383,7 @@ v63doc = {
     'print': {'chiocciola_v63': 'as v6.2 (flat base on the bed)', 'colonna_v63': 'as v6.2', 'scatola_v63': 'roof on the bed; IP66 settings; the C boss overhangs the '
               'column by 2.5 mm (no support needed)', 'fondello_v63': 'flat bottom on the bed, IP66 settings (100 % infill, 5 walls, flow 1.03); the pocket roof '
               'bridges <= 18 mm between the bosses; the flush knock-out skins (2.0 mm) print solid inside the 5 walls, the 0.3 mm engravings face sideways (no support)',
-              'flangia_piano_v63': 'shelf-side face on the bed, then press the dowel in', 'flangia_alta_v63': 'shelf face on the bed (pins grow up)',
+              'flangia_piano_v63': 'shelf-side face on the bed, the dowel drops in at assembly', 'flangia_alta_v63': 'shelf face on the bed (pins grow up)',
               'saracinesca_v63': 'flat, green only - print it on the green plate', 'anello_saracinesca_v63': 'on its bottom edge, no support',
               'passacavo_v63': 'TPU, lip on the bed', 'linguetta_sicura_v63': 'on its back'},
     'open_risks': ['panel switch: the free depth behind the mount wall is 14 mm (servo at 1.7 mm): pick a short-body IP67 type and check its datasheet',

@@ -293,7 +293,7 @@ INTERFACE = {
                          'module_sockets': {'d': POST['d'] + 2 * SOCK_GAP, 'z': [ZN0, ZSOCK]}, 'vertical_stop': f'post ends (z {POST["z0"]}) on the socket floors; top seam {TOP_SEAM} mm',
                          'screws': {'type': 'M3x16 ISO 4762 A2', 'qty': 2, 'from': 'below', 'head_seat_z': LOCK['seat_z'], 'counterbore_d': LOCK['cb_d'], 'tool': 'hex 2.5', 'torque': '0.5 N m, by hand'},
                          'insertion': f'straight up, {ZMT - Z_BOT:.0f} mm travel', 'removal_sweep_mm3': SWEEP_M},
-    'seal_faces': {'module': 'self-contained: lid lip gasket on the tub land; panel parts, J1 and lid screws sealed in the module', 'module_to_chassis': 'none (0.35 mm seams, top lip, return ribs)',
+    'seal_faces': {'module': 'self-contained: lid lip gasket on the tub land; panel parts, J1 and lid screws sealed in the module', 'module_to_chassis': 'none (0.6 mm seams, top lip, return ribs)',
                    'servo_bay': 'cap lip on the bay rim, face O-ring 24x2, shaft O-rings, O-ring 3x1 under P2, M12 gland, ePTFE vent patch'},
     'electrical_J1': {'connector': 'M8 5-pin A-coded panel socket (female) on the module lid, in a turret', 'xy': list(J1['xy']), 'mating_face_z': ZMT + J1['tur_h'], 'lid_hole_d': J1['hole'],
                       'pins': {'1': '+12 V in (from the pod-top M8)', '2': 'servo PWM (3.3 V logic, 50 Hz)', '3': 'GND (12 V return and servo return)', '4': 'servo +6 V out (from the module regulator)', '5': 'spare'},
@@ -378,7 +378,7 @@ REVIEW = {
                               'drilling template 6.4': 'template_v64/ (panel arrow up, FRONT arrow 60 deg away, turn-the-sheet instruction)'},
     'assembly advice': 'hold the module when it leaves the posts (last 18 mm of travel are guided); fold the harness loop above the lid before pushing up (1.0 mm lid to P3 pad)'}
 v64doc = {
-    'version': VER, 'release': '6.4.2', 'module_version': CASE_VER, 'module_release': '1.0.2', 'base': '6.3.0 (v63.json): everything not listed here is unchanged',
+    'version': VER, 'release': '6.4.3', 'module_version': CASE_VER, 'module_release': '1.0.3', 'base': '6.3.0 (v63.json): everything not listed here is unchanged',
     'split': 'product = (1) mechanics + electronics-case holder [6.x], (2) detachable electronics module [case 1.x]: the mechanics can be printed now',
     'frame': 'as 6.3: Z-up mm, shaft axis x=y=0, Z=0 = bowl base underside, LOCKED bayonet pose',
     'decisions': {
@@ -390,7 +390,7 @@ v64doc = {
         'second_board': 'slot B is real but shares the depth: with the ESP32 stack at 25 mm the board in slot A fills the depth in front of it, so a second FULL board only fits when the stack in A is <= %.1f mm '
                         '(regulator board in A, ESP board on low sockets in B: %s mm in front of B). The 6 V / 5 V regulators and the capacitor fit beside / under the ESP stack and in the lobes (demo layout)'
                         % (ENVELOPE['slots']['between_A_and_B_mm'], ENVELOPE['slots']['in_front_of_B_mm (z -86..-46, 68 wide / 40 wide)']),
-        'pod_seam_oring': 'dropped: the opening crosses the cap / shell seam, and nothing in the pod needs the pod to be sealed any more (bay and module are sealed on their own); the pod stays closed (gaps <= 0.4 mm) with its drain'},
+        'pod_seam_oring': 'dropped: the opening crosses the cap / shell seam, and nothing in the pod needs the pod to be sealed any more (bay and module are sealed on their own); the pod stays closed (gaps <= 0.6 mm) with its drain'},
     'review_2026_11_15': REVIEW, 'interface': INTERFACE, 'module': MODULE_SPEC,
     'parts': {
         'safe_to_print_now (byte-identical to 6.3.0)': SAFE, 'safe_list_matches_the_6_3_0_release': SAFE_OK,
@@ -398,17 +398,17 @@ v64doc = {
                                   'guscio_v64': 'shell with the module opening (z -72..-36.65) and return ribs; otherwise the 6.1.1 shell', 'guarnizione_fondello_v64': 'TPU lip for the smaller bay outline'},
         'changed_vs_6_3_meshes': CHANGED, 'new_module_parts': MODULE_NEW,
         'also_safe': 'the chassis parts above are final too unless the interface changes: print them now, the module later'},
-    'build_order': ['1-3 latch, tower module, chute (unit upside down)',
+    'build_order': ['1-3 latch, chute (2 x PT K30x10), tower module, in this order (unit upside down): the chute first, then nothing stands in its way',
                     '4 servo bay onto the tower BEFORE the shell: 3 x M3x40 from below (P3 outside the bay). With the shell on first, the '
-                    'C-hook on the south post meets the return rib of the shell opening (1.65 mm) while the hub is already on the shaft hex',
+                    'C-hook on the south post meets the return rib of the shell opening (1.65 mm) while the hub is already on the shaft tang',
                     '5 shell with the release button from below over bowl, tower, chute and bay; 3 x PT K30x12 through the tabs',
                     '5b harness: servo branch through the gland, JR female crimped on and plugged to the servo; 12 V branch to the pod-top M8; tail tied to the bay lug (cable tie 2.5 x 100)',
                     '6 cap: push on, 4 x PT K30x12 + O-ring 3x1 from below (T10); the M8 plug hangs out of the opening on its 180 mm tail',
                     '7 rim seal, comb lips, plates, disc from the top',
                     '8 module: plug J1 with the module below the pod, lay the tail loop on the lid (between the back fence and the turret, U-turn to the north), slide up, 2 x M3x16 from below'],
     'assembly_paths_check': 'hardware/cad/check_assembly_paths.py sweeps every step of this order along its insertion path, the motions '
-                            '(disc, gate, bayonet, button, latch drop) and the sliding, turning and press fits, nominal and with the A1 '
-                            'print allowances (outer +0.15 per side, holes -0.10 per side, first layer +0.20); CI runs it on every push',
+                            '(disc, gate, bayonet, button, latch drop) and the sliding, turning and located fits, nominal, with the A1 '
+                            'print allowances (outer +0.15 per side, holes -0.10 per side, first layer +0.20) and with twice those; CI runs it on every push',
     'checks': {'watertight_built': {k: bool(m.is_watertight) for k, m in P.items()}, 'watertight_exported_stl_reload': EXPORT_WT,
                'hard_interference_mm3_max': HARD_MAX, 'hard_pairs_checked': len(inter), 'hard_interference_nonzero': {k: v for k, v in inter.items() if v > 1e-3},
                'designed_contacts_mm3': {k: {'overlap_mm3': v, 'role': SOFT[frozenset(k.split('|'))]} for k, v in soft.items()},
@@ -436,7 +436,7 @@ v64doc = {
                    'guscio_v64 needs tree supports under the inner part of the 3 bowl tabs', 'J1 socket and its nut size are assumed, verify on the bought part before printing the lid',
                    'PT screws in the lid bosses: ~5-10 openings; for a development module melt M3 inserts into the 5 bosses (Ø7.5) instead',
                    'speakers Ø26-28 need the tall ring and a board notch', 'KO3 is shallow (guide wall behind it)',
-                   'pod seams are 0.35 mm gaps without a seal: dust and insects are stopped by the ribs only; everything behind them is sealed or drains',
+                   'pod seams are 0.6 mm gaps without a seal: dust and insects are stopped by the ribs only; everything behind them is sealed or drains',
                    'the module weighs on two M3 inserts in printed posts (SF %.1f at 250 N); do not hang anything from the module' % LOAD['module_lock_M3x16']['SF_insert']],
     'shelf_template': TEMPLATE,
     'files': {k: [f'{k}.stl', f'{k}.3mf', f'{k}_print.stl', f'{k}_print.3mf'] for k in P} |

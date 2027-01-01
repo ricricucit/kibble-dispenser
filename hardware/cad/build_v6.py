@@ -176,7 +176,8 @@ NECK_H = 13.0                             # 4 + 13 = 17 mm of funnel height -> >
 NECK_Z1 = FL_Z1 + NECK_H
 FL_DISC_R = 71.0
 FL_EAR_R, FL_EAR_ANG = 79.0, (45.0, 135.0, 225.0, 315.0)
-SKIRT_R0, SKIRT_R1 = v5.SKIRT_R0, 69.0
+SKIRT_R0, SKIRT_R1 = 66.6, 69.0           # bowl lugs r 66.0: 0.35 as printed
+
 PIN_R, PIN_D, PIN_ANG, PIN_GAP = 52.0, 5.0, (100.0, 180.0, 300.0), 0.2     # window-plate hold-down pins (clear of the bowl key ribs over the 30 deg twist)
 COLLAR_R_IN = v5.NECK_OD / 2 - 1.2         # collar wall >= 1.2 where the funnel corners are clamped
 
@@ -382,13 +383,11 @@ def build_disc():
     cap = revolve([(4.0, dt.CAP_CEIL), (dt.CAP_RI, dt.CAP_CEIL), (dt.CAP_RI, dt.CAP_Z0), (dt.CAP_RO, dt.CAP_Z0),
                    (dt.CAP_RO, dt.CAP_ZS), (dt.BOSS_D / 2, dt.CAP_ZF), (4.0, dt.CAP_ZF)])
     disc = U([plate, cyl(dt.BOSS_D, dt.CAP_ZF - 0.2, bd.DISC_Z0 + 0.5), cap])
-    key_slot = box(-(dt.HEX_KEY_W + 0.3) / 2, (dt.HEX_KEY_W + 0.3) / 2, 0, dt.POCKET_AF / 2 + dt.HEX_KEY_H + 0.15,
-                   dt.BOSS_Z0 - 0.5, bd.POCKET_TOP_Z)
     disc = D(disc, [cyl(dt.SLEEVE_BORE_D, dt.CAP_CEIL - 1, dt.BOSS_Z0),
                     hull_of((circle_pts(dt.SLEEVE_BORE_D + 2 * (dt.SLEEVE_CH + 0.5)), dt.CAP_CEIL - 0.5),
                             (circle_pts(dt.SLEEVE_BORE_D), dt.CAP_CEIL + dt.SLEEVE_CH)),
                     prism(hexagon(bd.AGIT_HEX_AF), bd.DISC_Z1 - bd.AGIT_HEX_DEPTH, bd.DISC_Z1 + 1),
-                    prism(hexagon(dt.POCKET_AF), dt.BOSS_Z0 - 0.5, bd.POCKET_TOP_Z), key_slot])
+                    prism(tang_pocket2d(), dt.BOSS_Z0 - 0.5, bd.POCKET_TOP_Z)])
     portion = vol(I(pc, cyl(bd.DISC_D, bd.DISC_Z0, bd.DISC_Z1, n=2 * SEG))) / 1000 * bd.BULK_DENSITY
     label = text_poly(f'{bd.VARIANT} · ~{portion:.0f} g · {VER}', 5.5, 0, 36).union(text_poly('NO SCREW', 3.2, 0, -14.5))
     orange, black = split(disc, face_region(label, bd.DISC_Z1, True))
@@ -440,30 +439,36 @@ def build_column():
 # =====================================================================================
 # ALBERO_v6 (shaft: keyed hex at both ends, 2 O-ring grooves, solid) + MOZZO_v6 (hub on the servo spline)
 # =====================================================================================
-# 6.4.2 (audit B3): the shaft is printed to the fit, not to the line. With the A1 print allowances (outer faces +0.15 per side,
-# holes -0.10 per side) a d 12.0 shaft with 8.0 AF hexes (key rib 1.2 wide up to r 4.8) jams in the d 12.4 bushing and disc
-# sleeve (+0.20 radial nominal, -0.05 as printed) and in the 8.2 AF hex pockets (+0.10 per flat, -0.15 as printed).
-# The mating holes stay as they are; only the shaft shrinks: 0.30 per side nominal, about +0.05 as printed. Lengths unchanged.
-SHAFT_FIT = dict(d=11.8, hex_af=7.6, key_w=0.9, key_top_r=4.5, or_groove_d=8.7)
+# Fit rule (hardware/README, design rules): sliding and turning fits keep >= 0.30 mm per side AS PRINTED, so they still run on a printer
+# twice as bad as the A1 allowances (outer faces +0.15 per side, holes -0.10 per side). Shaft d 11.3 in the d 12.4 bushing and disc
+# sleeve: 0.55 per side nominal, 0.30 as printed.
+# Coupling: a double-D tang (the shaft circle with two flats, 6.0 thick) in a pocket of the same shape (d 12.4 circle, 7.1 wide) in the
+# hub and in the disc. A hex with this clearance would spin free (corner radius of a 7.1 AF hex 4.10 = inradius of an 8.2 AF pocket).
+# The tang is 180 deg symmetric, and so is the disc: both ways round are right.
+SHAFT_FIT = dict(d=11.3, tang_t=6.0, pocket_w=7.1, pocket_d=12.4, or_groove_d=8.8)
+HUB_NECK_D = 15.2                         # hub neck in the d 17 dry bore of the tower: 0.45 as printed over the flared first layer of the tower
 
 
-def keyed_hex(z0, z1, chamfer_bottom=False):
-    af, kw, kt = SHAFT_FIT['hex_af'], SHAFT_FIT['key_w'], SHAFT_FIT['key_top_r']
-    hx = hexagon(af)
-    sm = hexagon(af - 2 * dt.HEX_CHAMFER)
-    if chamfer_bottom:
-        h = hull_of((sm, z0), (hx, z0 + dt.HEX_CHAMFER), (hx, z1))
-        rib = box(-kw / 2, kw / 2, af / 2 - 0.3, kt, z0 + dt.HEX_CHAMFER, z1)
-    else:
-        h = hull_of((hx, z0), (hx, z1 - dt.HEX_CHAMFER), (sm, z1))
-        rib = box(-kw / 2, kw / 2, af / 2 - 0.3, kt, z0, z1 - dt.HEX_CHAMFER)
-    return U([h, rib])
+def tang2d(d, w):
+    return Point(0, 0).buffer(d / 2, resolution=64).intersection(sbox(-d, -w / 2, d, w / 2))
+
+
+def tang_pocket2d(grow=0.0):
+    return tang2d(SHAFT_FIT['pocket_d'] + 2 * grow, SHAFT_FIT['pocket_w'] + 2 * grow)
+
+
+def ring_pts(poly):
+    return np.array(poly.exterior.coords)[:-1]
 
 
 def build_shaft():
-    top = keyed_hex(dt.SHAFT_Z1 - 0.2, dt.HEX_Z1)
-    bot = keyed_hex(SHAFT_BOT, HUB_TOP + 0.2, chamfer_bottom=True)
-    shaft = U([cyl(SHAFT_FIT['d'], HUB_TOP, dt.SHAFT_Z1), top, bot])
+    c, d = dt.HEX_CHAMFER, SHAFT_FIT['d']
+    t2 = tang2d(d, SHAFT_FIT['tang_t'])
+    tang, tip, rise = ring_pts(t2), ring_pts(t2.buffer(-c, join_style=2)), (d - SHAFT_FIT['tang_t']) / 2
+    top = hull_of((tang, dt.SHAFT_Z1 - 0.2), (tang, dt.HEX_Z1 - c), (tip, dt.HEX_Z1))
+    bot = hull_of((tip, SHAFT_BOT), (tang, SHAFT_BOT + c), (tang, HUB_TOP + 0.2))
+    # 45 deg from the flats to the full round above the hub: prints upright without support
+    shaft = U([cyl(d, HUB_TOP + rise - 0.01, dt.SHAFT_Z1), hull_of((tang, HUB_TOP), (circle_pts(d), HUB_TOP + rise)), top, bot])
     rg, ro = SHAFT_FIT['or_groove_d'] / 2, SHAFT_FIT['d'] / 2 + 0.5
     grooves = []
     for zc in OR_SHAFT_Z:
@@ -474,15 +479,13 @@ def build_shaft():
 
 def build_hub():
     body = U([cyl(dt.HUB_D, HUB_Z0, HUB_CYL_TOP),
-              hull_of((circle_pts(dt.HUB_D), HUB_CYL_TOP - 0.5), (circle_pts(dt.HUB_D), HUB_CYL_TOP), (circle_pts(16.0), HUB_NECK_Z)),
-              cyl(16.0, HUB_NECK_Z - 0.1, HUB_TOP)])
-    af = dt.POCKET_AF
+              hull_of((circle_pts(dt.HUB_D), HUB_CYL_TOP - 0.5), (circle_pts(dt.HUB_D), HUB_CYL_TOP), (circle_pts(HUB_NECK_D), HUB_NECK_Z)),
+              cyl(HUB_NECK_D, HUB_NECK_Z - 0.1, HUB_TOP)])
     cuts = [rotz(dt.spline_socket_cutter(dt.SPL_CLEAR, HUB_Z0, dt.SPL_DEPTH), 90.0),      # 25T: any of 25 positions; 90 deg matches the placeholder
             cyl(dt.BORE_D, SPL_TIP - 0.5, HUB_SCREW_HEAD_Z + 0.5, 48),
             cyl(dt.CBORE_D, HUB_SCREW_HEAD_Z, HUB_HEX_FLOOR + 0.5, 64),
-            prism(hexagon(af), HUB_HEX_FLOOR, HUB_TOP + 1.0),
-            hull_of((hexagon(af), HUB_TOP - 0.6), (hexagon(af + 1.6), HUB_TOP + 0.2)),
-            box(-(dt.HEX_KEY_W + 0.3) / 2, (dt.HEX_KEY_W + 0.3) / 2, 0, af / 2 + dt.HEX_KEY_H + 0.15, HUB_HEX_FLOOR, HUB_TOP + 1.0)]
+            prism(tang_pocket2d(), HUB_HEX_FLOOR, HUB_TOP + 1.0),
+            hull_of((ring_pts(tang_pocket2d()), HUB_TOP - 0.6), (ring_pts(tang_pocket2d(0.8)), HUB_TOP + 0.2))]
     return D(body, cuts)
 
 
@@ -685,7 +688,7 @@ def collar_pin_sites(cav):
 def build_collar(cav):
     """colletto_v6 (green): funnel neck lining the shelf hole, sits on the plate, 2 pins locate it, 6 weep slots"""
     ring = at(cyl(v5.NECK_OD, FL_Z1, NECK_Z1, SEG), *HOLE_C)
-    # 6.4.2: pins d 2.8 in the d 3.4 holes of the upper plate: 0.30 per side nominal, +0.05 as printed (a d 3.0 pin: -0.05)
+    # locating pins d 2.8 in the d 3.4 holes of the upper plate: +0.05 per side as printed
     pd = COLLAR_PIN_D
     pins = [at(U([cyl(pd, FL_Z1 - 2.5, FL_Z1 + 0.01, 32), hull_of((circle_pts(pd - 0.8, 32), FL_Z1 - 3.0), (circle_pts(pd, 32), FL_Z1 - 2.6))]), x, y)
             for x, y in COLLAR_PINS]
@@ -831,7 +834,7 @@ PRINT_TXT = {
     'disco_v6': 'flipped: disc top on the bed (black label in the first 3 layers), sleeve + cap up; no supports',
     'colonna_v6': 'as assembled: lobed bottom flange on the bed (O-ring groove bridges 2.7 mm), collar up; 45 deg wedges under the top lobes; no supports; >= 4 walls',
     'albero_v6': 'as assembled: bottom hex on the bed; 100 % infill (torsion), 0.15 mm layers for the O-ring grooves',
-    'mozzo_v6': 'as assembled: spline socket on the bed (print test_scanalato first), hex socket up; 100 % infill',
+    'mozzo_v6': 'as assembled: spline socket on the bed (try it on the servo right after printing), hex socket up; 100 % infill',
     'scatola_v6': 'flipped: roof plateau on the bed; the 2.5 deg roof slopes need a thin bed-only support wedge (max 3.2 mm); walls, cradle, rails, lugs (45 deg tops), posts grow up',
     'fondello_v6': 'as assembled: outer face on the bed (orange inlays in the first 3 layers), skirt, lip, ears up; no supports',
     'guarnizione_fondello_v6': 'as assembled: base on the bed, lip up (30 deg lean); TPU 95A, 100 % infill, slow',

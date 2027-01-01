@@ -572,10 +572,9 @@ def _groove_cuts(kind, z0, z1):
     return cuts
 
 
-# 6.4.2 (audit M6): the plate rims had 0.25 radial in the bowl steps, 0.00 as printed and less at the flared first layer, so the
-# plates would not drop in or lift out. Rims 0.10 smaller in radius (0.35 radial, +0.10 as printed) with a 0.4 x 45 deg chamfer on
-# the rim edge that lies on the bed (gate plate: bottom; window plate, printed flipped: top). The bowl is not changed.
-PLATE_CLR62, PLATE_CH62 = 0.35, 0.4
+# Plate rims: 0.55 radial in the bowl steps, 0.30 as printed (fit rule in hardware/README), with a 0.6 x 45 deg chamfer on the rim
+# edge that lies on the bed (gate plate: bottom; window plate, printed flipped: top). Kibble is 8 to 12 mm: nothing enters the gap.
+PLATE_CLR62, PLATE_CH62 = 0.55, 0.6
 GATE_R62 = bd.BOWL_R_IN - PLATE_CLR62
 WIN_R62 = bd.BOWL_R_STEP - PLATE_CLR62
 
@@ -590,11 +589,20 @@ def rim_chamfer(r, z_bed, up):
     return D(cyl(2 * r + 4, z_bed - c, z_bed + 0.5, n=2 * SEG), [cone])
 
 
+def notch_leads(r_rib, z_bed, up):
+    """0.6 x 45 deg (0.15 mm steps) round the key notches on the bed face: the first-layer flare stays off the key ribs"""
+    out = []
+    for j in range(4):
+        c, za, zb = bd.KEY_CLR + PLATE_CH62 * (1 - j / 4), z_bed + up * (PLATE_CH62 * j / 4 - (0.5 if j == 0 else 0.01)), z_bed + up * PLATE_CH62 * (j + 1) / 4
+        out += [rotz(box(r_rib - c, r_rib + 10, -bd.KEY_W / 2 - c, bd.KEY_W / 2 + c, min(za, zb), max(za, zb)), a) for a in bd.KEY_ANG]
+    return out
+
+
 def build_gate62():
     g = D(cyl(2 * GATE_R62, G0, G1, n=2 * SEG), [rim_chamfer(GATE_R62, G0, True)])
     outlet = rotz(bd.loft_wedges(OUT_T, G1 + 0.5, OUT_B.buffer(bd.PL_DRAFT / PLATE_T * 0.5), G0 - 0.5), 180)
     cuts = [outlet, cyl(bd.GATE_HOLE_D, G0 - 1, G1 + 1, 96)] + _groove_cuts('out', G1 - LIPD, G1 + 1)
-    cuts += bd.notch_cuts(bd.BOWL_R_IN - bd.KEY_PROT_GATE - bd.KEY_CLR, G0 - 1, G1 + 1)
+    cuts += bd.notch_cuts(bd.BOWL_R_IN - bd.KEY_PROT_GATE - bd.KEY_CLR, G0 - 1, G1 + 1) + notch_leads(bd.BOWL_R_IN - bd.KEY_PROT_GATE, G0, 1)
     return D(g, cuts)
 
 
@@ -602,7 +610,7 @@ def build_window62():
     w = D(cyl(2 * WIN_R62, W0, W1, n=2 * SEG), [rim_chamfer(WIN_R62, W1, False)])
     win = bd.loft_wedges(WIN_T, W1 + 0.5, WIN_B.buffer(bd.PL_DRAFT / PLATE_T * 0.5), W0 - 0.5)
     cuts = [win, cyl(bd.WIN_HOLE_D, W0 - 1, W1 + 1, 96)] + _groove_cuts('win', W0 - 1, W0 + LIPD)
-    cuts += bd.notch_cuts(bd.BOWL_R_STEP - bd.KEY_PROT_WIN - bd.KEY_CLR, W0 - 1, W0 + 1 + PLATE_T)
+    cuts += bd.notch_cuts(bd.BOWL_R_STEP - bd.KEY_PROT_WIN - bd.KEY_CLR, W0 - 1, W0 + 1 + PLATE_T) + notch_leads(bd.BOWL_R_STEP - bd.KEY_PROT_WIN, W1, -1)
     return D(w, cuts)
 
 

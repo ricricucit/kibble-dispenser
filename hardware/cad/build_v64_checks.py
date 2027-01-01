@@ -551,7 +551,7 @@ PANEL_AZ = {k: round(math.degrees(math.atan2(v[1][1], v[1][0])), 1) for k, v in 
 SEAMS = {'vertical_stop': f'post ends on the socket floors at z {ZN0}: the lock screws clamp there; top seam {TOP_SEAM} mm nominal', 'side_seams': {'gap_mm': GAP, 'path_mm': T_SHELL + RIB['depth'], 'where': f'|y| = {YM + GAP}, cap and shell, return rib {RIB["t"]} x {RIB["depth"]} behind the cut edge'},
          'top_seam': {'gap_mm': TOP_SEAM, 'behind': f'module lip {LIP["h"]} mm tall, {LIP["gap"]} mm inside the shell wall: no line of sight, an outward pull at the top is taken by the shell'},
          'bottom_seam': {'gap_mm': GAP, 'where': f'x = {XM0 - GAP:.2f} across the flat bottom, cap floor edge with a dam', 'note': 'vertical slot, faces down: water cannot rise, it is also a drain'},
-         'cap_to_shell_seam_mm': 0.6, 'largest_gap_a_claw_meets_mm': 0.6, 'largest_gap_note': 'the 0.6 mm cap-to-shell seam (shell edge z -72.0, cap shoulder z -72.6) is inherited from 6.1.1; the module seams are 0.35 (sides, bottom) and 0.5 (top, backed by the lip)',
+         'cap_to_shell_seam_mm': 0.6, 'largest_gap_a_claw_meets_mm': 0.6, 'largest_gap_note': 'the 0.6 mm cap-to-shell seam (shell edge z -72.0, cap shoulder z -72.6) is inherited from 6.1.1; the module seams are 0.6 (sides, bottom) and 0.5 (top, backed by the lip)',
          'edges': 'cut edges of cap and shell blunted (face square to the skin 0.9 mm back from the edge), module lip stops 3 mm before its ends, 0.4 x 45 deg chamfers on the bottom seam edges', 'pod': 'closed second barrier, not sealed: the module and the servo bay are each sealed on their own; the 132x2 seam O-ring is dropped'}
 
 # ---------------- load case (hand calculation, same assumptions as 6.3) ----------------
