@@ -46,7 +46,7 @@ The website always shows the current design at these stable addresses, in Englis
 - Step-by-step print guide for a Bambu Lab A1 with AMS lite: <https://ricricucit.github.io/kibble-dispenser/print/>, files in [hardware/plates/](hardware/plates/PRINT_GUIDE.md)
 - The electronics module (interface, connector, harness, space inside): <https://ricricucit.github.io/kibble-dispenser/module/>, files in [hardware/module/case-1.0/](hardware/module/case-1.0/README.md)
 - Bought parts, chassis and module: <https://ricricucit.github.io/kibble-dispenser/parts/>, also in [docs/BOM.md](docs/BOM.md)
-- Assembly guide, "Install the kit" and "Build it yourself": <https://ricricucit.github.io/kibble-dispenser/assembly/>
+- Assembly guide, every part step by step in 3D, each group built and tested on its own, then joined and hung under the shelf: <https://ricricucit.github.io/kibble-dispenser/assembly/>
 - Manual (A6 booklet and A4 print version) and drilling template: <https://ricricucit.github.io/kibble-dispenser/manual/>, files in [docs/manual/](docs/manual/)
 - CAD scripts, viewer meshes, design data, open points: [hardware/](hardware/README.md); print review: [docs/reviews/2026-11-15-v6.4-print-review/](docs/reviews/2026-11-15-v6.4-print-review/README.md)
 
@@ -74,7 +74,7 @@ All of this is designed, not yet printed or tested. The bench prototype (prototy
 - `hardware/`: hardware 6.4 ([README](hardware/README.md)): CAD generator scripts and design data (`cad/`), viewer meshes (`assembly/`), the print package (`plates/`), the drilling template (`template/`), `bom.json`, and the electronics module line in `hardware/module/`
 - `firmware/`: MicroPython firmware (baseline) in `firmware/micropython/`, ESPHome configuration (alternative) in `firmware/esphome/`, wiring summary and flashing steps ([firmware/README.md](firmware/README.md))
 - `docs/`: build guide, bought parts ([BOM.md](docs/BOM.md)), the manuals ([docs/manual/](docs/manual/)), the print review ([docs/reviews/](docs/reviews/)), bench notes, research notes and process photos ([docs/README.md](docs/README.md))
-- `site/`: the project website with the live 3D model, the viewer generator (`site/viewer/`), the assembly guide (`site/assembly/`, copied as built), the bought-parts renderer (`site/bom.py`) and the build script
+- `site/`: the project website with the live 3D model, the viewer generator (`site/viewer/`), the assembly guide (`site/assembly/`: steps, texts and the generator that takes meshes and verdicts from `hardware/`), the bought-parts renderer (`site/bom.py`) and the build script
 - `LICENSES/` and `REUSE.toml`: licence texts and which licence covers which file
 - `.github/`: CI workflow, issue and pull request templates
 

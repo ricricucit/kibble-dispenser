@@ -55,6 +55,7 @@ jobs:
   site:
     name: Build the website
     runs-on: ubuntu-latest
+    needs: assembly
     steps:
       - uses: actions/checkout@v4
 
@@ -62,11 +63,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install the site dependencies (3D page, plate previews and photo thumbnails)
-        run: pip install numpy fast_simplification pillow
+      - name: Install the site dependencies
+        run: pip install -r site/requirements.txt
 
+      - uses: actions/download-artifact@v4
+        with:
+          name: assembly-check
+
+      # Fails when a step of the assembly guide has no matching passing check in the report of the job above.
       - name: Build the site from the repository
-        run: python site/build.py
+        run: python site/build.py --check assembly-check.json
 
       - name: docs/BOM.md matches hardware/bom.json and the print package
         run: python site/bom.py --check

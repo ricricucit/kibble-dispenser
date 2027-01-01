@@ -2,10 +2,13 @@
 """
 Build the static site so it always reflects the repository.
 
-Run from anywhere:  python site/build.py [OUTPUT_DIR]
+Run from anywhere:  python site/build.py [OUTPUT_DIR] [--check assembly-check.json]
 OUTPUT_DIR defaults to site/_build (not committed). The site shows only the current design (hardware 6.4: chassis
 6.4 and electronics module case 1.0), at stable URLs. The script:
-  - copies site/ (css, js, img, vendored three.js, the assembly wizard site/assembly/) into the output folder
+  - copies site/ (css, js, img, vendored three.js) into the output folder
+  - assembly guide <out>/assembly/ (site/assembly/build_guide.py) from hardware/assembly/, the print STLs and the report of
+    hardware/cad/check_assembly_paths.py (--check; without it the check runs here, about 2 minutes). The build stops when a
+    step of the guide has no passing check
   - home page <out>/index.html, print guide print/ (site/printguide.py, from hardware/plates/), module page module/
     (site/modulepage.py) and manual page manual/ (docs/manual/ and hardware/template/), in English, Italian and
     German: site/pages.py with the texts in site/content/
@@ -16,15 +19,22 @@ OUTPUT_DIR defaults to site/_build (not committed). The site shows only the curr
     separate STL files, three.js r128 from site/vendor/three-r128/); bought-parts page <out>/parts/
     (hardware/bom.json, chassis and module) with site/bom.py
 The 3D page needs numpy, and fast_simplification to decimate the meshes (without it the full
-meshes are used): pip install numpy fast_simplification. Everything else is standard library.
+meshes are used). The assembly guide also needs trimesh, scipy, networkx, lxml, rtree, shapely and manifold3d:
+pip install -r site/requirements.txt. Everything else is standard library.
 """
+import argparse
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
-OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else SITE / '_build'
+_ap = argparse.ArgumentParser(description='Build the site')
+_ap.add_argument('out', nargs='?', type=Path, default=SITE / '_build')
+_ap.add_argument('--check', type=Path, help='JSON report of hardware/cad/check_assembly_paths.py for the committed meshes')
+ARGS = _ap.parse_args()
+OUT = ARGS.out.resolve()
 REPO = 'https://github.com/ricricucit/kibble-dispenser'
 
 
@@ -90,16 +100,26 @@ def design_pages():
         (parts / 'index.html').write_text(bom.render_page(bom.load(design), versions.html_line(ver)), encoding='utf-8')
 
 
+def assembly_guide():
+    """Assembly guide assembly/ with the drilling template next to it."""
+    cmd = [sys.executable, str(SITE / 'assembly/build_guide.py'), str(OUT / 'assembly')] + (['--check', str(ARGS.check.resolve())] if ARGS.check else [])
+    if subprocess.run(cmd).returncode:
+        sys.exit('the assembly guide was not built')
+    (OUT / 'assembly/template').mkdir()
+    shutil.copy2(ROOT / 'hardware/template/dima_foratura_v64.pdf', OUT / 'assembly/template/')
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
-    skip = {'build.py', 'bom.py', 'pages.py', 'printguide.py', 'modulepage.py', 'versions.py', 'content', 'viewer', '_build',
+    skip = {'build.py', 'bom.py', 'pages.py', 'printguide.py', 'modulepage.py', 'versions.py', 'content', 'viewer', 'assembly', 'requirements.txt', '_build',
             '__pycache__', OUT.name}
     shutil.copytree(SITE, OUT, ignore=lambda d, names: [n for n in names if n in skip or n.endswith('.pyc')])
     sys.path.insert(0, str(SITE))
     import pages
     copy_photos([name for name, _ in pages.BENCH])
     design_pages()
+    assembly_guide()
     pages.build(OUT)
     n = sum(1 for f in OUT.rglob('*') if f.is_file())
     print(f'site built in {OUT} ({n} files)')

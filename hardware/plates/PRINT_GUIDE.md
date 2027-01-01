@@ -199,6 +199,7 @@ Colour language: black is structure, orange is a touch point, green is the food 
 - Work after printing:
   - Cap: push a 1.5 mm drill by hand through the 2 drain holes. Check the three 0.8 mm slits next to them with a blade.
   - Servo bay: melt 4 M3 inserts into the servo cradle and 2 into the ends of the two holder posts (4.0 x 6.5 mm holes; the post ends point up as printed). 230 to 240 C, straight, flush. Hold the post while it cools so it stays straight.
+  - Servo bay: break the edge of the round hub hole in the deck by 0.4 mm on the face that lay on the bed. The hub goes in past the servo cradle slightly off centre, and the first-layer flare can stop it there.
   - Servo bay: clear the 2 mm vent hole with a 2 mm drill and stick the ePTFE vent patch over it (clean, dry surface).
   - Servo bay: try the M12 gland in its hole and file the top of the hole if it is tight. Check that the harness tail (d4.5) snaps into the C-hook and that a 2.5 mm cable tie passes round the lug bar.
   - Do not drill the screw holes in the bay bosses: they are 2.5 mm pilots for the PT K30x12 cap screws.
@@ -273,6 +274,7 @@ The chassis is now complete. The next steps are the electronics module.
   - Break the two support columns off the button recess and scrape both corners clean (the button gasket seats in the recess).
   - Cut the two mouse ears off flush and restore the small 0.4 mm chamfer on the bottom back edge with a knife.
   - Ream the two light-pipe holes with a 5.1 mm drill by hand (horizontal holes sag at the top).
+  - Speaker ring: sand the outer edge that lay on the bed until the ring drops into the collar on the floor of the tub.
   - Clear the 7 speaker grille holes in the floor with a 1.5 mm drill.
   - Check that the 12 mm push-button fits its 17 mm recess. Do not drill the 5 boss holes (PT K30x10 pilots).
   - Before electronics go in: close the module (gasket, lid, 5 screws with O-rings, button, light pipes, J1 socket) and hose it. About 105 mm of the gasket along the back edge has no screw, so this water test is required.
@@ -322,7 +324,7 @@ Skip this step if you printed TPU-2: the module gasket is on that plate too.
 4. Slide the empty module up into the chassis: it moves freely, the two sockets find the posts over the last 18 mm, and the seams to the cap and the shell are even (0.6 mm). Hold the module when it leaves the posts on the way out.
 5. Drive each PT screw by hand (about 0.6 N m) and open each PT joint at most 5 times. Tighten the M3x40 stack screws to 0.4 N m and the two M3x16 module screws to 0.5 N m.
 6. Hose-test the closed servo bay with the cap, and the closed module, before electronics go inside.
-7. Assemble in the order of the assembly guide ("Build it yourself"): the chute goes on before the tower, and the servo bay goes onto the tower before the shell. With the shell already on, the hook on the post of the bay runs into the rib of the shell opening while the hub is already on the shaft.
+7. Assemble in the order of the assembly guide (each group on its own, then together): the chute goes on before the tower, and the servo bay goes onto the tower before the shell. With the shell already on, the hook on the post of the bay runs into the rib of the shell opening while the hub is already on the shaft.
 
 ## Totals
 

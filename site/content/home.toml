@@ -301,9 +301,9 @@ orings = { en = "O-rings", it = "O-ring", de = "O-Ringe" }
 
 [build.wizard]
 title = { en = "Assembly guide", it = "Guida al montaggio", de = "Montageanleitung" }
-body = { en = "Step by step on your phone, with the 3D model at every step: install the kit, or build it yourself from the printed parts.", it = "Passo per passo sul telefono, con il modello 3D a ogni passo: installare il kit, oppure costruirlo da sé dai pezzi stampati.", de = "Schritt für Schritt auf dem Handy, mit dem 3D-Modell bei jedem Schritt: den Bausatz einbauen oder ihn selbst aus den Druckteilen bauen." }
+body = { en = "Step by step on your phone, with a 3D picture at every step: build and test each group on its own, join them, then hang the unit under the shelf.", it = "Passo per passo sul telefono, con una figura 3D a ogni passo: costruire e provare ogni gruppo da solo, unirli, poi appendere l'unità sotto il ripiano.", de = "Schritt für Schritt auf dem Handy, mit einem 3D-Bild bei jedem Schritt: jede Gruppe einzeln bauen und testen, verbinden, dann die Einheit unter das Regalbrett hängen." }
 cta = { en = "Open the guide", it = "Apri la guida", de = "Anleitung öffnen" }
-flows = { en = "2 ways", it = "2 percorsi", de = "2 Wege" }
+flows = { en = "chapters", it = "capitoli", de = "Kapitel" }
 langs = { en = "languages", it = "lingue", de = "Sprachen" }
 
 [build.manual]
@@ -482,9 +482,9 @@ it = "Un foglio A4 in scala 1:1 per il lato inferiore del ripiano: il foro Ø76,
 de = "Ein A4-Blatt im Maßstab 1:1 für die Unterseite des Bretts: das Loch Ø76, die vier Schraubpunkte, der Kabelweg und der Auslass. Mit 100 % drucken (ohne „an Seite anpassen“) und vor dem Bohren den 50-mm-Maßstab prüfen."
 
 [manual.also]
-en = "Prefer it step by step, with the 3D model? The assembly guide has the same steps."
-it = "Preferite passo per passo, con il modello 3D? La guida al montaggio ha gli stessi passi."
-de = "Lieber Schritt für Schritt mit dem 3D-Modell? Die Montageanleitung hat dieselben Schritte."
+en = "Prefer it step by step, with the 3D model? The assembly guide covers every part, from the single groups to the shelf."
+it = "Preferite passo per passo, con il modello 3D? La guida al montaggio copre ogni pezzo, dai singoli gruppi al ripiano."
+de = "Lieber Schritt für Schritt mit dem 3D-Modell? Die Montageanleitung zeigt jedes Teil, von den einzelnen Gruppen bis zum Regalbrett."
 
 [manual.licence]
 en = "Manuals CC BY 4.0, drilling template CERN-OHL-P-2.0."

@@ -105,20 +105,8 @@ path = "docs/reviews/**/*.py"
 SPDX-FileCopyrightText = "2026 Enrico Icardi and contributors"
 SPDX-License-Identifier = "MIT"
 
-# Assembly guide (site/assembly/, copied as built): the code stays MIT (site/**); the step texts and data are
-# documentation, the meshes and the drilling template are hardware
+# Assembly guide (site/assembly/): the generator and the page stay MIT (site/**); the steps and the texts are documentation
 [[annotations]]
-path = "site/assembly/js/data.js"
+path = ["site/assembly/groups.py", "site/assembly/joining.py", "site/assembly/texts.py"]
 SPDX-FileCopyrightText = "2026 Enrico Icardi and contributors"
 SPDX-License-Identifier = "CC-BY-4.0"
-
-[[annotations]]
-path = ["site/assembly/models/**", "site/assembly/template/**"]
-SPDX-FileCopyrightText = "2026 Enrico Icardi and contributors"
-SPDX-License-Identifier = "CERN-OHL-P-2.0"
-
-# three.js r128 bundled again by the assembly guide (same file as site/vendor/three-r128/)
-[[annotations]]
-path = "site/assembly/vendor/three-r128/**"
-SPDX-FileCopyrightText = "2010-2021 three.js authors"
-SPDX-License-Identifier = "MIT"

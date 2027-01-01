@@ -34,6 +34,7 @@ Usage (from anywhere):
 Exit status 1 when a step or a fit fails. Dependencies: numpy, trimesh, shapely (>= 2.1), scipy, networkx, rtree.
 """
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -97,6 +98,7 @@ PARTS = {
     'modulo_vasca_v64': (['modulo_vasca_v64_alto.stl', 'modulo_vasca_v64_fondo.stl'] + [f'modulo_vasca_v64_pannello_{i}.stl' for i in range(1, 6)],
                          'printed', UP, 'modulo_vasca_v64_print.stl'),
     'modulo_coperchio_v64': (['modulo_coperchio_v64.stl'], 'printed', UP, 'modulo_coperchio_v64_print.stl'),
+    'modulo_anello_speaker_v64': (['modulo_anello_speaker_v64.stl'], 'printed', UP, 'modulo_anello_speaker_v64_print.stl'),
     'piastra_gate_v62': (['piastra_gate_v62_black.stl', 'piastra_gate_v62_green.stl'], 'printed', UP, 'piastra_gate_v62_print.stl'),
     'piastra_finestra_v62': (['piastra_finestra_v62_black.stl', 'piastra_finestra_v62_green.stl'], 'printed', DOWN, 'piastra_finestra_v62_print.stl'),
     'disco_v61': (['disco_v61_orange.stl', 'disco_v61_black.stl'], 'printed', DOWN, 'disco_v61_print.stl'),
@@ -113,6 +115,8 @@ PARTS = {
     'viti_scivolo': (['bought_pt_k30x10_chute.stl'], 'bought', None, None),
     'viti_guscio': (['bought_pt_k30x12_shell_tabs.stl'], 'bought', None, None),
     'vite_mozzo': (['bought_m3x8_hub.stl'], 'bought', None, None),
+    'scheda': (['bought_board_70x50_A.stl'], 'bought', None, None),
+    'altoparlante': (['bought_speaker_23mm.stl'], 'bought', None, None),
 }
 
 # ---------------- steps ----------------
@@ -225,11 +229,11 @@ BUILD_STEPS = [
          static=['chiocciola_v63', 'albero_v6', 'colonna_v63', 'linguetta_sicura_v63', 'guscio_v64'], path=lift(45),
          fits=[('gate plate rim in the bowl', 'piastra_gate_v62', 'chiocciola_v63', 'running', ann(50, 56, 27.7, 31))]),
     dict(id='disc_in', title='dosing disc drops onto the shaft tang (and lifts out for cleaning)', moving=['disco_v61'],
-         static=['chiocciola_v63', 'piastra_gate_v62', 'albero_v6', 'colonna_v63'], path=lift(70),
+         static=['chiocciola_v63', 'piastra_gate_v62', 'albero_v6', 'colonna_v63', 'linguetta_sicura_v63', 'guscio_v64'], path=lift(70),
          fits=[('shaft in the disc sleeve', 'disco_v61', 'albero_v6', 'running', ann(0, 7.5, 6, 23.9)),
                ('shaft tang in the disc pocket', 'disco_v61', 'albero_v6', 'running', ann(0, 6.0, 24.1, 29.4))]),
     dict(id='window_plate_in', title='window plate drops in above the disc (and lifts out)', moving=['piastra_finestra_v62'],
-         static=['chiocciola_v63', 'disco_v61', 'albero_v6'], path=lift(25),
+         static=['chiocciola_v63', 'disco_v61', 'albero_v6', 'linguetta_sicura_v63', 'guscio_v64'], path=lift(25),
          fits=[('window plate rim in the bowl', 'piastra_finestra_v62', 'chiocciola_v63', 'running', ann(53, 58, 36, 66))]),
     dict(id='disc_turns', title='disc and shaft turn a full turn between the plates', kind='motion', moving=['disco_v61', 'albero_v6'],
          static=['chiocciola_v63', 'piastra_gate_v62', 'piastra_finestra_v62', 'colonna_v63'], keys=[dict(rz=0), dict(rz=360)]),
@@ -272,11 +276,38 @@ BUILD_STEPS = [
                ('bayonet lugs inside the flange skirt', 'chiocciola_v63', 'flangia_piano_v63', 'running', ann(64.5, 68, 55.8, 60.4)),
                ('bowl wall inside the flange hooks', 'chiocciola_v63', 'flangia_piano_v63', 'running', ann(61, 64, 52.2, 55.3))]),
     dict(id='gate_with_unit', title='gate OPEN <-> CLOSED with the unit hung', kind='motion', moving=['anello_saracinesca_v63', 'saracinesca_v63'],
-         static=['flangia_piano_v63', 'flangia_alta_v63', 'dowel', 'chiocciola_v63', 'guscio_v64', 'pulsante_v611', 'linguetta_sicura_v63'],
+         static=['flangia_piano_v63', 'flangia_alta_v63', 'dowel', 'chiocciola_v63', 'guscio_v64', 'pulsante_v611', 'linguetta_sicura_v63',
+                 'albero_v6', 'disco_v61', 'piastra_finestra_v62', 'colletto_v6'],
          keys=[dict(rz=CLOSED), dict(rz=0)],
          allow=[('saracinesca_v63', 'flangia_alta_v63', STOPS, 0.0)]),
     dict(id='button_press', title='release button pressed in its bore (gate CLOSED)', moving=['pulsante_v611'],
          static=['guscio_v64'], path=[dict(off=[0, 0, 0]), dict(off=list(-BTN_STROKE * U_BTN))], axis='button'),
+    # --- groups built alone on the bench (assembly guide) ---
+    dict(id='hub_in_bay', title='hub into the empty servo bay from the open side: past the cradle 1 mm off centre, then into the hole in the deck',
+         moving=['mozzo_v6'], static=['scatola_v64'], path=[dict(off=[0, 1, -60]), dict(off=[0, 1, -1]), dict(off=[0, 0, -1]), dict(off=[0, 0, 0])],
+         # first-layer flare at the edge of the deck hole only: removed by hand, and the guide says so
+         allow=[('mozzo_v6', 'scatola_v64', ann(7, 10.5, -30.3, -29.7), 0.35)],
+         hand_work='break the first-layer edge of the round hole in the deck of the servo bay (0.4 mm)'),
+    dict(id='servo_in_bay', title='servo into its cradle from the open side, its spline into the hub (the spline is a bought part and is not checked)',
+         moving=['servo'], static=['scatola_v64'], path=lift(-60)),
+    dict(id='hub_with_servo', title='(why the hub goes in first) hub already on the servo, from the open side: must be blocked by the cradle', kind='blocked',
+         moving=['mozzo_v6'], static=['scatola_v64'], path=lift(-60)),
+    dict(id='hub_turns', title='hub turns a full turn in the deck of the servo bay', kind='motion', moving=['mozzo_v6'], static=['scatola_v64'], keys=[dict(rz=0), dict(rz=360)]),
+    dict(id='disc_turns_alone', title='disc turned by hand between the plates, without the shaft: it rests on the gate plate', moving=['disco_v61'],
+         static=['chiocciola_v63', 'piastra_gate_v62', 'piastra_finestra_v62'], path=[dict(off=[0, 0, -0.5], rz=0), dict(off=[0, 0, -0.5], rz=360)]),
+    dict(id='hub_after_servo', title='(why the hub goes in first) hub from the tower side onto a servo already in the bay: must be blocked by the deck', kind='blocked',
+         moving=['mozzo_v6'], static=['scatola_v64'], path=lift(40)),
+    dict(id='speaker_in', title='speaker ring and speaker into the collar on the floor of the module tub (past the rim 2.5 mm away from the back wall, then down into the collar)',
+         moving=['modulo_anello_speaker_v64', 'altoparlante'], static=['modulo_vasca_v64'],
+         path=[dict(off=[2.5, 0, 80]), dict(off=[2.5, 0, 45]), dict(off=[0.6, 0, 45]), dict(off=[0.6, 0, 4]), dict(off=[0, 0, 4]), dict(off=[0, 0, 0])],
+         # not a designed snap: the edge is sanded by hand, and the guide says so
+         allow=[('modulo_anello_speaker_v64', 'modulo_vasca_v64', near(33.0, -10.0, 13.6, -99.6, -95.0), 0.25)],
+         hand_work='sand the outer edge of the speaker ring until it drops into its collar'),
+    dict(id='board_in', title='50 x 70 board into its slots in the module tub (from the top)', moving=['scheda'],
+         static=['modulo_vasca_v64', 'modulo_anello_speaker_v64', 'altoparlante'], path=lift(70)),
+    dict(id='lid_on', title='module lid onto the tub (from the top)', moving=['modulo_coperchio_v64'],
+         static=['modulo_vasca_v64', 'scheda', 'modulo_anello_speaker_v64', 'altoparlante'], path=lift(30),
+         fits=[('lid on the rim of the tub', 'modulo_coperchio_v64', 'modulo_vasca_v64', 'located', None)]),
     dict(id='backlash', title='play of the coupling servo hub > shaft > disc', kind='backlash', moving=['albero_v6'], static=['mozzo_v6', 'disco_v61'],
          joints=[('hub', 'mozzo_v6', ann(0, 6.5, -33.4, -26.8)), ('disc', 'disco_v61', ann(0, 6.5, 24.2, 29.4))]),
     dict(id='seat_scan', title='every pair of printed parts at the seat: gap >= 0.30 as printed, or a listed fit', kind='scan', moving=UNIT + FLANGE + ['colletto_v6'], static=[]),
@@ -866,7 +897,8 @@ def main():
             fits_ok, fits = run_fits(s, parts, pose)
         st_ok = ok and fits_ok
         all_ok &= st_ok
-        report['steps'].append(dict(id=s['id'], title=s['title'], kind=kind, ok=bool(st_ok), samples=nsamp, contacts=rows, fits=fits,
+        report['steps'].append(dict(id=s['id'], title=s['title'], kind=kind, ok=bool(st_ok), moving=s.get('moving', []), static=s.get('static', []),
+                                    hand_work=s.get('hand_work'), samples=nsamp, contacts=rows, fits=fits,
                                     seconds=round(time.time() - t1, 1)))
         print(f"{'PASS' if st_ok else 'FAIL'}  {s['id']:16s} {s['title']}  ({time.time() - t1:.0f} s)", flush=True)
         for r in rows:
@@ -881,6 +913,8 @@ def main():
                       + (f"; designed contact {dc['max_printed']:.2f} (limit {dc['limit']}, nominal {dc['max_nominal']}) at {dc['at']}" if dc else ''))
         for f in fits:
             print(f"      {'ok ' if f['ok'] else 'BAD'} fit {f['fit']}: nominal {f['nominal']} / as printed {f['printed']} ({f['band']})" + (f", twice as bad {f['printed_twice_as_bad']}" if f['printed_twice_as_bad'] is not None else '') + f" at {f['printed_at']}")
+    # the assembly guide (site/assembly/) accepts this report only for the same meshes
+    report['meshes'] = {f: hashlib.sha256(open(os.path.join(a.asm, f), 'rb').read()).hexdigest() for p in need for f in PARTS[p][0]}
     report['ok'] = bool(all_ok)
     report['seconds'] = round(time.time() - t0, 1)
     if a.json:

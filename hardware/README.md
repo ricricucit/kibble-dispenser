@@ -16,7 +16,7 @@ Pages, in English, Italian and German:
 - Step-by-step print guide: <https://ricricucit.github.io/kibble-dispenser/print/> (files in [`plates/`](plates/PRINT_GUIDE.md))
 - The electronics module: <https://ricricucit.github.io/kibble-dispenser/module/>
 - Bought parts, chassis and module: <https://ricricucit.github.io/kibble-dispenser/parts/> (also [docs/BOM.md](../docs/BOM.md))
-- Assembly guide, "Install the kit" and "Build it yourself", with a module chapter: <https://ricricucit.github.io/kibble-dispenser/assembly/>
+- Assembly guide, every part step by step in 3D, each group built and tested on its own (servo bay and module included), then joined; every step shows the result of `check_assembly_paths.py`: <https://ricricucit.github.io/kibble-dispenser/assembly/>
 - Manual (A6 booklet and A4 print version per language) and drilling template: <https://ricricucit.github.io/kibble-dispenser/manual/>
 
 All dimensions are in mm. Frame: Z up, shaft axis at x = y = 0, Z = 0 at the underside of the bowl base, bayonet locked, gate open, module in place.
@@ -48,6 +48,8 @@ From `v64.json`, `build_order`:
 5. Cap: push on, 4 × PT K30 × 12 with an O-ring 3 × 1 from below (T10); the M8 plug hangs out of the opening on its tail.
 6. Rim seal, comb lips, plates and disc from the top. The plates and the disc lift out again for cleaning.
 7. Module: plug J1 with the module below the pod, lay the tail loop on the lid, slide it up, 2 × M3 × 16 from below (0.5 N·m).
+
+In the servo bay the hub goes in before the servo: with the servo in place it passes neither the deck nor, mounted on the servo, the cradle. Two printed edges need a knife or sandpaper first: the hub hole in the deck of the bay and the outer edge of the speaker ring (both are marked `hand_work` in the checker).
 
 The flange set is built on its own: skirt lip, then the ring (peg under the entry notch just past OPEN, push up until it clicks, back to OPEN), dowel (drops in), blade (arm slot over the peg), upper plate with the gate at half-way (3 locating pins), collar. Only the four wood screws clamp the two plates: keep the set level until it is on the shelf.
 

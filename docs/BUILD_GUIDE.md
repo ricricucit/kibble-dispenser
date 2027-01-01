@@ -1,8 +1,8 @@
 # Build guide
 
-This file will be exported from the living build guide. It has not been exported yet.
+The assembly of every part is in the online assembly guide, built from this repository (`site/assembly/`): <https://ricricucit.github.io/kibble-dispenser/assembly/>
 
-Until then:
+Also useful:
 
 - printed parts, materials and print orientation: [../hardware/README.md](../hardware/README.md)
 - wiring, flashing and servo calibration: [../firmware/README.md](../firmware/README.md)

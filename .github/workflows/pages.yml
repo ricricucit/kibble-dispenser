@@ -28,11 +28,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Pillow (smaller photo previews), numpy and fast_simplification (3D page)
-        run: pip install pillow numpy fast_simplification
+      - name: Install the site dependencies
+        run: pip install -r site/requirements.txt
+
+      - name: Check every assembly step (the assembly guide shows the results)
+        run: python hardware/cad/check_assembly_paths.py --json assembly-check.json
 
       - name: Build
-        run: python site/build.py site/_build
+        run: python site/build.py site/_build --check assembly-check.json
 
       - uses: actions/configure-pages@v5
 

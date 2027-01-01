@@ -1,0 +1,11 @@
+# packages of site/build.py (3D page, photo previews, assembly guide and its check)
+fast_simplification
+lxml
+manifold3d
+networkx
+numpy
+pillow
+rtree
+scipy
+shapely>=2.1
+trimesh

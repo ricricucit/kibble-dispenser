@@ -155,7 +155,7 @@ def build(out, pg):
         <li><a href="files/kibble-dispenser-module-interface.pdf" download>{L(M['files']['pdf'])}</a></li>
         <li><a href="{repo}/tree/main/hardware/module/case-1.0">{L(M['files']['folder'])}</a></li>
         <li><a href="../3d/" data-keep-lang>{L(M['files']['model'])}</a></li>
-        <li><a href="../assembly/">{L(M['files']['assembly'])}</a></li>
+        <li><a href="../assembly/" data-keep-lang>{L(M['files']['assembly'])}</a></li>
       </ul>
       <p class="aside">{L(M['files']['licence'])}</p>
     </section>'''

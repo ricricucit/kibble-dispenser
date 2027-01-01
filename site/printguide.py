@@ -330,7 +330,7 @@ def build(out, pg):
 
     H = pg.load_toml('home.toml')
     nav = [('../', pg.NAV_HOME, True), ('../3d/', P['nav']['model'], True), ('../parts/', P['nav']['parts'], True),
-           ('../module/', P['nav']['module'], True), ('../assembly/', P['nav']['assembly'], False)]
+           ('../module/', P['nav']['module'], True), ('../assembly/', P['nav']['assembly'], True)]
     body = '\n'.join([head, dl, ams, step0, steps, final, bought, checklist, stl_html, notes_html])
     s = pg.page(root='../', titles=P['meta']['title'], description=P['meta']['description']['en'], nav=nav, body=body,
                 footer=pg.footer_html('../', H), cls='print guide')

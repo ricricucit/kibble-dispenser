@@ -167,7 +167,7 @@ def footer_html(root, H):
       <a href="{root}3d/" data-keep-lang>{L({'en': '3D model', 'it': 'Modello 3D', 'de': '3D-Modell'})}</a>
       <a href="{root}print/" data-keep-lang>{L({'en': 'Print files', 'it': 'File di stampa', 'de': 'Druckdateien'})}</a>
       <a href="{root}parts/" data-keep-lang>{L({'en': 'Bought parts', 'it': 'Pezzi da comprare', 'de': 'Zukaufteile'})}</a>
-      <a href="{root}assembly/">{L({'en': 'Assembly', 'it': 'Montaggio', 'de': 'Montage'})}</a>
+      <a href="{root}assembly/" data-keep-lang>{L({'en': 'Assembly', 'it': 'Montaggio', 'de': 'Montage'})}</a>
       <a href="{root}manual/" data-keep-lang>{L({'en': 'Manual', 'it': 'Manuale', 'de': 'Handbuch'})}</a>
       <a href="{REPO}">GitHub</a>
     </p>
@@ -329,7 +329,7 @@ def home(out, summary, counts, grams):
           <a class="btn btn-act" href="3d/" data-keep-lang>{L(hero['cta_3d'])}</a>
           <a class="btn" href="print/" data-keep-lang>{L(hero['cta_print'])}</a>
           <a class="btn" href="parts/" data-keep-lang>{L(hero['cta_parts'])}</a>
-          <a class="btn" href="assembly/">{L(hero['cta_assembly'])}</a>
+          <a class="btn" href="assembly/" data-keep-lang>{L(hero['cta_assembly'])}</a>
         </p>
         <p class="hero-status"><span class="dot" aria-hidden="true"></span>{L(hero['status'])}</p>
       </div>
@@ -430,10 +430,10 @@ def home(out, summary, counts, grams):
           <span class="go" aria-hidden="true">{L(bparts['cta'])} →</span>
         </li>
         <li class="card card-go">
-          <h3><a href="assembly/">{L(bw['title'])}</a></h3>
+          <h3><a href="assembly/" data-keep-lang>{L(bw['title'])}</a></h3>
           <p>{L(bw['body'])}</p>
           <dl class="facts">
-            <div><dt>{L(bw['flows'])}</dt><dd>2</dd></div>
+            <div><dt>{L(bw['flows'])}</dt><dd>9</dd></div>
             <div><dt>{L(bw['langs'])}</dt><dd>3</dd></div>
           </dl>
           <span class="go" aria-hidden="true">{L(bw['cta'])} →</span>
@@ -627,11 +627,11 @@ def manual_page(out, label=CURRENT):
       </ul>
     </section>
     <section class="psec">
-      <p class="cta-row"><a class="btn btn-act" href="../assembly/">{L(H['build']['wizard']['cta'])}</a></p>
+      <p class="cta-row"><a class="btn btn-act" href="../assembly/" data-keep-lang>{L(H['build']['wizard']['cta'])}</a></p>
       <p class="aside">{L(M['also'])}</p>
       <p class="aside">{L(M['licence'])} <a href="{REPO}/tree/main/docs/manual">docs/manual</a> · <a href="{tpl_dir}">hardware/template</a></p>
     </section>'''
-    nav = [(root, NAV_HOME, True), ('../assembly/', {'en': 'Assembly', 'it': 'Montaggio', 'de': 'Montage'}, False),
+    nav = [(root, NAV_HOME, True), ('../assembly/', {'en': 'Assembly', 'it': 'Montaggio', 'de': 'Montage'}, True),
            ('../parts/', {'en': 'Bought parts', 'it': 'Pezzi da comprare', 'de': 'Zukaufteile'}, True)]
     s = page(root=root, titles=fill(M['meta'], v=label), description=fill(M['lead'], v=label)['en'], nav=nav, body=body,
              footer=footer_html(root, H), cls='print manual')
